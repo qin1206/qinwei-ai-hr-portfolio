@@ -1,0 +1,20 @@
+{
+  "name": "qinwei-avatar",
+  "main": "src/main.py",
+  "compatibility_date": "2026-10-28",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "qinwei-avatar",
+      "database_id": "REPLACE_WITH_YOUR_D1_ID"
+    }
+  ],
+  "vars": {
+    "AVATAR_ENVIRONMENT": "production",
+    "AVATAR_LLM_ENABLED": "false",
+    "AVATAR_FRONTEND_ORIGIN": "REPLACE_WITH_YOUR_HTTPS_ORIGIN"
+  }
+}

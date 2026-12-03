@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>秦伟 · 分身管理</title>
+<style>*{box-sizing:border-box}body{max-width:850px;margin:4vh auto;padding:20px;background:#111214;color:#eee;font:16px/1.7 system-ui}input,textarea,button{font:inherit;border:1px solid #45454b;border-radius:6px;background:#202225;color:white;padding:7px 12px;margin:4px}button{cursor:pointer;color:#80e5ba}textarea{width:100%;height:38vh}pre{white-space:pre-wrap}small{color:#aaa}body{background:#070708}section{border:1px solid #27272b;border-radius:16px;padding:22px}button:focus-visible{outline:2px solid #10b981}h1,h2{letter-spacing:-.03em}</style>
+<h1>数字分身管理</h1><form id="login"><label>账号<input id="user" value="qinwei" required></label><label>密码<input id="pass" type="password" required></label><button>登录</button></form>
+<section hidden id="panel"><button id="exit">退出</button><h2>公开知识</h2><textarea id="doc" aria-label="公开知识"></textarea><input id="note" placeholder="本次修改说明"><button id="save">保存新版本</button><button id="versions">版本记录</button><div id="history"></div><h2>模型</h2><input id="model" aria-label="模型名称"><button id="update">验证并切换</button><h2>访客对话</h2><input id="keyword" placeholder="按对话内容查找"><button id="load">查询最近 20 条</button><div id="results"></div><pre id="detail"></pre></section><p role="status" id="status"></p>
+<script>
+const $=id=>document.getElementById(id),base='/api/avatar/admin/';
+async function api(path,method='GET',body){const r=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error((await r.json()).detail||r.status);return r.status===204?null:r.json()}
+function action(fn){return async e=>{e?.preventDefault();try{$('status').textContent='';await fn()}catch(err){$('status').textContent=err.message}}}
+function button(parent,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=action(fn);$(parent).append(b)}
+async function openPanel(){const k=await api('knowledge');$('doc').value=k.content;$('model').value=(await api('model')).model;$('panel').hidden=false;$('login').hidden=true}
+$('login').onsubmit=action(async()=>{await api('login','POST',{username:$('user').value,password:$('pass').value});$('pass').value='';await openPanel()});
+$('exit').onclick=action(async()=>{await api('logout','POST');location.reload()});
+$('save').onclick=action(async()=>{await api('knowledge','PUT',{content:$('doc').value,note:$('note').value});$('status').textContent='已保存；新知识用于后续模型回答。'});
+$('versions').onclick=action(async()=>{const r=await api('knowledge/versions');$('history').replaceChildren();for(const v of r.items)button('history','恢复 '+v.created_at+' '+v.note,async()=>{await api('knowledge/versions/'+v.id+'/restore','POST');await openPanel();$('status').textContent='已恢复为新版本'})});
+$('update').onclick=action(async()=>{await api('model','PUT',{model:$('model').value});$('status').textContent='模型验证成功'});
+$('load').onclick=action(async()=>{const r=await api('conversations?keyword='+encodeURIComponent($('keyword').value));$('results').replaceChildren();$('detail').textContent='';$('status').textContent='共 '+r.total+' 条会话';for(const c of r.items)button('results',c.title,async()=>{const d=await api('conversations/'+c.id);$('detail').textContent=d.messages.map(m=>(m.role==='user'?'访客':'分身')+' · '+m.content).join('\n\n')})});
+api('me').then(openPanel).catch(()=>{});
+</script></html>
