@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="秦伟的AI与人力资源管理实践作品集，展示人才管理、组织管理、业务协同及AI工具应用案例。">
+  <meta name="theme-color" content="#18384a">
+  <title>秦伟｜人力资源管理与AI应用实践</title>
+  <style>
+    :root{
+      --navy:#18384a;--navy-2:#244c60;--ink:#253943;--muted:#65757b;
+      --paper:#f3f2ed;--white:#fff;--line:#dfe4e1;--teal:#4c7774;
+      --teal-soft:#e8f0ed;--gold:#b28b53;--gold-soft:#f4eee3;
+      --shadow:0 12px 32px rgba(24,56,74,.07);--radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92vw);margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(243,242,237,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(223,228,225,.9)}
+    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:800;letter-spacing:.5px;color:var(--navy);white-space:nowrap}
+    .brand small{font-weight:500;color:var(--muted);margin-left:8px}
+    .navlinks{display:flex;gap:26px;font-size:13px;color:#52656e}
+    .navlinks a:hover{color:var(--gold)}
+    .nav-cta{font-size:13px;font-weight:700;color:white;background:var(--navy);padding:9px 16px;border-radius:8px}
+    .hero{padding:72px 0 42px}
+    .hero-panel{background:linear-gradient(115deg,#fff 0%,#fff 65%,#edf1eb 100%);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:54px 58px;display:grid;grid-template-columns:1.35fr .65fr;gap:42px;position:relative;overflow:hidden}
+    .hero-panel:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--teal),var(--gold))}
+    .eyebrow{font-size:12px;letter-spacing:2px;color:var(--teal);font-weight:800}
+    h1{font-size:54px;line-height:1.15;letter-spacing:2px;color:var(--navy);margin:12px 0 8px}
+    .headline{font-size:22px;font-weight:750;color:var(--navy)}
+    .subline{font-size:14px;color:var(--gold);font-weight:700;margin-top:4px}
+    .intro{max-width:690px;color:#53666e;font-size:16px;line-height:1.95;margin:20px 0}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .tag{font-size:12px;color:#35615e;background:var(--teal-soft);padding:6px 11px;border-radius:6px;font-weight:650}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+    .button{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:8px;font-size:13px;font-weight:750;border:1px solid var(--navy);background:var(--navy);color:#fff}
+    .button.secondary{background:#fff;color:var(--navy);border-color:#cbd6d3}
+    .method{align-self:stretch;background:#f5f6f2;border:1px solid var(--line);border-radius:14px;padding:25px 23px;display:flex;flex-direction:column;justify-content:center}
+    .method-title{font-size:12px;letter-spacing:1.4px;color:var(--teal);font-weight:800;margin-bottom:16px}
+    .method-step{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+    .num{flex:0 0 27px;height:27px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+    .method-step strong{display:block;font-size:14px;color:var(--navy)}
+    .method-step span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+    section{padding:28px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+    .section-kicker{font-size:11px;letter-spacing:1.8px;color:var(--teal);font-weight:800}
+    h2{font-size:28px;line-height:1.3;color:var(--navy);margin:4px 0 0}
+    .section-note{font-size:12px;color:#849096}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px 20px;box-shadow:0 5px 18px rgba(24,56,74,.035);position:relative}
+    .metric:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;background:var(--gold);border-radius:3px}
+    .metric strong{display:block;font-size:31px;line-height:1.25;color:var(--navy);padding-left:5px}
+    .metric span{display:block;font-size:13px;color:var(--muted);padding-left:5px;margin-top:7px}
+    .metric-caption{font-size:11px;color:#879397;margin-top:12px}
+    .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .cap-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px;min-height:180px}
+    .cap-no{font-size:12px;color:var(--gold);font-weight:850;letter-spacing:1px}
+    .cap-card h3{font-size:16px;color:var(--navy);margin:9px 0 7px}
+    .cap-card p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+    .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .case{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 7px 20px rgba(24,56,74,.045)}
+    .case-head{padding:19px 21px;background:linear-gradient(100deg,#edf2ef,#f8f7f2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .case-head h3{font-size:17px;line-height:1.45;color:var(--navy);margin:0}
+    .status{font-size:11px;color:#80663e;background:var(--gold-soft);padding:5px 9px;border-radius:5px;white-space:nowrap;font-weight:750}
+    .case-body{padding:19px 21px 21px}
+    .case-body p{font-size:13px;color:#53666e;line-height:1.85;margin:0 0 9px}
+    .case-body b{color:var(--navy)}
+    .output{margin-top:13px;padding:12px 14px;background:#f0f5f2;border-left:3px solid var(--teal);border-radius:7px}
+    .output strong{display:block;color:#35615e;font-size:12px;margin-bottom:3px}
+    .output span{font-size:12px;color:#536b68}
+    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .workflow-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+    .workflow-item strong{display:block;color:var(--navy);font-size:14px;margin-bottom:5px}
+    .workflow-item span{font-size:12px;color:var(--muted);line-height:1.7}
+    .timeline{border-left:2px solid #d8e2de;margin-left:9px;padding-left:25px}
+    .job{position:relative;margin:0 0 23px}
+    .job:last-child{margin-bottom:0}
+    .job:before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid #e8f0ed}
+    .job-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+    .job h3{font-size:16px;color:var(--navy);margin:0}
+    .date{font-size:12px;color:#927448;white-space:nowrap;font-weight:700}
+    .job-role{font-size:13px;color:var(--teal);font-weight:700;margin:3px 0 7px}
+    .job ul{margin:0;padding-left:19px;color:#53666e;font-size:13px;line-height:1.8}
+    .education{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 20px;font-size:13px;color:var(--muted)}
+    .education b{color:var(--navy)}
+    .contact-panel{background:var(--navy);color:#fff;border-radius:17px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .contact-panel h2{color:#fff;font-size:23px}
+    .contact-panel p{font-size:13px;color:#d3dfe2;margin:8px 0 0}
+    .contact-label{font-size:12px;color:#e0c99f;border:1px solid rgba(224,201,159,.55);padding:9px 13px;border-radius:7px;white-space:nowrap}
+    footer{padding:26px 0 38px;color:#829095;font-size:11px;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:900px){.hero-panel{grid-template-columns:1fr;padding:38px 34px}.method{max-width:none}.cap-grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.wrap{width:min(100% - 28px,1120px)}.nav{height:60px}.navlinks{display:none}.nav-cta{font-size:12px;padding:8px 11px}.hero{padding:24px 0 18px}.hero-panel{padding:30px 23px;gap:25px}h1{font-size:42px}.headline{font-size:19px}.intro{font-size:14px}.section-head{display:block}h2{font-size:24px}.section-note{margin-top:7px}.cases{grid-template-columns:1fr}.cap-grid{grid-template-columns:1fr 1fr}.cap-card{padding:16px;min-height:0}.cap-card h3{font-size:14px}.cap-card p{font-size:12px}.workflow{grid-template-columns:1fr 1fr}.job-head{display:block}.date{display:block;margin-top:3px}.contact-panel{display:block;padding:25px}.contact-label{display:inline-block;margin-top:18px}footer{display:block}footer span{display:block;margin-top:5px}}
+    @media(max-width:390px){.cap-grid,.metrics,.workflow{grid-template-columns:1fr 1fr}.metric strong{font-size:26px}.case-head{display:block}.status{display:inline-block;margin-top:8px}}
+    @media print{.topbar,.hero-actions{display:none}.hero{padding:12px 0}.hero-panel{box-shadow:none;padding:25px}.method{display:none}section{padding:15px 0}.case,.metric,.cap-card{break-inside:avoid;box-shadow:none}.contact-panel{background:#fff;color:var(--navy);border:1px solid var(--line)}.contact-panel h2{color:var(--navy)}.contact-panel p{color:var(--muted)}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand">秦伟 <small>人力资源管理｜AI应用实践</small></div>
+      <nav class="navlinks" aria-label="页面导航">
+        <a href="#results">管理成果</a><a href="#capabilities">核心能力</a><a href="#cases">项目案例</a><a href="#career">职业经历</a>
+      </nav>
+      <a class="nav-cta" href="#contact">联系我</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" id="top">
+      <div class="hero-panel">
+        <div>
+          <div class="eyebrow">个人职业作品集 · 2026</div>
+          <h1>秦 伟</h1>
+          <div class="headline">人力资源管理｜AI应用实践</div>
+          <div class="subline">懂业务、懂人才，也能把管理流程转化为可执行的工具</div>
+          <p class="intro">近10年人力资源与人才服务经验，覆盖人力资源全模块、组织与人才管理及业务协同。持续探索将AI应用于招聘评估、人才盘点、管理流程和轻量级工具建设，让管理动作更清晰、过程可追踪、结果可验证。</p>
+          <div class="tags">
+            <span class="tag">人力资源全模块</span><span class="tag">组织与人才管理</span><span class="tag">业务伙伴协同</span><span class="tag">AI协同工作</span><span class="tag">管理工具原型</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#cases">查看项目案例</a>
+            <a class="button secondary" href="#career">查看职业经历</a>
+          </div>
+        </div>
+        <aside class="method">
+          <div class="method-title">我的工作方法</div>
+          <div class="method-step"><div class="num">01</div><div><strong>识别管理问题</strong><span>从业务目标与实际痛点出发</span></div></div>
+          <div class="method-step"><div class="num">02</div><div><strong>梳理规则流程</strong><span>明确标准、责任、节点与证据</span></div></div>
+          <div class="method-step"><div class="num">03</div><div><strong>AI协同工具化</strong><span>用AI辅助分析、设计与原型搭建</span></div></div>
+          <div class="method-step"><div class="num">04</div><div><strong>验证并持续迭代</strong><span>以实际使用反馈调整方案</span></div></div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="results">
+      <div class="section-head">
+        <div><div class="section-kicker">SELECTED RESULTS</div><h2>代表性管理成果</h2></div>
+        <div class="section-note">历史任职项目成果，具体口径以原始业务记录为准</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>7 → 42</strong><span>宁波营销团队规模增长</span></div>
+        <div class="metric"><strong>210%</strong><span>团队业绩增长率</span></div>
+        <div class="metric"><strong>35天</strong><span>新业务部门完成满编</span></div>
+        <div class="metric"><strong>21万元</strong><span>人员优化相关成本节约</span></div>
+      </div>
+      <div class="metric-caption">以上为过往任职经历中的阶段性成果，不代表当前任职企业经营数据。</div>
+    </section>
+
+    <section id="capabilities">
+      <div class="section-head"><div><div class="section-kicker">CAPABILITIES</div><h2>核心能力结构</h2></div></div>
+      <div class="cap-grid">
+        <article class="cap-card"><div class="cap-no">01 / HR MANAGEMENT</div><h3>人力资源全模块管理</h3><p>招聘配置、薪酬绩效、培训发展、员工关系、人力成本、制度流程及人事团队管理。</p></article>
+        <article class="cap-card"><div class="cap-no">02 / ORGANIZATION</div><h3>组织建设与人才管理</h3><p>组织架构、部门职能、岗位体系、人员编制、人才盘点、人才梯队及组织调整。</p></article>
+        <article class="cap-card"><div class="cap-no">03 / HRBP</div><h3>业务伙伴与部门协同</h3><p>围绕业务目标推进项目跟进、任务责任、问题复盘、跨部门协调与结果验收。</p></article>
+        <article class="cap-card"><div class="cap-no">04 / AI PRACTICE</div><h3>AI协同与工具实践</h3><p>使用AI辅助信息整理、结构化分析、管理文档生成、流程设计及网页工具原型迭代。</p></article>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="section-head">
+        <div><div class="section-kicker">PROJECT CASES</div><h2>项目实践与工具作品</h2></div>
+        <div class="section-note">展示管理思路、实施过程与工具原型；不公开企业内部数据</div>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <div class="case-head"><h3>AI辅助人才盘点与人才地图</h3><span class="status">表单与分析工具</span></div>
+          <div class="case-body">
+            <p><b>管理问题：</b>人才评价容易依赖主观印象，历史项目贡献分散在周报等资料中，难以形成统一依据。</p>
+            <p><b>实施思路：</b>整理历史项目证据，建立职业素养、专业能力、业务贡献、组织协同四维评价；将评分、九宫格、人才地图与行动计划关联。</p>
+            <p><b>工具设计：</b>录入评价信息后自动汇总分值和人才分布，并生成后续培养、使用、跟进建议。</p>
+            <div class="output"><strong>阶段产出</strong><span>人才盘点执行表｜四维评价模型｜九宫格｜人才地图｜行动计划</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>研发项目管理与任务跟进看板</h3><span class="status">网页看板原型</span></div>
+          <div class="case-body">
+            <p><b>管理问题：</b>日报、周报与会议事项分散，项目进展、责任人和待解决问题不易持续追踪。</p>
+            <p><b>实施思路：</b>按项目建立任务主线，整合周报与会议纪要中的工作事项，记录负责人、当前进展、问题、下一步计划和协同需求。</p>
+            <p><b>工具设计：</b>支持任务增改、状态维护、历史事项关联及项目视图，服务于日常项目跟进。</p>
+            <div class="output"><strong>阶段产出</strong><span>项目任务看板｜任务明细｜进度与问题跟踪｜历史事项管理</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>HR制度与表单工作台</h3><span class="status">网页工作台原型</span></div>
+          <div class="case-body">
+            <p><b>管理问题：</b>制度、流程和表单分散保存，查找、更新及版本维护成本较高。</p>
+            <p><b>实施思路：</b>按招聘、入职、试用、转正、绩效、薪酬、培训、员工关系和离职等场景分类整理。</p>
+            <p><b>工具设计：</b>规划统一入口、分类检索、内容维护和源文件替换机制，形成可持续维护的人事工具库。</p>
+            <div class="output"><strong>阶段产出</strong><span>制度分类目录｜表单工具库｜网页工作台原型</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>试用期目标与交付跟进机制</h3><span class="status">制度与管理表单</span></div>
+          <div class="case-body">
+            <p><b>管理问题：</b>试用期管理容易停留在过程记录，目标、阶段交付和评价标准不够统一。</p>
+            <p><b>实施思路：</b>以岗位职责和实际交付为依据，明确三个月目标、阶段检查、结果评分和问题反馈。</p>
+            <p><b>工具设计：</b>统一试用期管理办法与跟进评分表，减少重复填写，让评价依据对应实际工作成果。</p>
+            <div class="output"><strong>阶段产出</strong><span>试用期管理办法｜目标与交付清单｜阶段跟进评分表</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>AI辅助招聘与候选人评估</h3><span class="status">招聘工作流</span></div>
+          <div class="case-body">
+            <p><b>管理问题：</b>候选人简历、个人项目和技术经历表达方式不同，面试评价标准容易不一致。</p>
+            <p><b>实施思路：</b>围绕岗位要求整理候选人经历、项目实践、技术栈和AI工具使用情况，设计针对性核验问题。</p>
+            <p><b>工具设计：</b>由AI辅助信息归纳和问题设计，招聘人员结合面试表现与业务要求作出判断。</p>
+            <div class="output"><strong>阶段产出</strong><span>岗位能力题库｜候选人核验问题｜结构化面试评价｜推荐材料</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>AI协同办公与管理文档</h3><span class="status">日常工作实践</span></div>
+          <div class="case-body">
+            <p><b>应用场景：</b>会议纪要、日报周报、工作计划、面试评价、制度材料和培训文档。</p>
+            <p><b>协同方式：</b>由AI辅助提取重点、归类问题、整理行动项和生成初稿，再由管理者核对事实、调整判断并确认结果。</p>
+            <p><b>管理原则：</b>AI负责提高信息处理效率，涉及人员评价、用工决策和管理结论时保留人工复核。</p>
+            <div class="output"><strong>阶段产出</strong><span>会议纪要｜行动事项清单｜结构化评价材料｜管理文档</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head"><div><div class="section-kicker">AI WORKFLOW</div><h2>AI协同工作方式</h2></div></div>
+      <div class="workflow">
+        <div class="workflow-item"><strong>问题分析</strong><span>借助AI梳理业务背景、识别关键问题、拆解目标与约束。</span></div>
+        <div class="workflow-item"><strong>方案与原型</strong><span>将管理规则转化为流程、表单、页面结构和可验证的原型。</span></div>
+        <div class="workflow-item"><strong>开发与迭代</strong><span>使用AI编程工具辅助生成、检查和修改网页代码，通过版本管理留痕。</span></div>
+        <div class="workflow-item"><strong>人工验证</strong><span>结合实际业务反馈核对内容、测试流程，并持续修正管理方案。</span></div>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="section-head"><div><div class="section-kicker">CAREER</div><h2>职业经历</h2></div></div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-head"><h3>易哈佛｜人力资源管理与研发中心业务伙伴</h3><span class="date">2026.09—2026.12</span></div>
+          <div class="job-role">在线教育企业｜约30人规模</div>
+          <ul>
+            <li>负责公司人事组织管理，推进招聘、岗位责任、试用期、绩效管理、新人培训及员工全生命周期事项。</li>
+            <li>承担研发中心业务伙伴工作，围绕项目进展、周报、会议事项和任务闭环推进跨部门协同。</li>
+            <li>规划并迭代人才盘点、项目管理看板、人事制度与表单工作台等管理工具原型。</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>宁波麦萌食品科技有限公司｜人力资源经理 / 主管</h3><span class="date">2025.01—2026.08</span></div>
+          <div class="job-role">制造业企业｜200人以上规模</div>
+          <ul>
+            <li>负责招聘、薪酬绩效、培训、员工关系、制度流程及人力成本等日常人事管理。</li>
+            <li>完成12类关键岗位招聘，支持3个新部门组建，新业务部门35天完成满编。</li>
+            <li>推动内部推荐、员工晋升及人员优化等工作，形成可量化的阶段性管理成果。</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>和合资产管理（上海）有限公司｜人力资源经理 / 主管</h3><span class="date">2021.01—2024.10</span></div>
+          <div class="job-role">组织建设与业务团队发展</div>
+          <ul>
+            <li>根据业务发展规划组织架构、部门职能、岗位设置及人员编制，参与组织变革。</li>
+            <li>带领人事团队开展招聘计划与实施，搭建人事团队。</li>
+            <li>推动宁波地区营销团队由7人发展至42人，团队业绩增长率达到210%。</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head"><h3>宁波东方人力资源服务有限公司｜猎头顾问</h3><span class="date">2017.02—2021.01</span></div>
+          <div class="job-role">制造业与互联网人才招聘</div>
+          <ul>
+            <li>负责岗位需求沟通、人才寻访、候选人评估、推荐报告、面试协调及录用谈判。</li>
+            <li>积累中高端人才寻访、客户需求理解和人才匹配经验。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="education"><b>教育背景：</b>宁波大学｜本科｜行政管理（专升本）　　<b>专业资格：</b>人力资源管理师（二级）</div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-panel">
+        <div><h2>让管理更清晰，让工具真正服务业务</h2><p>持续记录人力资源管理实践与AI工具应用，欢迎交流组织管理、人才发展及AI协同办公相关话题。</p></div>
+        <div class="contact-label">宁波 · 可通过招聘平台联系</div>
+      </div>
+    </section>
+
+    <footer><span>秦伟｜人力资源管理与AI应用实践作品集</span><span>公开展示内容已做脱敏处理，不包含企业内部代码、员工个人信息及未授权资料。</span></footer>
+  </main>
+</body>
+</html>
