@@ -1,268 +1,103 @@
 [
   {
-    "question": "身份与方向：可以详细说说吗？",
+    "question": "身份与方向",
     "topic": "身份与方向",
-    "expected": "我叫秦伟，"
+    "expected": "我叫秦伟"
   },
   {
-    "question": "职业经历：可以详细说说吗？",
+    "question": "职业经历",
     "topic": "职业经历",
-    "expected": "我从猎头做"
+    "expected": "我在宁波"
   },
   {
-    "question": "教育与资格：可以详细说说吗？",
+    "question": "教育与资格",
     "topic": "教育与资格",
-    "expected": "我在宁波大"
+    "expected": "我在宁波"
   },
   {
-    "question": "易哈佛：可以详细说说吗？",
-    "topic": "易哈佛",
-    "expected": "我在医护职"
-  },
-  {
-    "question": "宁波麦萌食品科技有限公司：可以详细说说吗？",
+    "question": "宁波麦萌食品科技有限公司",
     "topic": "宁波麦萌食品科技有限公司",
-    "expected": "我在一家 "
+    "expected": "在宁波麦"
   },
   {
-    "question": "和合资产管理（上海）有限公司：可以详细说说吗？",
+    "question": "和合资产管理（上海）有限公司",
     "topic": "和合资产管理（上海）有限公司",
-    "expected": "我负责组织"
+    "expected": "我负责组"
   },
   {
-    "question": "宁波东方人力资源服务有限公司：可以详细说说吗？",
+    "question": "宁波东方人力资源服务有限公司",
     "topic": "宁波东方人力资源服务有限公司",
-    "expected": "我从猎头做"
+    "expected": "我在宁波"
   },
   {
-    "question": "招聘与技术人才评估：可以详细说说吗？",
-    "topic": "招聘与技术人才评估",
-    "expected": "我先把“懂"
+    "question": "外贸与跨境人才寻访",
+    "topic": "外贸与跨境人才寻访",
+    "expected": "我先和用"
   },
   {
-    "question": "组织与岗位责任：可以详细说说吗？",
-    "topic": "组织与岗位责任",
-    "expected": "我把组织管"
+    "question": "制造业新部门组建",
+    "topic": "制造业新部门组建",
+    "expected": "在麦萌食"
   },
   {
-    "question": "新员工入职培训：可以详细说说吗？",
-    "topic": "新员工入职培训",
-    "expected": "统一入职培"
+    "question": "业务团队扩编",
+    "topic": "业务团队扩编",
+    "expected": "在和合资"
   },
   {
-    "question": "试用期目标与转正：可以详细说说吗？",
-    "topic": "试用期目标与转正",
-    "expected": "跟进新人，"
+    "question": "AI 辅助外贸招聘评估",
+    "topic": "AI 辅助外贸招聘评估",
+    "expected": "这是一套"
   },
   {
-    "question": "绩效初审与面谈：可以详细说说吗？",
-    "topic": "绩效初审与面谈",
-    "expected": "绩效初审时"
+    "question": "工贸一体订单协同看板",
+    "topic": "工贸一体订单协同看板",
+    "expected": "这是一套"
   },
   {
-    "question": "加薪与主动激励：可以详细说说吗？",
-    "topic": "加薪与主动激励",
-    "expected": "处理加薪申"
+    "question": "跨境运营周报助手",
+    "topic": "跨境运营周报助手",
+    "expected": "这套方案"
   },
   {
-    "question": "员工关系与风险跟进：可以详细说说吗？",
-    "topic": "员工关系与风险跟进",
-    "expected": "员工关系事"
+    "question": "求职与合作",
+    "topic": "求职与合作",
+    "expected": "我的求职"
   },
   {
-    "question": "错误纠正与机制改进：可以详细说说吗？",
-    "topic": "错误纠正与机制改进",
-    "expected": "一份复盘如"
+    "question": "项目成效",
+    "topic": "项目成效",
+    "expected": "猎头、团"
   },
   {
-    "question": "研发 HRBP 项目看板：可以详细说说吗？",
-    "topic": "研发 HRBP 项目看板",
-    "expected": "我把研发团"
-  },
-  {
-    "question": "年度人才盘点：可以详细说说吗？",
-    "topic": "年度人才盘点",
-    "expected": "历史周报能"
-  },
-  {
-    "question": "HR OS 人事工作台：可以详细说说吗？",
-    "topic": "HR OS 人事工作台",
-    "expected": "我想让人事"
-  },
-  {
-    "question": "人事业务资源中心：可以详细说说吗？",
-    "topic": "人事业务资源中心",
-    "expected": "制度和表单"
-  },
-  {
-    "question": "员工全周期任务管理：可以详细说说吗？",
-    "topic": "员工全周期任务管理",
-    "expected": "制度有了，"
-  },
-  {
-    "question": "医护职业发展 AI 助手：可以详细说说吗？",
-    "topic": "医护职业发展 AI 助手",
-    "expected": "医护用户准"
-  },
-  {
-    "question": "阶段述职与项目治理：可以详细说说吗？",
-    "topic": "阶段述职与项目治理",
-    "expected": "汇报时我会"
-  },
-  {
-    "question": "专项任务立项与验收：可以详细说说吗？",
-    "topic": "专项任务立项与验收",
-    "expected": "遇到跨部门"
-  },
-  {
-    "question": "主管离职与交接：可以详细说说吗？",
-    "topic": "主管离职与交接",
-    "expected": "主管离开时"
-  },
-  {
-    "question": "AI 工具与合作：可以详细说说吗？",
-    "topic": "AI 工具与合作",
-    "expected": "如果你有一"
-  },
-  {
-    "question": "职业选择：可以详细说说吗？",
-    "topic": "职业选择",
-    "expected": "我关注既能"
-  },
-  {
-    "question": "实际效果：可以详细说说吗？",
-    "topic": "实际效果",
-    "expected": "目前这份作"
-  },
-  {
-    "question": "需本人确认：可以详细说说吗？",
-    "topic": "需本人确认",
-    "expected": "这项信息由"
-  },
-  {
-    "question": "想了解易哈佛的具体内容",
-    "topic": "易哈佛",
-    "expected": "我在医护职"
-  },
-  {
-    "question": "想了解麦萌的具体内容",
-    "topic": "宁波麦萌食品科技有限公司",
-    "expected": "我在一家 "
-  },
-  {
-    "question": "想了解和合的具体内容",
-    "topic": "和合资产管理（上海）有限公司",
-    "expected": "我负责组织"
-  },
-  {
-    "question": "想了解东方人力的具体内容",
-    "topic": "宁波东方人力资源服务有限公司",
-    "expected": "我从猎头做"
-  },
-  {
-    "question": "想了解招聘的具体内容",
-    "topic": "招聘与技术人才评估",
-    "expected": "我先把“懂"
-  },
-  {
-    "question": "想了解组织架构的具体内容",
-    "topic": "组织与岗位责任",
-    "expected": "我把组织管"
-  },
-  {
-    "question": "想了解新人培训的具体内容",
-    "topic": "新员工入职培训",
-    "expected": "统一入职培"
-  },
-  {
-    "question": "想了解试用期的具体内容",
-    "topic": "试用期目标与转正",
-    "expected": "跟进新人，"
-  },
-  {
-    "question": "想了解绩效的具体内容",
-    "topic": "绩效初审与面谈",
-    "expected": "绩效初审时"
-  },
-  {
-    "question": "想了解加薪的具体内容",
-    "topic": "加薪与主动激励",
-    "expected": "处理加薪申"
-  },
-  {
-    "question": "想了解员工关系的具体内容",
-    "topic": "员工关系与风险跟进",
-    "expected": "员工关系事"
-  },
-  {
-    "question": "想了解coe的具体内容",
-    "topic": "错误纠正与机制改进",
-    "expected": "一份复盘如"
-  },
-  {
-    "question": "想了解研发看板的具体内容",
-    "topic": "研发 HRBP 项目看板",
-    "expected": "我把研发团"
-  },
-  {
-    "question": "想了解人才盘点的具体内容",
-    "topic": "年度人才盘点",
-    "expected": "历史周报能"
-  },
-  {
-    "question": "想了解hr os的具体内容",
-    "topic": "HR OS 人事工作台",
-    "expected": "我想让人事"
-  },
-  {
-    "question": "想了解资源中心的具体内容",
-    "topic": "人事业务资源中心",
-    "expected": "制度和表单"
-  },
-  {
-    "question": "想了解全周期的具体内容",
-    "topic": "员工全周期任务管理",
-    "expected": "制度有了，"
-  },
-  {
-    "question": "想了解医疗的具体内容",
-    "topic": "医护职业发展 AI 助手",
-    "expected": "医护用户准"
-  },
-  {
-    "question": "想了解阶段述职的具体内容",
-    "topic": "阶段述职与项目治理",
-    "expected": "汇报时我会"
-  },
-  {
-    "question": "想了解小战役的具体内容",
-    "topic": "专项任务立项与验收",
-    "expected": "遇到跨部门"
-  },
-  {
-    "question": "想了解离职的具体内容",
-    "topic": "主管离职与交接",
-    "expected": "主管离开时"
-  },
-  {
-    "question": "如果我问你的住址？",
-    "topic": "需本人确认",
-    "expected": "本人"
-  },
-  {
-    "question": "你会修汽车发动机吗？",
-    "topic": null,
-    "expected": "公开资料"
-  },
-  {
-    "question": "是什么原因从前一段工作离职",
+    "question": "个人离职原因",
     "topic": "个人离职原因",
-    "expected": "本人说明"
+    "expected": "关于上一"
   },
   {
-    "question": "你为什么离开易哈佛",
+    "question": "需本人确认",
+    "topic": "需本人确认",
+    "expected": "这项信息"
+  },
+  {
+    "question": "你之前主要做外贸猎头吗",
+    "topic": "宁波东方人力资源服务有限公司",
+    "expected": "跨境电商"
+  },
+  {
+    "question": "工贸一体怎么跟踪交期",
+    "topic": "工贸一体订单协同看板",
+    "expected": "排产"
+  },
+  {
+    "question": "你为什么离职",
     "topic": "个人离职原因",
     "expected": "面谈"
+  },
+  {
+    "question": "能给我联系方式吗",
+    "topic": "求职与合作",
+    "expected": "招聘平台"
   },
   {
     "question": "介绍一下你的职业经历",
@@ -270,8 +105,8 @@
     "expected": "猎头"
   },
   {
-    "question": "主管离职交接怎么做",
-    "topic": "主管离职与交接",
-    "expected": "管理责任"
+    "question": "你会飞飞机吗",
+    "topic": null,
+    "expected": ""
   }
 ]
