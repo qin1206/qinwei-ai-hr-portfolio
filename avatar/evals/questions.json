@@ -7,7 +7,7 @@
   {
     "question": "职业经历：可以详细说说吗？",
     "topic": "职业经历",
-    "expected": "2026."
+    "expected": "我从猎头做"
   },
   {
     "question": "教育与资格：可以详细说说吗？",
@@ -77,7 +77,7 @@
   {
     "question": "研发 HRBP 项目看板：可以详细说说吗？",
     "topic": "研发 HRBP 项目看板",
-    "expected": "研发周报原"
+    "expected": "我把研发团"
   },
   {
     "question": "年度人才盘点：可以详细说说吗？",
@@ -202,7 +202,7 @@
   {
     "question": "想了解研发看板的具体内容",
     "topic": "研发 HRBP 项目看板",
-    "expected": "研发周报原"
+    "expected": "我把研发团"
   },
   {
     "question": "想了解人才盘点的具体内容",
@@ -253,5 +253,25 @@
     "question": "你会修汽车发动机吗？",
     "topic": null,
     "expected": "公开资料"
+  },
+  {
+    "question": "是什么原因从前一段工作离职",
+    "topic": "个人离职原因",
+    "expected": "本人说明"
+  },
+  {
+    "question": "你为什么离开易哈佛",
+    "topic": "个人离职原因",
+    "expected": "面谈"
+  },
+  {
+    "question": "介绍一下你的职业经历",
+    "topic": "职业经历",
+    "expected": "猎头"
+  },
+  {
+    "question": "主管离职交接怎么做",
+    "topic": "主管离职与交接",
+    "expected": "管理责任"
   }
 ]
