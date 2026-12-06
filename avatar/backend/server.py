@@ -74,8 +74,14 @@ async def run(request,sql,*values):
         con.execute(sql,values)
 
 @app.get("/")
+@app.get("/index.html")
 def homepage():
     return FileResponse(ROOT/"web/index.html")
+
+@app.get("/QinWei_Resume_Preview.html")
+def resume_page():
+    return FileResponse(ROOT / "web" / "QinWei_Resume_Preview.html")
+
 
 @app.get("/admin")
 def admin_page():
