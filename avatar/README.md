@@ -1,12 +1,17 @@
 # 秦伟的数字分身
-[在线体验](https://qin1206.github.io/qinwei-ai-hr-portfolio/avatar/) · [下载完整源码包](https://github.com/qin1206/qinwei-ai-hr-portfolio/raw/refs/heads/main/downloads/qinwei-avatar-source.zip)
 
-公开页面使用内置问答，无需账号或 API Key。可点击职业经历、两类作品、四个推荐问题，也可以输入问题、展开资料来源、继续追问。页面适配手机和桌面。静态版的对话仅存在当前页面中。
+[在线体验](https://qin1206.github.io/qinwei-ai-hr-portfolio/avatar/) · [下载源码包](https://github.com/qin1206/qinwei-ai-hr-portfolio/raw/refs/heads/main/downloads/qinwei-avatar-source.zip)
+
+GitHub Pages 上的对话在浏览器里检索公开资料，支持口语问法、同义表达、同一条消息包含多个问题，以及围绕上一条回答继续追问。答案直接显示，附资料依据和可体验作品。公开版不上传访客输入，刷新页面后本次对话清空。
 
 ## 本地使用
-解压后打开 web/index.html 即可预览。使用 Python 3.11 或更高版本时，也可在 Windows 双击“启动本地服务.cmd”启动后台。后台访问 http://127.0.0.1:8001/admin，账号 qinwei，密码在启动时设置。
 
-## 文件
-web/ 包含访客与后台页面。knowledge/ 包含公开知识与回答规则。layout/ 包含首页结构和同步脚本。evals/ 包含问答测试。backend/ 是本地服务。cloudflare/ 是可选部署模板，部署前需配置自己的 D1、来源地址和服务端密钥。
-配置模型时设置 AVATAR_LLM_ENABLED=true、LLM_API_BASE、LLM_GENERATOR_MODEL 和 LLM_API_KEY。密钥仅由服务端读取。
-调整首页后运行 python layout/sync_layout.py。发布时将 web/index.html 复制到仓库 docs/avatar/index.html。运行 node evals/check.js 验证内置问题路由。
+打开 `web/index.html` 即可体验。使用 Python 3.11 或更高版本时，也可在 Windows 双击“启动本地服务.cmd”。后台地址是 http://127.0.0.1:8001/admin，账号为 qinwei，密码在启动时设置。
+
+## 编辑与验证
+
+公开回答在 `knowledge/cards.json`。口语同义词在 `knowledge/aliases.json`，机器可读资料与模型底稿 `knowledge/public.md` 一起维护。编辑完成后运行 `python layout/sync_layout.py` 更新预览与仓库内的公开页面。运行 `node evals/check.js` 检查问法、上下文、资料链接及隐私边界。
+
+## 可选模型服务
+
+自托管服务可配置 `AVATAR_LLM_ENABLED`、`LLM_API_BASE`、`LLM_GENERATOR_MODEL` 和服务端密钥 `LLM_API_KEY`。模型用于补充本地资料匹配不到的提问。网页对模型请求设有响应时限，超时或中断时回到本地资料检索。Cloudflare 模板需要另行配置 D1 和站点来源。GitHub Pages 可以独立使用，页面中无需填写密钥。

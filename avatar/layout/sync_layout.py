@@ -1,14 +1,43 @@
-"""Sync the editable visual layout into the standalone preview."""
+"""Sync public dialogue data and the editable layout into the static pages."""
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-layout = json.loads((root / "layout/frame.json").read_text(encoding="utf8"))
+repository = root.parent
+
+def read(path):
+    return (root / path).read_text(encoding="utf-8")
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+def replace_section(source, start_marker, end_marker, content):
+    start = source.index(start_marker) + len(start_marker)
+    end = source.index(end_marker, start)
+    return source[:start] + "\n" + content.strip() + "\n" + source[end:]
+
+layout = json.loads(read("layout/frame.json"))
 if len(layout["works"]) != 1 or len(layout["questions"]) != 4:
     raise ValueError("首页模板使用一个作品入口、四张推荐问题卡")
-page = root / "web/index.html"
-source = page.read_text(encoding="utf8")
-start = source.index("const layout=") + len("const layout=")
-end = source.index(";\nconst portrait", start)
-config = json.dumps(layout, ensure_ascii=False).replace("<", "\\u003c")
-page.write_text(source[:start] + config + source[end:], encoding="utf8")
+
+data = (
+    "const dialogueCards=" + encoded(json.loads(read("knowledge/cards.json"))) + ";\n"
+    "const dialogueAliases=" + encoded(json.loads(read("knowledge/aliases.json"))) + ";\n"
+    + read("evals/router.js")
+)
+pages = [root / "web/index.html"]
+pages.extend(
+    repository / path
+    for path in ("docs/avatar/index.html", "docs/avatar/trade/index.html")
+    if (repository / path).is_file()
+)
+for page in pages:
+    source = page.read_text(encoding="utf-8")
+    if page.parent.name != "trade":
+        start = source.index("const layout=") + len("const layout=")
+        end = source.index(";\nconst portrait", start)
+        source = source[:start] + encoded(layout) + source[end:]
+    source = replace_section(source, "/* dialogue styles */", "/* end dialogue styles */", read("web/chat.css"))
+    source = replace_section(source, "// dialogue data", "// end dialogue data", data)
+    source = replace_section(source, "// dialogue UI", "// end dialogue UI", read("web/chat.js"))
+    page.write_text(source, encoding="utf-8")
