@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人事业务资源中心 V5.1</title>
+<style>
+:root{
+ --navy:#14233b;--navy2:#1d3558;--blue:#3267e9;--blue2:#4d7ef3;--ink:#17243a;
+ --muted:#71809a;--line:#e4eaf3;--canvas:#f3f6fb;--paper:#fff;
+ --teal:#0c9a83;--green:#0b9876;--amber:#d98a22;--rose:#d65b70;--violet:#7957d5;
+ --shadow:0 12px 34px rgba(20,38,67,.07);--shadow-sm:0 5px 18px rgba(20,38,67,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#14243d 0%,#101d32 100%);color:#dbe5f5;padding:22px 15px 18px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 8px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#76a2ff,#3267e9);display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-1px;box-shadow:0 8px 22px rgba(50,103,233,.35)}
+.brand-name{font-weight:750;color:#fff;font-size:14px;letter-spacing:.2px}
+.brand-sub{font-size:9px;color:#8fa4c4;letter-spacing:1.5px;margin-top:2px}
+.nav-label{font-size:10px;letter-spacing:1.3px;color:#7890b3;padding:21px 10px 8px;font-weight:700}
+.nav-btn{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#b8c6dc;text-align:left;padding:10px 11px;border-radius:10px;margin:2px 0;font-size:12px;transition:.18s}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn.active{background:linear-gradient(90deg,rgba(75,126,243,.25),rgba(75,126,243,.12));color:#fff;box-shadow:inset 3px 0 #70a0ff}
+.nav-symbol{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;color:#a8c4ff;flex:none}
+.nav-btn.active .nav-symbol{background:#3267e9;color:#fff}
+.nav-count{margin-left:auto;font-size:10px;color:#8296b7;background:rgba(255,255,255,.07);padding:2px 7px;border-radius:20px}
+.sidebar-bottom{margin-top:auto;padding:16px 8px 2px}
+.local-note{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px;color:#aabbd5;font-size:10px;line-height:1.7}
+.local-note b{display:block;color:#e7efff;font-size:11px;margin-bottom:4px}
+.local-status{display:flex;align-items:center;gap:7px;margin-top:10px;color:#8fa4c4;font-size:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:#37c99b;box-shadow:0 0 0 4px rgba(55,201,155,.12)}
+.main{min-width:0}
+.topbar{height:72px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:10}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb b{color:#253651}
+.top-actions{display:flex;align-items:center;gap:9px}
+.search-wrap{position:relative;width:min(360px,34vw)}
+.search-wrap input{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:#f8faff;padding:0 14px 0 38px;outline:none;color:var(--ink);font-size:12px;transition:.2s}
+.search-wrap input:focus{border-color:#9ab5ff;box-shadow:0 0 0 3px rgba(50,103,233,.09);background:#fff}
+.search-icon{position:absolute;left:13px;top:9px;color:#8392aa;font-size:16px}
+.btn{border:1px solid var(--line);background:#fff;color:#40516e;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s;white-space:nowrap}
+.btn:hover{border-color:#b7c9ed;color:#2459d8;background:#f8faff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 14px rgba(50,103,233,.18)}
+.btn.primary:hover{background:#2559d7;border-color:#2559d7}
+.btn.ghost-dark{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#eef4ff}
+.btn.danger{color:#cf4b5e;border-color:#f2cbd1;background:#fff9fa}
+.btn.small{padding:7px 9px;font-size:10px;border-radius:8px}
+.page{max-width:1680px;margin:0 auto;padding:26px 30px 48px}
+.hero{background:linear-gradient(115deg,#142744 0%,#1d3c68 55%,#2c5aa2 100%);border-radius:20px;padding:27px 30px 25px;color:#fff;position:relative;overflow:hidden;box-shadow:0 15px 38px rgba(26,53,91,.18)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.1);border-radius:50%;pointer-events:none}
+.hero:before{width:370px;height:370px;right:70px;top:-230px}
+.hero:after{width:270px;height:270px;right:-75px;bottom:-200px}
+.hero-content{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#a9c2ed;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:25px;letter-spacing:.4px;margin:8px 0 7px;font-weight:780}
+.hero p{font-size:12px;color:#c1d1eb;margin:0;max-width:650px}
+.hero-right{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hero-chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);border-radius:12px;padding:10px 13px;min-width:112px}
+.hero-chip strong{display:block;font-size:18px;color:#fff}
+.hero-chip span{font-size:10px;color:#b4c8e8}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:13px}
+.kpi-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:700;flex:none}
+.kpi-icon.blue{background:#edf3ff;color:#3267e9}.kpi-icon.green{background:#e9f8f3;color:#0b9876}.kpi-icon.amber{background:#fff5e9;color:#d98a22}.kpi-icon.violet{background:#f3efff;color:#7957d5}
+.kpi-value{font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.4px}
+.kpi-label{font-size:10px;color:var(--muted);margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:26px 0 13px}
+.section-head h2{font-size:15px;margin:0;font-weight:760}
+.section-head p{font-size:10px;color:var(--muted);margin:3px 0 0}
+.text-link{color:var(--blue);font-size:10px;font-weight:700;border:0;background:transparent}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.category-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 16px 14px;text-align:left;position:relative;min-height:126px;box-shadow:var(--shadow-sm);transition:.2s;overflow:hidden}
+.category-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tone)}
+.category-card:hover{transform:translateY(-2px);border-color:#cbd9f2;box-shadow:var(--shadow)}
+.category-top{display:flex;justify-content:space-between;align-items:center}
+.category-no{font-size:9px;font-weight:800;letter-spacing:.6px;padding:4px 7px;border-radius:6px;background:var(--soft);color:var(--tone)}
+.category-symbol{font-size:17px;color:var(--tone)}
+.category-card h3{font-size:13px;margin:10px 0 4px}
+.category-card p{font-size:10px;color:var(--muted);margin:0;min-height:30px}
+.category-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef1f6;margin-top:10px;padding-top:9px;color:#72819a;font-size:9px}
+.category-foot b{color:#263955;font-size:11px}
+.home-bottom{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:15px;margin-top:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow-sm);overflow:hidden}
+.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel-head h3{font-size:12px;margin:0}
+.panel-body{padding:13px 17px}
+.recent-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #f0f3f8}
+.recent-row:last-child{border:0}
+.recent-icon{width:31px;height:31px;border-radius:9px;background:#f0f4fb;color:#4166a5;display:grid;place-items:center;font-size:12px;flex:none}
+.recent-main{min-width:0;flex:1}
+.recent-main b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-main span{font-size:9px;color:var(--muted)}
+.recent-open{border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:700}
+.empty-state{text-align:center;padding:25px 12px;color:#8996aa;font-size:11px}
+.category-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:15px;box-shadow:var(--shadow-sm)}
+.category-head-left{display:flex;gap:14px;align-items:flex-start}
+.category-large-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:21px;font-weight:750;flex:none}
+.category-head h1{font-size:19px;margin:0 0 5px}
+.category-head p{font-size:11px;color:var(--muted);margin:0;max-width:700px}
+.category-metrics{display:flex;gap:18px;align-items:center;flex:none}
+.category-metric{text-align:right}
+.category-metric b{font-size:17px;display:block}
+.category-metric span{font-size:9px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:14px 0}
+.toolbar-left{display:flex;gap:8px;align-items:center;flex:1;min-width:0}
+.toolbar input,.toolbar select{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font-size:10px;color:#40516e;outline:none}
+.toolbar input{width:min(340px,100%)}
+.toolbar input:focus,.toolbar select:focus{border-color:#9ab5ff}
+.segment{display:flex;gap:4px;background:#f2f5fa;padding:3px;border-radius:8px}
+.segment button{border:0;background:transparent;border-radius:6px;padding:6px 9px;font-size:9px;color:#73819a}
+.segment button.active{background:#fff;color:#285bda;box-shadow:0 1px 4px rgba(20,38,67,.1);font-weight:750}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.resource-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;display:flex;flex-direction:column;min-height:180px;box-shadow:var(--shadow-sm);transition:.18s;position:relative}
+.resource-card:hover{border-color:#c5d5f1;box-shadow:var(--shadow);transform:translateY(-1px)}
+.resource-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kind-pill{font-size:9px;font-weight:750;padding:4px 7px;border-radius:6px;background:#edf3ff;color:#3267e9}
+.kind-pill.online{background:#e8f8f2;color:#0b9876}
+.kind-pill.method{background:#f3efff;color:#7655d2}
+.kind-pill.doc{background:#fff5e9;color:#bb781d}
+.file-count{font-size:9px;color:#8290a6}
+.resource-card h3{font-size:13px;margin:11px 0 5px;line-height:1.4}
+.resource-card p{font-size:10px;color:#71809a;margin:0;line-height:1.65;min-height:34px}
+.resource-tags{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0 11px}
+.resource-tag{font-size:8px;color:#7a8aa3;background:#f4f6fa;padding:3px 6px;border-radius:5px}
+.resource-files{font-size:9px;color:#7d8ba2;line-height:1.5;margin-top:auto;padding-top:9px;border-top:1px solid #eff2f7;min-height:31px}
+.resource-files b{color:#596b86;font-weight:650}
+.resource-actions{display:flex;gap:7px;align-items:center;margin-top:10px}
+.resource-actions .btn{flex:1}
+.star-btn{border:0;background:#f6f8fc;color:#9aa7ba;border-radius:8px;width:30px;height:30px;font-size:15px}
+.star-btn.active{color:#e6a323;background:#fff7e7}
+.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.page-title h1{font-size:19px;margin:0}
+.page-title p{font-size:10px;color:var(--muted);margin:3px 0 0}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{text-align:left;color:#7b89a0;background:#f8faff;font-weight:700;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid #edf1f6;color:#43536e;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.file-name-cell{display:flex;align-items:center;gap:9px;min-width:230px}
+.ext-icon{width:29px;height:29px;border-radius:8px;background:#eef3fb;color:#4a6a9e;display:grid;place-items:center;font-size:8px;font-weight:800;text-transform:uppercase;flex:none}
+.ext-icon.html{background:#edf3ff;color:#3267e9}.ext-icon.xlsx{background:#e9f8f1;color:#15916e}.ext-icon.docx,.ext-icon.doc{background:#edf4ff;color:#3e6ac5}.ext-icon.pdf{background:#fff0f0;color:#ce5a5a}.ext-icon.png{background:#f4efff;color:#7957d5}
+.file-name-cell b{display:block;font-size:10px;color:#263752}
+.file-name-cell span{display:block;font-size:9px;color:#8491a5}
+.status-pill{font-size:8px;padding:4px 7px;border-radius:6px;background:#eef7f2;color:#18876d}
+.status-pill.archive{background:#f2f3f6;color:#7d8798}
+.record-badge{font-size:9px;padding:4px 7px;background:#eef3ff;color:#3267e9;border-radius:6px}
+.footer-note{font-size:9px;color:#94a0b3;text-align:center;padding:18px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,27,46,.52);backdrop-filter:blur(5px);z-index:50;display:none;align-items:center;justify-content:center;padding:22px}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:17px;box-shadow:0 24px 80px rgba(10,22,40,.28);width:min(980px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal.wide{width:min(1240px,100%)}
+.modal-head{padding:15px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-head h2{font-size:14px;margin:0}
+.modal-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.icon-close{border:0;background:#f3f6fa;color:#66758e;width:30px;height:30px;border-radius:8px;font-size:17px}
+.modal-body{padding:17px 19px;overflow:auto;min-height:0}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:#fcfdff}
+.viewer-layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:520px;max-height:calc(92vh - 125px)}
+.viewer-list{border-right:1px solid var(--line);padding:12px;overflow:auto;background:#fafcff}
+.viewer-list-title{font-size:9px;color:#8390a5;font-weight:750;margin:2px 4px 9px}
+.viewer-file{width:100%;border:1px solid transparent;background:transparent;border-radius:9px;padding:9px;text-align:left;display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;color:#4d5e79}
+.viewer-file:hover{background:#f1f5fb}
+.viewer-file.active{background:#edf3ff;border-color:#d8e4ff;color:#2458d4}
+.viewer-file .ext-icon{width:28px;height:28px}
+.viewer-file b{display:block;font-size:9px;line-height:1.4;word-break:break-word}
+.viewer-file span{font-size:8px;color:#8a97aa;display:block;margin-top:3px}
+.viewer-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.viewer-toolbar{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.viewer-toolbar .file-meta{font-size:9px;color:#7e8ba1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-actions{display:flex;gap:6px;flex-wrap:wrap}
+.viewer-preview{padding:14px;overflow:auto;min-height:0;flex:1;background:#f6f8fc}
+.preview-paper{background:#fff;border:1px solid #e6ebf3;border-radius:10px;padding:20px;min-height:100%;box-shadow:0 2px 8px rgba(20,38,67,.03)}
+.preview-paper h3{font-size:14px;margin:0 0 7px}
+.preview-paper .preview-note{font-size:9px;color:#8492a8;margin-bottom:12px}
+.docx-page{font-size:12px;line-height:1.9;color:#26354d;max-width:850px;margin:0 auto}
+.docx-page p{margin:5px 0}
+.preview-frame{width:100%;height:100%;min-height:460px;border:0;border-radius:8px;background:#fff}
+.preview-image{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:8px}
+.preview-warning{padding:20px;border:1px dashed #d4deed;background:#fbfcff;border-radius:10px;color:#6e7e97;font-size:11px;line-height:1.8}
+.sheet-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.sheet-tab{border:1px solid var(--line);background:#fff;color:#687993;padding:6px 9px;border-radius:7px;font-size:9px}
+.sheet-tab.active{background:#edf3ff;color:#285cdd;border-color:#cbdcff;font-weight:750}
+.sheet-tab.obsolete{opacity:.6;text-decoration:line-through}
+.sheet-wrap{overflow:auto;max-height:440px;border:1px solid #e7edf5;border-radius:8px;background:#fff}
+.sheet-table{border-collapse:collapse;min-width:100%;font-size:9px}
+.sheet-table td{border:1px solid #e8edf4;padding:6px 8px;min-width:70px;white-space:pre-wrap;max-width:250px;color:#34445e}
+.sheet-table .rownum{background:#f5f7fb;color:#9aa5b5;min-width:32px;text-align:center}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;color:#53647f;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ef;border-radius:8px;padding:9px 10px;outline:none;color:#283a57;background:#fff;font-size:11px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bb5f8;box-shadow:0 0 0 3px rgba(50,103,233,.08)}
+.field textarea{min-height:78px;resize:vertical}
+.form-hint{background:#f5f8fd;border:1px solid #e7edf6;color:#71819a;border-radius:9px;padding:9px 11px;font-size:9px;line-height:1.6;margin-bottom:13px}
+.editor{width:100%;min-height:55vh;border:1px solid var(--line);border-radius:9px;padding:12px;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#26354d;resize:vertical}
+.picker-search{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:10px;margin-bottom:8px}
+.asset-picker{max-height:185px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:7px;background:#fafcff}
+.asset-pick-row{display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:6px;font-size:9px;color:#52627c}
+.asset-pick-row:hover{background:#f0f4fa}
+.asset-pick-row span{flex:1}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#172944;color:#fff;padding:10px 15px;border-radius:9px;font-size:11px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.22s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media(max-width:1250px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{align-items:flex-start;flex-direction:column}.hero-right{justify-content:flex-start}}
+@media(max-width:900px){.app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:17px 8px}.brand{justify-content:center;padding:0 0 18px}.brand-text,.nav-label,.nav-btn .nav-text,.nav-count,.local-note,.local-status{display:none}.nav-btn{justify-content:center;padding:10px 5px}.nav-symbol{width:33px;height:33px}.sidebar-bottom{padding:10px 0}.topbar{padding:0 17px}.page{padding:20px 17px 35px}.search-wrap{width:240px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.app{display:block}.sidebar{height:auto;min-height:0;position:relative;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px}.brand{border:0;padding:0 8px 0 0;flex:none}.brand-mark{width:34px;height:34px}.brand-text,.nav-label,.sidebar-bottom{display:none}.nav-btn{width:auto;flex:none;padding:7px}.nav-btn .nav-text{display:none}.nav-count{display:none}.topbar{height:auto;min-height:62px;padding:10px 12px;gap:8px;flex-wrap:wrap}.crumb{display:none}.top-actions{width:100%}.search-wrap{width:auto;flex:1}.top-actions .btn{padding:8px}.page{padding:13px 12px 30px}.hero{padding:20px;border-radius:15px}.hero h1{font-size:20px}.hero-right{gap:7px}.hero-chip{min-width:95px;padding:8px}.kpi-grid{gap:8px;margin:12px 0 18px}.kpi{padding:11px;gap:8px}.kpi-icon{width:31px;height:31px}.kpi-value{font-size:18px}.category-grid,.resource-grid{grid-template-columns:1fr}.category-card{min-height:0}.home-bottom{grid-template-columns:1fr}.category-head{padding:14px;flex-direction:column}.category-metrics{justify-content:flex-start}.category-metric{text-align:left}.toolbar{align-items:stretch;flex-direction:column}.toolbar-left{flex-direction:column;align-items:stretch}.toolbar input{width:100%}.viewer-layout{grid-template-columns:1fr;max-height:calc(92vh - 110px)}.viewer-list{max-height:150px;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow:auto}.viewer-list-title{display:none}.viewer-file{min-width:175px;margin:0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal-backdrop{padding:8px}.modal{max-height:96vh}.modal-body{padding:13px}.viewer-preview{padding:8px}}
+
+/* V5.1 visual refinement: calmer hierarchy, larger readable type, balanced cards */
+:root{--canvas:#f4f7fc;--line:#e3eaf4;--muted:#697b96;--shadow:0 14px 36px rgba(25,45,78,.08);--shadow-sm:0 5px 18px rgba(25,45,78,.045)}
+body{font-size:14px;line-height:1.6}
+.app{grid-template-columns:248px minmax(0,1fr)}
+.sidebar{padding:22px 14px 18px}
+.brand{gap:11px;padding:4px 8px 23px}
+.brand-mark{width:42px;height:42px}
+.brand-name{font-size:14px}
+.brand-sub{font-size:9px;letter-spacing:1.25px}
+.nav-label{font-size:11px;letter-spacing:1px;padding:20px 10px 9px}
+.nav-btn{font-size:13px;padding:10px 11px;gap:10px}
+.nav-symbol{width:23px;height:23px;font-size:13px}
+.nav-count{font-size:11px}
+.topbar{height:76px;padding:0 clamp(20px,2.3vw,38px);gap:18px}
+.crumb{font-size:13px}
+.top-actions{gap:9px}
+.search-wrap{width:min(420px,34vw)}
+.search-wrap input{height:42px;font-size:13px;padding-left:40px}
+.search-icon{top:10px}
+.btn{font-size:12px;padding:10px 13px;border-radius:10px}
+.btn.small{font-size:11px;padding:8px 10px}
+.page{max-width:1740px;padding:30px clamp(22px,2.4vw,42px) 54px}
+.hero{border-radius:22px;padding:32px 36px 31px;box-shadow:0 18px 42px rgba(26,53,91,.15)}
+.hero-content{gap:30px}
+.hero-copy{max-width:760px}
+.eyebrow{font-size:10px;letter-spacing:2px}
+.hero h1{font-size:29px;line-height:1.25;margin:10px 0 9px;letter-spacing:.1px}
+.hero p{font-size:13px;line-height:1.75;max-width:710px}
+.hero-right{gap:11px}
+.hero-chip{min-width:118px;padding:12px 15px;border-radius:13px}
+.hero-chip strong{font-size:21px}
+.hero-chip span{font-size:11px}
+.kpi-grid{gap:16px;margin:18px 0 20px}
+.kpi{padding:17px 19px;gap:14px;border-radius:15px}
+.kpi-icon{width:41px;height:41px;font-size:18px}
+.kpi-value{font-size:24px}
+.kpi-label{font-size:12px;margin-top:4px}
+.home-note{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 0 28px;border:1px solid #e2eaf6;border-left:3px solid #6f91d9;border-radius:11px;background:#f9fbff;color:#637590}
+.home-note-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none;background:#eaf1ff;color:#426cc4;font-weight:800;font-size:13px}
+.home-note div{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;min-width:0}
+.home-note b{font-size:12px;color:#344966;white-space:nowrap}
+.home-note span:last-child{font-size:12px;line-height:1.55}
+.section-head{margin:30px 0 17px;align-items:center}
+.section-head h2{font-size:19px;letter-spacing:.1px}
+.section-head p{font-size:12px;margin-top:4px;line-height:1.55}
+.section-count{font-size:12px;color:#7889a2;white-space:nowrap}
+.section-count span{padding:0 5px;color:#c0cada}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.category-card{min-height:174px;padding:21px 22px 17px;border-radius:17px;box-shadow:0 4px 16px rgba(25,45,78,.045)}
+.category-card:before{width:4px}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(25,45,78,.09)}
+.category-top{min-height:25px}
+.category-no{font-size:10px;letter-spacing:.7px;padding:5px 8px;border-radius:7px}
+.category-no i{font-style:normal;opacity:.65;font-weight:650}
+.category-symbol{font-size:20px}
+.category-main{margin-top:12px;min-height:62px}
+.category-card h3{font-size:17px;line-height:1.4;margin:0 0 6px;font-weight:760;color:#1d2b43}
+.category-card p{font-size:12px;line-height:1.65;color:#71819a;margin:0;min-height:0;max-width:95%}
+.category-foot{margin-top:13px;padding-top:11px;font-size:11px;line-height:1.4;color:#7788a1;gap:8px}
+.category-foot b{font-size:12px;color:#344762}
+.category-foot em{font-style:normal;color:#c0cada;padding:0 2px}
+.category-enter{color:var(--blue);font-size:11px;font-weight:700;white-space:nowrap}
+.category-enter i{font-style:normal;font-size:14px;margin-left:3px}
+.home-bottom{gap:17px;margin-top:23px}
+.panel{border-radius:16px}
+.panel-head{padding:15px 18px}
+.panel-head h3{font-size:14px}
+.panel-body{padding:13px 18px}
+.recent-row{gap:12px;padding:12px 0}
+.recent-icon{width:34px;height:34px;font-size:14px}
+.recent-main b{font-size:13px}
+.recent-main span{font-size:11px}
+.recent-open{font-size:12px}
+.file-count{font-size:11px}
+.footer-note{font-size:11px;padding-top:22px}
+/* Resource and category detail pages share the same readable scale. */
+.category-head{padding:22px 24px;border-radius:17px;margin-bottom:17px}
+.category-large-icon{width:52px;height:52px;font-size:23px}
+.category-head h1{font-size:22px}
+.category-head p{font-size:13px;line-height:1.65}
+.category-metric b{font-size:20px}
+.category-metric span{font-size:11px}
+.toolbar{padding:12px 14px;margin:16px 0;border-radius:13px}
+.toolbar input,.toolbar select{height:40px;font-size:12px;padding:0 12px}
+.segment button{font-size:11px;padding:7px 11px}
+.resource-grid{gap:16px}
+.resource-card{padding:19px 20px 17px;min-height:205px;border-radius:16px}
+.kind-pill{font-size:10px;padding:5px 8px}
+.resource-card h3{font-size:16px;line-height:1.45;margin:12px 0 6px}
+.resource-card p{font-size:12px;line-height:1.7;min-height:42px}
+.resource-tags{gap:6px;margin:11px 0 12px}
+.resource-tag{font-size:10px;padding:4px 7px}
+.resource-files{font-size:11px;line-height:1.6;padding-top:10px;min-height:37px}
+.resource-actions{gap:8px;margin-top:12px}
+.page-title h1{font-size:22px}
+.page-title p{font-size:12px}
+table{font-size:12px}
+th{font-size:11px;padding:12px 14px}
+td{font-size:12px;padding:12px 14px}
+.file-name-cell b{font-size:12px}
+.file-name-cell span{font-size:10px}
+.status-pill,.record-badge{font-size:10px}
+@media(max-width:1400px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.page{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content{align-items:flex-start;flex-direction:column}.hero-right{justify-content:flex-start}.topbar{padding:0 20px}.search-wrap{width:min(340px,30vw)}}
+@media(max-width:900px){.app{grid-template-columns:72px minmax(0,1fr)}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 17px}.page{padding:20px 17px 35px}}
+@media(max-width:640px){.category-grid,.resource-grid{grid-template-columns:1fr}.category-card{min-height:160px;padding:18px}.category-card h3{font-size:17px}.category-card p{font-size:12px}.home-note{align-items:flex-start}.home-note div{display:block}.home-note b{display:block;margin-bottom:3px}.hero h1{font-size:22px}.hero p{font-size:12px}.section-head{align-items:flex-start;flex-direction:column}.section-count{font-size:11px}.kpi-label{font-size:11px}.resource-card{min-height:190px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">HR</div><div class="brand-text"><div class="brand-name">人事业务资源中心</div><div class="brand-sub">HR RESOURCE WORKSPACE · V5.1</div></div></div>
+  <div class="nav-label">工作台</div>
+  <button class="nav-btn active" data-action="home"><span class="nav-symbol">⌂</span><span class="nav-text">资源总览</span></button>
+  <button class="nav-btn" data-action="all"><span class="nav-symbol">▦</span><span class="nav-text">全部业务工具</span><span class="nav-count" id="navAllCount"></span></button>
+  <div class="nav-label">业务分类</div>
+  <div id="categoryNav"></div>
+  <div class="nav-label">资料与记录</div>
+  <button class="nav-btn" data-action="files"><span class="nav-symbol">▤</span><span class="nav-text">全部源文件</span><span class="nav-count" id="navFileCount"></span></button>
+  <button class="nav-btn" data-action="records"><span class="nav-symbol">☷</span><span class="nav-text">填写记录</span><span class="nav-count" id="navRecordCount"></span></button>
+  <div class="sidebar-bottom">
+   <div class="local-note"><b>本地业务工作台</b>表单记录与资料替换保存在当前浏览器。可导出完整备份，在其他设备恢复。</div>
+   <div class="local-status"><span class="dot"></span>本地存储已启用</div>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div class="crumb">人事管理 / <b id="crumbCurrent">资源总览</b></div>
+   <div class="top-actions">
+    <div class="search-wrap"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="搜索制度、表单、文件名称或关键词..." autocomplete="off"></div>
+    <button class="btn" data-action="manage-categories">编辑分类</button>
+    <button class="btn primary" data-action="new-resource">＋ 新增资源</button>
+    <button class="btn" data-action="backup">数据备份</button>
+    <button class="btn" data-action="download-html">下载HTML</button>
+   </div>
+  </header>
+  <div class="page" id="mainContent"></div>
+ </main>
+</div>
+
+<!-- Source viewer -->
+<div class="modal-backdrop" id="sourceModal">
+ <div class="modal wide">
+  <div class="modal-head"><div><h2 id="sourceTitle">源文件预览</h2><div class="modal-sub" id="sourceSubtitle">选择文件查看原始内容</div></div><button class="icon-close" data-action="close-modal" data-target="sourceModal">×</button></div>
+  <div class="viewer-layout">
+   <div class="viewer-list"><div class="viewer-list-title">关联文件</div><div id="viewerFileList"></div></div>
+   <div class="viewer-main">
+    <div class="viewer-toolbar"><div class="file-meta" id="viewerFileMeta">—</div><div class="viewer-actions">
+     <button class="btn small" data-action="download-source">下载原件</button>
+     <button class="btn small" data-action="open-original">新窗口打开</button>
+     <button class="btn small" id="editSourceBtn" data-action="edit-source">编辑HTML/TXT</button>
+     <button class="btn small primary" data-action="replace-source">上传替换</button>
+     <input type="file" id="replaceSourceInput" class="hidden">
+    </div></div>
+    <div class="viewer-preview" id="viewerPreview"><div class="preview-paper"><div class="empty-state">请选择左侧文件</div></div></div>
+   </div>
+  </div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="sourceModal">关闭</button></div>
+ </div>
+</div>
+
+<!-- Resource editor -->
+<div class="modal-backdrop" id="resourceModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2 id="resourceModalTitle">新增业务资源</h2><div class="modal-sub">维护分类、名称、说明和关联源文件</div></div><button class="icon-close" data-action="close-modal" data-target="resourceModal">×</button></div>
+  <div class="modal-body">
+   <form id="resourceForm">
+    <input type="hidden" id="resourceId">
+    <div class="form-grid">
+     <div class="field"><label>资源名称</label><input id="resourceName" required placeholder="例如：候选人评估表"></div>
+     <div class="field"><label>所属分类</label><select id="resourceCategory"></select></div>
+     <div class="field"><label>资源类型</label><select id="resourceKind"><option>原始表单</option><option>制度文件</option><option>方法文件</option><option>面试工具</option><option>考核表</option><option>协议文件</option><option>证明文件</option><option>在线表单</option><option>使用说明</option><option>其他资料</option></select></div>
+     <div class="field"><label>卡片标签（用逗号分隔）</label><input id="resourceTags" placeholder="Excel, 招聘, 可编辑"></div>
+     <div class="field full"><label>用途说明</label><textarea id="resourceDesc" required placeholder="说明这个资源在什么业务场景下使用"></textarea></div>
+     <div class="field full"><label>在线表单字段定义（仅资源类型选择“在线表单”时填写）</label><textarea id="resourceFormFields" style="min-height:105px" placeholder="员工姓名|name|text\n所属部门|dept|text\n事项说明|reason|textarea\n审批结论|decision|select|同意/不同意"></textarea><div class="form-hint">每行一个字段，格式：字段名称|字段key|类型|选项。类型支持 text、date、number、textarea、select；select选项用 / 分隔。已有在线表单可在这里修改字段。</div></div>
+     <div class="field full"><label>关联现有源文件</label><input class="picker-search" id="assetPickerSearch" placeholder="搜索现有源文件..."><div class="asset-picker" id="assetPicker"></div></div>
+     <div class="field full"><label>上传新源文件（可多选）</label><input type="file" id="newResourceFiles" multiple><div class="form-hint">上传的文件会作为该资源的原始附件保存在本浏览器。新增或替换文件后，建议导出完整备份。</div></div>
+    </div>
+   </form>
+  </div>
+  <div class="modal-foot"><button class="btn danger hidden" id="deleteResourceBtn" data-action="delete-resource">删除资源</button><button class="btn" data-action="close-modal" data-target="resourceModal">取消</button><button class="btn primary" data-action="save-resource">保存资源</button></div>
+ </div>
+</div>
+
+<!-- Category manager -->
+<div class="modal-backdrop" id="categoryModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2>业务分类管理</h2><div class="modal-sub">新增、修改、调整分类名称；删除前需先移走该分类下的资源。</div></div><button class="icon-close" data-action="close-modal" data-target="categoryModal">×</button></div>
+  <div class="modal-body">
+   <div class="panel" style="box-shadow:none"><div class="panel-head"><h3 id="categoryFormTitle">新增分类</h3></div><div class="panel-body">
+    <form id="categoryForm"><input type="hidden" id="categoryId">
+     <div class="form-grid">
+      <div class="field"><label>分类名称</label><input id="categoryName" required placeholder="例如：员工关系与沟通"></div>
+      <div class="field"><label>分类编号</label><input id="categoryNo" placeholder="例如：13"></div>
+      <div class="field full"><label>分类说明</label><input id="categoryDesc" required placeholder="简要说明本分类包含的业务内容"></div>
+     </div>
+     <div style="display:flex;justify-content:flex-end;gap:7px;margin-top:10px"><button class="btn small" type="button" data-action="reset-category">清空</button><button class="btn small primary" type="submit">保存分类</button></div>
+    </form>
+   </div></div>
+   <div style="height:12px"></div>
+   <div class="table-wrap panel"><table><thead><tr><th>编号</th><th>分类</th><th>资源数量</th><th>操作</th></tr></thead><tbody id="categoryRows"></tbody></table></div>
+  </div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="categoryModal">完成</button></div>
+ </div>
+</div>
+
+<!-- Online form -->
+<div class="modal-backdrop" id="formModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2 id="formModalTitle">在线填写</h2><div class="modal-sub" id="formModalSub">填写后保存至当前浏览器</div></div><button class="icon-close" data-action="close-modal" data-target="formModal">×</button></div>
+  <div class="modal-body">
+   <div class="form-hint">这是工作台内置的在线登记工具，不冒充已有的Word / Excel原件。填写记录保存在当前浏览器；请勿录入身份证号、银行卡号等非必要敏感信息。</div>
+   <form id="onlineForm"><div class="form-grid" id="onlineFields"></div></form>
+  </div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="formModal">取消</button><button class="btn primary" data-action="save-record">保存记录</button></div>
+ </div>
+</div>
+
+<!-- HTML/TXT editor -->
+<div class="modal-backdrop" id="editorModal">
+ <div class="modal wide">
+  <div class="modal-head"><div><h2 id="editorTitle">编辑源文件</h2><div class="modal-sub">仅对HTML / TXT等文本源文件提供浏览器内编辑。</div></div><button class="icon-close" data-action="close-modal" data-target="editorModal">×</button></div>
+  <div class="modal-body"><textarea id="sourceEditor" class="editor" spellcheck="false"></textarea></div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="editorModal">取消</button><button class="btn primary" data-action="save-source-text">保存修改</button></div>
+ </div>
+</div>
+
+<!-- Records detail -->
+<div class="modal-backdrop" id="recordModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2 id="recordModalTitle">填写记录</h2><div class="modal-sub" id="recordModalSub"></div></div><button class="icon-close" data-action="close-modal" data-target="recordModal">×</button></div>
+  <div class="modal-body" id="recordDetail"></div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="recordModal">关闭</button></div>
+ </div>
+</div>
+
+<!-- Data backup -->
+<div class="modal-backdrop" id="backupModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2>数据备份与迁移</h2><div class="modal-sub">备份分类、资源、填写记录及上传 / 替换的源文件</div></div><button class="icon-close" data-action="close-modal" data-target="backupModal">×</button></div>
+  <div class="modal-body">
+   <div class="form-hint">本工作台为单HTML离线版。数据保存在当前浏览器，不会自动同步到其他员工电脑。要在其他设备恢复，请导出完整备份并在另一台设备导入。</div>
+   <div class="panel" style="box-shadow:none;margin-bottom:12px"><div class="panel-head"><h3>导出当前工作台数据</h3></div><div class="panel-body"><p style="font-size:10px;color:#72819a;margin:0 0 10px">包含自定义分类、资源、表单记录、源文件替换和新增上传文件。</p><button class="btn primary" data-action="export-backup">下载完整备份 JSON</button></div></div>
+   <div class="panel" style="box-shadow:none"><div class="panel-head"><h3>从备份恢复</h3></div><div class="panel-body"><p style="font-size:10px;color:#72819a;margin:0 0 10px">选择此前导出的完整备份JSON。恢复会覆盖当前浏览器中的工作台配置，请先备份当前数据。</p><input type="file" id="importBackupInput" accept=".json,application/json"></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn" data-action="close-modal" data-target="backupModal">关闭</button></div>
+ </div>
+</div>
+
+<input type="file" id="hiddenImport" class="hidden" accept=".json,application/json">
+<div class="toast" id="toast"></div>
+
+<script id="app-data" type="application/json">{"categories":[{"id":"org","no":"01","name":"组织与岗位","short":"组织规划、部门职责、岗位责任与任职标准","desc":"把组织架构、部门职责、岗位责任、权限资源和任职标准放在一起管理。","symbol":"◈","tone":"blue"},{"id":"recruit","no":"02","name":"招聘与选拔","short":"招聘需求、岗位画像、面试核验、候选人评估","desc":"招聘需求、岗位画像、JD、面试题库、候选人评估与背景核验工具。","symbol":"⌕","tone":"violet"},{"id":"entry","no":"03","name":"录用与入职","short":"录用审批、Offer通知、劳动合同与入职登记","desc":"内部录用审批、对外Offer、劳动合同和员工入职登记分开使用。","symbol":"↗","tone":"teal"},{"id":"probation","no":"04","name":"试用期与转正","short":"试用期制度、阶段考核、转正评审与延长协议","desc":"试用期标准、7天双向考核、月度评价、转正审批和延长协议。","symbol":"◷","tone":"amber"},{"id":"performance","no":"05","name":"绩效与奖惩","short":"绩效考核、绩效面谈、贡献奖励与履职改进","desc":"绩效评价、结果面谈、奖励、履职改进和不胜任处理相关资料。","symbol":"↗","tone":"blue"},{"id":"salary","no":"06","name":"薪酬与福利","short":"加薪制度、薪酬调整及审批记录","desc":"薪酬政策、加薪流程及调薪审批记录。敏感薪酬数据请按权限管理。","symbol":"¥","tone":"green"},{"id":"relations","no":"07","name":"员工关系与沟通","short":"员工面谈、关系风险识别与处理","desc":"员工沟通、面谈记录、风险识别和处理记录。","symbol":"◎","tone":"teal"},{"id":"exit","no":"08","name":"离职管理","short":"离职申请、解除协议、离职证明与交接","desc":"离职办理、劳动关系终止、离职证明和工作交接资料。","symbol":"↘","tone":"rose"},{"id":"operations","no":"09","name":"HRBP与人事运营","short":"HRBP运行、COE纠错、业务支持与管理复盘","desc":"人事部门日常运行方法、HRBP工具、COE纠错和管理复盘资料。","symbol":"⌘","tone":"violet"}],"resources":[{"id":"org-duty-method","category":"org","title":"部门职责与岗位责任处理方法","desc":"明确部门结果、岗位责任、权限资源、验收人和责任委任。","kind":"方法文件","sourceIds":["org_12"],"tags":["HTML","岗位管理"]},{"id":"org-duty-confirm","category":"org","title":"部门职责 / 岗位责任确认表","desc":"在线登记部门、岗位使命、关键职责、交付结果、权限资源及验收标准。","kind":"在线表单","sourceIds":[],"tags":["在线填写"],"formFields":[["部门名称","dept","text"],["岗位名称","role","text"],["岗位使命 / 核心价值","mission","textarea"],["关键职责","duties","textarea"],["关键交付结果","deliverables","textarea"],["验收标准 / 衡量指标","metrics","textarea"],["权限与资源","authority","textarea"],["直属负责人 / 验收人","owner","text"],["生效日期","effective","date"]]},{"id":"recruit-demand-profile","category":"recruit","title":"招聘需求与人才画像","desc":"招聘需求分析、人才画像及岗位要求，作为招聘启动和筛选依据。","kind":"原始表单","sourceIds":[],"tags":["Excel","招聘需求"]},{"id":"recruit-jd-standard","category":"recruit","title":"招聘岗位JD与用人标准","desc":"岗位职责、任职条件及用人标准，供招聘发布和候选人筛选使用。","kind":"原始表单","sourceIds":[],"tags":["Excel","岗位标准"]},{"id":"recruit-candidate","category":"recruit","title":"候选人评估表","desc":"候选人综合评估工具，包含Excel原表与独立HTML评估工具。","kind":"原始表单","sourceIds":["recruit_04"],"tags":["Excel","HTML","候选人评估"]},{"id":"recruit-interview-method","category":"recruit","title":"面试方法与岗位核验问答","desc":"选人方法、技术岗位检验问答及人力资源 / 前端岗位能力问答。","kind":"面试工具","sourceIds":["org_03","org_04","org_05","org_08"],"tags":["HTML","面试题库"]},{"id":"recruit-bingo","category":"recruit","title":"岗位底子宾果图","desc":"人力资源、前端和后端岗位能力识别参考图，供面试时勾选与追问。","kind":"面试工具","sourceIds":[],"tags":["能力识别"]},{"id":"recruit-bingo-tools","category":"recruit","title":"岗位宾果与面试核验工具","desc":"可交互填写的后端、前端、人力资源岗位底子宾果与面试核验工具。","kind":"HTML工具","sourceIds":["recruit_01","recruit_02","recruit_03"],"tags":["HTML","可交互"]},{"id":"recruit-guide","category":"recruit","title":"招聘工具使用说明","desc":"招聘管理工具包的使用说明，供人事部门统一使用口径。","kind":"使用说明","sourceIds":[],"tags":["说明"]},{"id":"recruit-background","category":"recruit","title":"候选人背景核验记录表","desc":"记录核验渠道、核验对象、工作经历及学历信息核实结果和待确认事项。","kind":"在线表单","sourceIds":[],"tags":["在线填写"],"formFields":[["候选人姓名","name","text"],["应聘岗位","role","text"],["核验人","verifier","text"],["核验日期","date","date"],["核验项目","items","textarea"],["核验渠道 / 联系对象","channels","textarea"],["核验事实与证据","facts","textarea"],["差异 / 风险说明","risks","textarea"],["核验结论","result","select",["通过","待补充核实","存在重大差异","不通过"]]]},{"id":"entry-offer","category":"entry","title":"Offer录用通知书","desc":"向候选人发出的正式录用通知原件。注意：这是对外Offer，不是内部录用审批表，也不是员工入职登记表。","kind":"Word原件","sourceIds":[],"tags":["Offer"]},{"id":"entry-contract","category":"entry","title":"劳动合同与竞业限制协议","desc":"劳动合同及特定岗位适用的竞业限制协议，使用前核对适用范围和现行版本。","kind":"协议文件","sourceIds":[],"tags":["协议"]},{"id":"entry-approval","category":"entry","title":"录用审批确认表","desc":"内部确认候选人、部门岗位、薪酬、试用期、到岗日期、背调结论及审批意见。","kind":"在线表单","sourceIds":[],"tags":["在线填写"],"formFields":[["候选人姓名","name","text"],["录用部门 / 岗位","role","text"],["用工类型","employment","select",["正式员工","实习生","兼职","其他"]],["面试结论","interview","select",["通过","附条件通过","不通过"]],["背景核验结论","background","select",["通过","待补充核实","不通过","不适用"]],["拟定薪酬方案","salary","textarea"],["试用期时长","probation","text"],["预计到岗日期","start","date"],["审批意见","opinion","textarea"],["审批结论","decision","select",["同意录用","补充材料后审批","不同意录用"]]]},{"id":"entry-register","category":"entry","title":"员工入职登记表","desc":"登记员工入职基础信息、部门岗位、直属负责人、入职日期、合同与资料收集情况。与Offer通知书分开管理。","kind":"在线表单","sourceIds":[],"tags":["在线填写"],"formFields":[["员工姓名","name","text"],["所属部门","dept","text"],["岗位名称","role","text"],["直属负责人","manager","text"],["入职日期","joinDate","date"],["合同签署状态","contract","select",["已签署","待签署","不适用"]],["入职资料收集情况","docs","select",["齐全","部分缺失","待核验"]],["入职宣导完成情况","orientation","select",["已完成","未完成","部分完成"]],["备注","notes","textarea"]]},{"id":"probation-policy","category":"probation","title":"员工试用期管理办法（修订版）","desc":"试用期管理与考核标准。历史版本另行归档，当前以修订版为参考，正式启用前核对审批状态。","kind":"制度文件","sourceIds":[],"tags":["修订版"]},{"id":"probation-7day","category":"probation","title":"入职7天双向考核表","desc":"记录入职初期员工与公司的双向评估情况。","kind":"考核表","sourceIds":[],"tags":["Excel","7天考核"]},{"id":"probation-master","category":"probation","title":"试用期与转正管理工具包（整合版）","desc":"整合试用期、转正审批及相关考核工作表，避免旧版工作簿重复使用。","kind":"整合工作簿","sourceIds":[],"tags":["Excel","整合版"]},{"id":"probation-extension","category":"probation","title":"试用期延长协议（范本）","desc":"用于依法依规办理试用期相关协议事项，使用前核验适用条件。","kind":"协议文件","sourceIds":[],"tags":["协议"]},{"id":"probation-rd","category":"probation","title":"研发中心全栈岗位试用期管理与月度评分","desc":"研发中心岗位专用试用期办法与月度评分文件，不作为全公司通用版本。","kind":"部门专用","sourceIds":["org_13"],"tags":["HTML","研发中心专用"]},{"id":"performance-general","category":"performance","title":"绩效考核（通用版）","desc":"绩效评价工作簿，包含不同岗位 / 项目的考核工作表；启用前确认当前适用岗位版本。","kind":"考核表","sourceIds":[],"tags":["Excel","绩效"]},{"id":"performance-review","category":"performance","title":"绩效初审与绩效面谈工作表","desc":"用于绩效初审、面谈、加扣分及结果核对。","kind":"考核表","sourceIds":[],"tags":["Excel","面谈"]},{"id":"performance-reward","category":"performance","title":"奖惩与履职改进整合方法","desc":"区分贡献奖励、履职改进与COE处理，配套事实核实、责任认定、审批及结果告知。","kind":"方法文件","sourceIds":["org_19"],"tags":["HTML","奖惩"]},{"id":"performance-notice","category":"performance","title":"履职改进告知书与严正警告函","desc":"用于履职改进沟通及纪律告知。使用时应以已生效制度、事实证据和适用程序为依据。","kind":"告知文件","sourceIds":[],"tags":["员工签收"]},{"id":"performance-incompetence","category":"performance","title":"入职后不胜任处理方法","desc":"从岗位标准、任务、资源、带教、反馈和事实证据出发，进行胜任判断与后续处理。","kind":"方法文件","sourceIds":["org_16"],"tags":["HTML","履职改进"]},{"id":"salary-raise","category":"salary","title":"加薪制度及流程","desc":"加薪制度、流程及工作表单。薪酬数据属于敏感资料，应控制访问范围。","kind":"制度与表单","sourceIds":[],"tags":["Excel","薪酬"]},{"id":"salary-adjust","category":"salary","title":"薪酬调整审批记录","desc":"登记调薪原因、调整前后薪酬、拟生效日期、审批意见和执行核对。","kind":"在线表单","sourceIds":[],"tags":["在线填写","权限敏感"],"formFields":[["员工姓名 / 编号（可脱敏）","name","text"],["所属部门 / 岗位","role","text"],["调整类型","type","select",["调薪","加薪","降薪","薪酬结构调整","其他"]],["调整前薪酬","before","text"],["拟调整后薪酬","after","text"],["调整原因与依据","reason","textarea"],["拟生效日期","effective","date"],["审批意见","opinion","textarea"],["执行核对结果","close","textarea"]]},{"id":"relations-interview","category":"relations","title":"人事面谈记录表","desc":"记录员工沟通背景、面谈重点、事实反馈、双方意见和后续处理建议。","kind":"面谈表","sourceIds":[],"tags":["Excel","面谈"]},{"id":"relations-risk","category":"relations","title":"员工关系风险识别与处理表","desc":"识别员工状态、主动性、情绪沟通、绩效、试用期、离职倾向、薪酬和岗位适配风险。","kind":"风险工具","sourceIds":[],"tags":["Excel","员工关系"]},{"id":"exit-form","category":"exit","title":"员工离职表","desc":"员工离职申请及离职办理基础记录。","kind":"离职表单","sourceIds":[],"tags":["离职"]},{"id":"exit-certificate","category":"exit","title":"员工离职证明（上下联）","desc":"离职证明原始文件。下载后按实际员工信息填写并核对。","kind":"证明文件","sourceIds":[],"tags":["证明"]},{"id":"exit-handover","category":"exit","title":"主管离职交接清单","desc":"用于主管岗位离职时的工作交接、资料移交和责任确认。","kind":"交接表","sourceIds":[],"tags":["Excel","交接"]},{"id":"exit-agreement","category":"exit","title":"解除劳动合同协议（协商解除）","desc":"协商解除协议范本。使用前应核对解除原因、协商内容和适用程序。","kind":"协议文件","sourceIds":[],"tags":["协议"]},{"id":"ops-main-plan","category":"operations","title":"组织与人才管理执行纲要（主方案）","desc":"公司组织与人才管理主方案，作为招聘、岗位责任、试用期、绩效与持续改进等工作的参考总纲。","kind":"主方案","sourceIds":["org_02"],"tags":["HTML","总纲"]},{"id":"ops-hrbp","category":"operations","title":"HRBP管理办法与每周运行跟进表","desc":"HRBP职责边界、每周运行方法及配套跟进表。","kind":"运行工具","sourceIds":["org_20"],"tags":["HTML","Excel"]},{"id":"ops-coe","category":"operations","title":"COE错误纠正方法与报告模板","desc":"记录事件事实、根因、纠正预防措施、Owner、验证证据和关闭结论。","kind":"改进工具","sourceIds":["org_17","org_18"],"tags":["HTML"]},{"id":"ops-reporting","category":"operations","title":"选对人：结果先行汇报流程图","desc":"用于招聘判断、事实验证与结论汇报的流程参考。","kind":"汇报工具","sourceIds":["org_22"],"tags":["HTML"]}],"archivedAssets":[{"id":"org_15","reason":"专项任务处理方法，非人事部门日常通用表单工具，暂归档保留。"},{"id":"recruit_05","reason":"招聘工具包首页依赖同目录相对链接，单文件内嵌后无法保证其子文件跳转，保留归档。"}]}</script>
+<script id="source-library-data" type="application/json">{"packages":[{"id":"org","name":"组织与人才管理方案","desc":"公司组织与人才管理主方案、六个业务环节及配套方法 / 模板","fileIds":["org_02","org_03","org_04","org_05","org_08","org_12","org_13","org_15","org_16","org_17","org_18","org_19","org_20","org_22"],"count":14},{"id":"recruit","name":"招聘管理工具包","desc":"前端、后端、人力资源岗位宾果、面试核验及候选人综合评估工具","fileIds":["recruit_01","recruit_02","recruit_03","recruit_04","recruit_05"],"count":5}],"assets":[{"id":"org_02","packageId":"org","packageName":"组织与人才管理方案","name":"01_主方案__组织与人才管理执行纲要_执行落地版.html","ext":"HTML","mime":"text/html;charset=utf-8","size":529,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFf5Li75pa55qGIX1/nu4Tnu4fkuI7kurrmiY3nrqHnkIbmiafooYznurLopoFf5omn6KGM6JC95Zyw54mIPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFf5Li75pa55qGIX1/nu4Tnu4fkuI7kurrmiY3nrqHnkIbmiafooYznurLopoFf5omn6KGM6JC95Zyw54mIPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_主方案__组织与人才管理执行纲要_执行落地版<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_主方案__组织与人才管理执行纲要_执行落地版<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_03","packageId":"org","packageName":"组织与人才管理方案","name":"01_01_选人底色进入面试与录用处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFfMDFf6YCJ5Lq65bqV6Imy6L+b5YWl6Z2i6K+V5LiO5b2V55So5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFfMDFf6YCJ5Lq65bqV6Imy6L+b5YWl6Z2i6K+V5LiO5b2V55So5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_01_选人底色进入面试与录用处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_01_选人底色进入面试与录用处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_04","packageId":"org","packageName":"组织与人才管理方案","name":"01_02_技术岗位面试检验问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":475,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFfMDJf5oqA5pyv5bKX5L2N6Z2i6K+V5qOA6aqM6Zeu562UPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFfMDJf5oqA5pyv5bKX5L2N6Z2i6K+V5qOA6aqM6Zeu562UPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_02_技术岗位面试检验问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_02_技术岗位面试检验问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_05","packageId":"org","packageName":"组织与人才管理方案","name":"人力资源岗位底子_36项72组面试问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":497,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2QXzM26aG5NzLnu4TpnaLor5Xpl67nrZQ8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT7kurrlipvotYTmupDlspfkvY3lupXlrZBfMzbpobk3Mue7hOmdouivlemXruetlDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>人力资源岗位底子_36项72组面试问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>人力资源岗位底子_36项72组面试问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_08","packageId":"org","packageName":"组织与人才管理方案","name":"前端工程师岗位底子_36项72组面试问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":503,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2QXzM26aG5NzLnu4TpnaLor5Xpl67nrZQ8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT7liY3nq6/lt6XnqIvluIjlspfkvY3lupXlrZBfMzbpobk3Mue7hOmdouivlemXruetlDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>前端工程师岗位底子_36项72组面试问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>前端工程师岗位底子_36项72组面试问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_12","packageId":"org","packageName":"组织与人才管理方案","name":"02_01_部门职责与岗位责任处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":493,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDJfMDFf6YOo6Zeo6IGM6LSj5LiO5bKX5L2N6LSj5Lu75aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDJfMDFf6YOo6Zeo6IGM6LSj5LiO5bKX5L2N6LSj5Lu75aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>02_01_部门职责与岗位责任处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>02_01_部门职责与岗位责任处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_13","packageId":"org","packageName":"组织与人才管理方案","name":"03_01_全栈人员试用期管理办法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":481,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDNfMDFf5YWo5qCI5Lq65ZGY6K+V55So5pyf566h55CG5Yqe5rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDNfMDFf5YWo5qCI5Lq65ZGY6K+V55So5pyf566h55CG5Yqe5rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>03_01_全栈人员试用期管理办法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>03_01_全栈人员试用期管理办法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_15","packageId":"org","packageName":"组织与人才管理方案","name":"04_01_小战役专项任务处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":481,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDRfMDFf5bCP5oiY5b255LiT6aG55Lu75Yqh5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDRfMDFf5bCP5oiY5b255LiT6aG55Lu75Yqh5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>04_01_小战役专项任务处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>04_01_小战役专项任务处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_16","packageId":"org","packageName":"组织与人才管理方案","name":"05_01_入职后不胜任处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":475,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDVfMDFf5YWl6IGM5ZCO5LiN6IOc5Lu75aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDVfMDFf5YWl6IGM5ZCO5LiN6IOc5Lu75aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>05_01_入职后不胜任处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>05_01_入职后不胜任处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_17","packageId":"org","packageName":"组织与人才管理方案","name":"06_01_COE错误纠正与机制改进处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":499,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDZfMDFfQ09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDZfMDFfQ09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>06_01_COE错误纠正与机制改进处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>06_01_COE错误纠正与机制改进处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_18","packageId":"org","packageName":"组织与人才管理方案","name":"COE错误纠正与机制改进报告_空白模板.html","ext":"HTML","mime":"text/html;charset=utf-8","size":501,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+Q09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5oql5ZGKX+epuueZveaooeadvzwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPkNPRemUmeivr+e6oOato+S4juacuuWItuaUuei/m+aKpeWRil/nqbrnmb3mqKHmnb88L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>COE错误纠正与机制改进报告_空白模板<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>COE错误纠正与机制改进报告_空白模板<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_19","packageId":"org","packageName":"组织与人才管理方案","name":"07_01_HRBP运行与持续检查奖惩兑现_整合版.html","ext":"HTML","mime":"text/html;charset=utf-8","size":509,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDdfMDFfSFJCUOi/kOihjOS4juaMgee7reajgOafpeWlluaDqeWFkeeOsF/mlbTlkIjniYg8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT4wN18wMV9IUkJQ6L+Q6KGM5LiO5oyB57ut5qOA5p+l5aWW5oOp5YWR546wX+aVtOWQiOeJiDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>07_01_HRBP运行与持续检查奖惩兑现_整合版<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>07_01_HRBP运行与持续检查奖惩兑现_整合版<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_20","packageId":"org","packageName":"组织与人才管理方案","name":"07_02_HRBP管理办法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":447,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDdfMDJfSFJCUOeuoeeQhuWKnuazlTwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPjA3XzAyX0hSQlDnrqHnkIblip7ms5U8L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>07_02_HRBP管理办法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>07_02_HRBP管理办法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_22","packageId":"org","packageName":"组织与人才管理方案","name":"08_01_选对人_结果先行汇报流程图_V2.html","ext":"HTML","mime":"text/html;charset=utf-8","size":495,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDhfMDFf6YCJ5a+55Lq6X+e7k+aenOWFiOihjOaxh+aKpea1geeoi+Wbvl9WMjwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPjA4XzAxX+mAieWvueS6ul/nu5PmnpzlhYjooYzmsYfmiqXmtYHnqIvlm75fVjI8L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>08_01_选对人_结果先行汇报流程图_V2<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>08_01_选对人_结果先行汇报流程图_V2<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_01","packageId":"recruit","packageName":"招聘管理工具包","name":"01_后端工程师岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFf5ZCO56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFf5ZCO56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_后端工程师岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_后端工程师岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_02","packageId":"recruit","packageName":"招聘管理工具包","name":"02_前端工程师岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDJf5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDJf5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>02_前端工程师岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>02_前端工程师岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_03","packageId":"recruit","packageName":"招聘管理工具包","name":"03_人力资源岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":499,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDNf5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDNf5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>03_人力资源岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>03_人力资源岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_04","packageId":"recruit","packageName":"招聘管理工具包","name":"04_候选人综合评估表.html","ext":"HTML","mime":"text/html;charset=utf-8","size":457,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDRf5YCZ6YCJ5Lq657u85ZCI6K+E5Lyw6KGoPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDRf5YCZ6YCJ5Lq657u85ZCI6K+E5Lyw6KGoPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>04_候选人综合评估表<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>04_候选人综合评估表<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_05","packageId":"recruit","packageName":"招聘管理工具包","name":"招聘资料目录.html","ext":"HTML","mime":"text/html;charset=utf-8","size":439,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5oub6IGY6LWE5paZ55uu5b2VPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+5oub6IGY6LWE5paZ55uu5b2VPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>招聘资料目录<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>招聘资料目录<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"}],"restricted":[]}</script>
+<script id="snapshot-data" type="application/json">{}</script>
+<script>
+"use strict";
+const DEFAULT_DATA=JSON.parse(document.getElementById("app-data").textContent);
+const SOURCE_LIBRARY=JSON.parse(document.getElementById("source-library-data").textContent);
+const SNAPSHOT=(()=>{try{return JSON.parse(document.getElementById("snapshot-data").textContent||"{}")}catch(e){return {}}})();
+const STORE_KEY="public_qinwei_html_works_hr_resource_v51";
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=>("x"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtSize=n=>n>=1024*1024?(n/1024/1024).toFixed(1)+" MB":n>=1024?(n/1024).toFixed(0)+" KB":n+" B";
+const archivedMeta=Object.fromEntries(DEFAULT_DATA.archivedAssets.map(x=>[x.id,x.reason]));
+function defaultState(){return {categories:clone(DEFAULT_DATA.categories),resources:clone(DEFAULT_DATA.resources),records:[],recent:[],favorites:[],customAssets:[],archivedAssetIds:DEFAULT_DATA.archivedAssets.map(x=>x.id),deletedAssetIds:[],deletedResourceIds:[]}}
+const REMOVED_CATEGORY_IDS=new Set(["training","transfer","attendance"]);
+function normalizeState(input){
+ const st={...defaultState(),...(input||{})};
+ st.categories=(st.categories||[]).filter(c=>!REMOVED_CATEGORY_IDS.has(c.id));
+ const removed=(st.resources||[]).filter(r=>REMOVED_CATEGORY_IDS.has(r.category));
+ st.resources=(st.resources||[]).filter(r=>!REMOVED_CATEGORY_IDS.has(r.category));
+ const removedSourceIds=removed.flatMap(r=>r.sourceIds||[]);
+ const stillUsed=new Set(st.resources.flatMap(r=>r.sourceIds||[]));
+ st.archivedAssetIds=[...new Set([...(st.archivedAssetIds||[]),...removedSourceIds.filter(id=>!stillUsed.has(id))])];
+ st.categories.forEach((c,i)=>c.no=String(i+1).padStart(2,"0"));
+ return st;
+}
+function loadState(){
+ try{const raw=localStorage.getItem(STORE_KEY);if(raw)return normalizeState(JSON.parse(raw));}catch(e){}
+ if(SNAPSHOT.state)return normalizeState(SNAPSHOT.state);
+ return normalizeState(defaultState());
+}
+let state=loadState();
+try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}
+let activeView="home",activeCategory=null,globalQuery="",categoryQuery="",categoryType="全部";
+let currentSourceIds=[],currentSourceId=null,currentResourceId=null,currentFormResource=null,currentEditingSourceId=null,pickerSelectedIds=[];
+let sourceOverrides=new Map(),activePreviewUrl=null,toastTimer=null;
+function saveState(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}
+ catch(e){toast("本地存储空间不足，请先导出备份或清理旧记录");}
+ renderNavBadges();
+}
+function toast(msg){
+ const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
+}
+function showModal(id){document.getElementById(id).classList.add("show");document.body.style.overflow="hidden"}
+function hideModal(id){document.getElementById(id).classList.remove("show");if(!document.querySelector(".modal-backdrop.show"))document.body.style.overflow=""}
+function getCategory(id){return state.categories.find(x=>x.id===id)}
+function getResource(id){return state.resources.find(x=>x.id===id)}
+function visibleAssets(){return SOURCE_LIBRARY.assets.filter(a=>!state.deletedAssetIds.includes(a.id)).concat((state.customAssets||[]).filter(a=>!state.deletedAssetIds.includes(a.id)))}
+function baseAsset(id){return visibleAssets().find(a=>a.id===id)||null}
+function asset(id){
+ const a=baseAsset(id);if(!a)return null;
+ const ov=sourceOverrides.get(id);
+ if(!ov)return a;
+ return {...a,name:ov.name||a.name,ext:ov.ext||a.ext,mime:ov.mime||a.mime,size:ov.size??a.size,sizeLabel:fmtSize(ov.size??a.size),rawBase64:ov.dataBase64,preview:null,previewHtml:null,previewPdfBase64:null,previewText:null,previewType:previewTypeFor(ov.ext||a.ext),overridden:true};
+}
+function previewTypeFor(ext){
+ ext=String(ext||"").toLowerCase();
+ if(["html","htm"].includes(ext))return "html";
+ if(["txt","md","csv","json","xml"].includes(ext))return "text";
+ if(ext==="pdf")return "pdf";
+ if(["png","jpg","jpeg","gif","webp","svg"].includes(ext))return "image";
+ if(["doc","docx"].includes(ext))return "docx";
+ if(["xls","xlsx","xlsm"].includes(ext))return "xlsx";
+ return "other";
+}
+function navCounts(){
+ return {
+  resources:state.resources.length,
+  files:visibleAssets().length,
+  records:state.records.length
+ };
+}
+function renderNavBadges(){
+ const c=navCounts();
+ document.getElementById("navAllCount").textContent=c.resources;
+ document.getElementById("navFileCount").textContent=c.files;
+ document.getElementById("navRecordCount").textContent=c.records;
+}
+function setView(view,cat=null){
+ activeView=view;activeCategory=cat;globalQuery="";
+ document.getElementById("globalSearch").value="";
+ render();
+}
+function renderSidebar(){
+ const host=document.getElementById("categoryNav");
+ host.innerHTML=state.categories.map(c=>{
+  const n=state.resources.filter(r=>r.category===c.id).length;
+  const active=activeView==="category"&&activeCategory===c.id;
+  return `<button class="nav-btn ${active?"active":""}" data-action="category" data-id="${esc(c.id)}"><span class="nav-symbol">${esc(c.symbol||"•")}</span><span class="nav-text">${esc(c.name)}</span><span class="nav-count">${n}</span></button>`;
+ }).join("");
+ document.querySelectorAll(".sidebar [data-action]").forEach(b=>{
+  const a=b.dataset.action;
+  b.classList.toggle("active",(a==="home"&&activeView==="home")||(a==="all"&&activeView==="all")||(a==="files"&&activeView==="files")||(a==="records"&&activeView==="records"));
+ });
+ renderNavBadges();
+}
+function categoryStats(id){
+ const rs=state.resources.filter(r=>r.category===id);
+ const ids=[...new Set(rs.flatMap(r=>r.sourceIds||[]))];
+ return {resources:rs.length,files:ids.length,online:rs.filter(r=>r.formFields?.length).length};
+}
+function renderKpis(){
+ const activeFiles=visibleAssets().filter(a=>!state.archivedAssetIds.includes(a.id)).length;
+ const forms=state.resources.filter(r=>r.formFields?.length).length;
+ const records=state.records.length;
+ return `<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-icon blue">▦</div><div><div class="kpi-value">${state.categories.length}</div><div class="kpi-label">业务分类</div></div></div>
+  <div class="kpi"><div class="kpi-icon green">◈</div><div><div class="kpi-value">${state.resources.length}</div><div class="kpi-label">业务工具与资料入口</div></div></div>
+  <div class="kpi"><div class="kpi-icon amber">▤</div><div><div class="kpi-value">${activeFiles}</div><div class="kpi-label">在用原始文件</div></div></div>
+  <div class="kpi"><div class="kpi-icon violet">✎</div><div><div class="kpi-value">${forms} / ${records}</div><div class="kpi-label">在线表单 / 已保存记录</div></div></div>
+ </div>`;
+}
+function tone(c){return ({blue:["#edf3ff","#3267e9"],violet:["#f3efff","#7957d5"],teal:["#e8f8f3","#0b9876"],amber:["#fff5e9","#d98a22"],green:["#e9f8f1","#14916e"],rose:["#fff0f2","#d65b70"]})[c]||["#edf3ff","#3267e9"]}
+function renderHome(){
+ const cats=state.categories.map(c=>{
+  const st=categoryStats(c.id),t=tone(c.tone);
+  return `<button class="category-card" data-action="category" data-id="${esc(c.id)}" style="--tone:${t[1]};--soft:${t[0]}">
+   <div class="category-top"><span class="category-no">${esc(c.no||"—")} <i>/ HR</i></span><span class="category-symbol">${esc(c.symbol||"•")}</span></div>
+   <div class="category-main"><h3>${esc(c.name)}</h3><p>${esc(c.short||c.desc||"")}</p></div>
+   <div class="category-foot"><span><b>${st.resources}</b> 个工具入口 <em>·</em> <b>${st.files}</b> 份关联资料</span><span class="category-enter">进入分类 <i>→</i></span></div>
+  </button>`;
+ }).join("");
+ const recent=(state.recent||[]).slice(0,5).map(id=>getResource(id)).filter(Boolean);
+ const fav=(state.favorites||[]).map(id=>getResource(id)).filter(Boolean);
+ const activeFiles=visibleAssets().filter(a=>!state.archivedAssetIds.includes(a.id)).length;
+ return `<section class="hero"><div class="hero-content">
+  <div class="hero-copy"><div class="eyebrow">PEOPLE OPERATIONS · RESOURCE LIBRARY</div><h1>人事业务资源中心</h1><p>把日常人事制度、政策文件、业务表单和工作工具集中在一个入口。按业务分类查找，进入后直接查看或使用对应资料。</p></div>
+  <div class="hero-right"><div class="hero-chip"><strong>${state.categories.length}</strong><span>业务分类</span></div><div class="hero-chip"><strong>${state.resources.length}</strong><span>工具入口</span></div><div class="hero-chip"><strong>${activeFiles}</strong><span>在用源文件</span></div></div>
+ </div></section>
+ ${renderKpis()}
+ <div class="home-note"><span class="home-note-icon">i</span><div><b>资料使用提醒</b><span>本工作台包含薪酬、劳动合同及员工关系等内部资料。当前为本地单机版，不支持多人实时同步，请仅在授权的人事工作范围内使用。</span></div></div>
+ <div class="section-head home-section-head"><div><h2>业务分类</h2><p>按日常人事工作场景整理，选择一个分类即可查看对应的制度、表单和工具。</p></div><div class="section-count">${state.categories.length} 个业务模块 <span>·</span> ${state.resources.length} 个工具入口</div></div>
+ <div class="category-grid">${cats}</div>
+ <div class="home-bottom">
+  <div class="panel"><div class="panel-head"><h3>最近使用</h3><span class="file-count">最近打开的业务工具</span></div><div class="panel-body">${recent.length?recent.map(r=>`<div class="recent-row"><div class="recent-icon">▤</div><div class="recent-main"><b>${esc(r.title)}</b><span>${esc(getCategory(r.category)?.name||"未分类")}</span></div><button class="recent-open" data-action="open-resource" data-id="${esc(r.id)}">打开 →</button></div>`).join(""):'<div class="empty-state">还没有打开过工具，进入任一业务分类即可开始使用。</div>'}</div></div>
+  <div class="panel"><div class="panel-head"><h3>常用收藏</h3><span class="file-count">${fav.length} 项</span></div><div class="panel-body">${fav.length?fav.slice(0,5).map(r=>`<div class="recent-row"><div class="recent-icon">☆</div><div class="recent-main"><b>${esc(r.title)}</b><span>${esc(getCategory(r.category)?.name||"未分类")}</span></div><button class="recent-open" data-action="open-resource" data-id="${esc(r.id)}">打开 →</button></div>`).join(""):'<div class="empty-state">点击工具卡片上的星标，可将常用资料加入收藏。</div>'}</div></div>
+ </div>
+ <div class="footer-note">V5.1 · 单HTML离线工作台 · 本地保存，定期导出完整备份</div>`;
+}
+function resourceCard(r){
+ const cat=getCategory(r.category),t=tone(cat?.tone);
+ const ids=r.sourceIds||[],names=ids.map(id=>asset(id)?.name).filter(Boolean);
+ const isOnline=!!r.formFields?.length;
+ const kindClass=isOnline?"online":/方法|工具|题库|运行/.test(r.kind)?"method":/Word|协议|制度|原始|考核|离职|Excel/.test(r.kind)?"doc":"";
+ const tags=(r.tags||[]).slice(0,3).map(x=>`<span class="resource-tag">${esc(x)}</span>`).join("");
+ const sourceText=names.length?`关联源文件：${names.slice(0,2).join("、")}${names.length>2?` 等${names.length}份`:""}`:isOnline?"独立在线填写工具 · 无外部源文件":"尚未关联源文件";
+ return `<article class="resource-card">
+  <div class="resource-top"><span class="kind-pill ${kindClass}">${esc(r.kind||"业务资料")}</span><span class="file-count">${isOnline?"在线填写":ids.length+" 份源文件"}</span></div>
+  <h3>${esc(r.title)}</h3><p>${esc(r.desc||"")}</p>
+  <div class="resource-tags">${tags}</div>
+  <div class="resource-files">${esc(sourceText)}</div>
+  <div class="resource-actions">
+   <button class="btn primary small" data-action="open-resource" data-id="${esc(r.id)}">${isOnline?"在线填写":"查看内容"} →</button>
+   ${ids.length?`<button class="btn small" data-action="view-resource-files" data-id="${esc(r.id)}">原件 ${ids.length}</button>`:""}
+   <button class="star-btn ${(state.favorites||[]).includes(r.id)?"active":""}" title="收藏" data-action="favorite" data-id="${esc(r.id)}">${(state.favorites||[]).includes(r.id)?"★":"☆"}</button>
+   <button class="btn small" title="编辑资源" data-action="edit-resource" data-id="${esc(r.id)}">编辑</button>
+  </div>
+ </article>`;
+}
+function renderResourceGrid(list){
+ if(!list.length)return `<div class="panel" style="grid-column:1/-1"><div class="empty-state">没有找到匹配的业务工具。可调整搜索词，或点击“新增资源”建立新的工具入口。</div></div>`;
+ return list.map(resourceCard).join("");
+}
+function renderCategoryView(){
+ const c=getCategory(activeCategory);if(!c)return renderHome();
+ const t=tone(c.tone),list=state.resources.filter(r=>r.category===c.id);
+ const fileCount=[...new Set(list.flatMap(r=>r.sourceIds||[]))].length;
+ const online=list.filter(r=>r.formFields?.length).length;
+ const q=categoryQuery.toLowerCase();
+ const filtered=list.filter(r=>(categoryType==="全部"||(categoryType==="在线表单"&&r.formFields?.length)||(categoryType==="原始文件"&&(r.sourceIds||[]).length))&&(!q||[r.title,r.desc,r.kind,...(r.tags||[]),...(r.sourceIds||[]).map(id=>asset(id)?.name||"")].join(" ").toLowerCase().includes(q)));
+ return `<div class="category-head"><div class="category-head-left"><div class="category-large-icon" style="background:${t[0]};color:${t[1]}">${esc(c.symbol||"•")}</div><div><div class="eyebrow" style="color:${t[1]}">BUSINESS CATEGORY · ${esc(c.no||"")}</div><h1>${esc(c.name)}</h1><p>${esc(c.desc||c.short||"")}</p></div></div><div class="category-metrics"><div class="category-metric"><b>${list.length}</b><span>工具入口</span></div><div class="category-metric"><b>${fileCount}</b><span>关联源文件</span></div><div class="category-metric"><b>${online}</b><span>在线表单</span></div></div></div>
+ <div class="toolbar"><div class="toolbar-left"><input id="categorySearch" placeholder="搜索本分类的制度、表单或源文件..." value="${esc(categoryQuery)}"><div class="segment"><button class="${categoryType==="全部"?"active":""}" data-action="filter-category-type" data-type="全部">全部</button><button class="${categoryType==="原始文件"?"active":""}" data-action="filter-category-type" data-type="原始文件">原始文件</button><button class="${categoryType==="在线表单"?"active":""}" data-action="filter-category-type" data-type="在线表单">在线表单</button></div></div><button class="btn small primary" data-action="new-resource" data-category="${esc(c.id)}">＋ 新增本类资源</button></div>
+ <div class="resource-grid">${renderResourceGrid(filtered)}</div>
+ <div class="footer-note">本分类资源可编辑名称、说明、分类及源文件关联；原始文件可下载、替换，HTML / TXT可在线编辑。</div>`;
+}
+function renderAllView(){
+ const q=globalQuery.toLowerCase();
+ const list=state.resources.filter(r=>!q||[r.title,r.desc,r.kind,getCategory(r.category)?.name,...(r.tags||[]),...(r.sourceIds||[]).map(id=>asset(id)?.name||"")].join(" ").toLowerCase().includes(q));
+ return `<div class="page-title"><div><h1>全部业务工具</h1><p>汇总所有人事业务分类下的制度文件、表单工具和原始资料入口。</p></div><button class="btn primary" data-action="new-resource">＋ 新增资源</button></div>
+ <div class="toolbar"><div class="toolbar-left"><input id="allSearch" placeholder="搜索资源名称、业务分类或源文件..." value="${esc(globalQuery)}"></div><span class="file-count">共 ${list.length} 项</span></div>
+ <div class="resource-grid">${renderResourceGrid(list)}</div>`;
+}
+function renderFilesView(){
+ const q=globalQuery.toLowerCase();
+ const assets=visibleAssets().map(x=>asset(x.id)||x).filter(a=>{
+  const archived=state.archivedAssetIds.includes(a.id);
+  return (!q||[a.name,a.ext,a.packageName,a.id].join(" ").toLowerCase().includes(q))&&(!fileStatusFilter||(fileStatusFilter==="归档"?archived:!archived));
+ });
+ return `<div class="page-title"><div><h1>全部源文件</h1><p>集中查看所有内嵌原件、新增文件及历史归档。文件可预览、下载、编辑或替换。</p></div><button class="btn" data-action="backup">数据备份</button></div>
+ <div class="toolbar"><div class="toolbar-left"><input id="fileSearch" placeholder="搜索文件名、格式或资料包..." value="${esc(globalQuery)}"><select id="fileStatus"><option value="">全部状态</option><option value="在用" ${fileStatusFilter==="在用"?"selected":""}>在用资料</option><option value="归档" ${fileStatusFilter==="归档"?"selected":""}>历史 / 重复归档</option></select></div><span class="file-count">${assets.length} 份文件</span></div>
+ <div class="panel table-wrap"><table><thead><tr><th>源文件</th><th>业务归属</th><th>格式</th><th>文件大小</th><th>状态</th><th>操作</th></tr></thead><tbody>
+ ${assets.map(a=>{
+  const refs=state.resources.filter(r=>(r.sourceIds||[]).includes(a.id));
+  const cat=refs.length?getCategory(refs[0].category)?.name:"归档 / 未关联";
+  const arch=state.archivedAssetIds.includes(a.id);
+  return `<tr><td><div class="file-name-cell"><div class="ext-icon ${esc(a.ext.toLowerCase())}">${esc(a.ext)}</div><div><b>${esc(a.name)}</b><span>${esc(a.packageName||"新增文件")} · ${esc(a.id)}</span></div></div></td><td>${esc(cat||"—")}</td><td>${esc(a.ext.toUpperCase())}</td><td>${esc(a.sizeLabel||fmtSize(a.size||0))}</td><td><span class="status-pill ${arch?"archive":""}" title="${esc(archivedMeta[a.id]||"可在业务资源中查看关联关系")}">${arch?"历史 / 重复归档":"在用"}</span></td><td><button class="btn small" data-action="view-file" data-id="${esc(a.id)}">查看</button> <button class="btn small" data-action="download-file" data-id="${esc(a.id)}">下载</button> <button class="btn small" data-action="toggle-archive" data-id="${esc(a.id)}">${arch?"恢复在用":"归档"}</button> <button class="btn small danger" data-action="delete-file" data-id="${esc(a.id)}">删除</button></td></tr>`;
+ }).join("")||'<tr><td colspan="6" class="empty-state">没有匹配的源文件。</td></tr>'}
+ </tbody></table></div>
+ <div class="footer-note">归档文件不会出现在日常业务卡片中，但仍保留在源文件库内，可随时恢复或下载。</div>`;
+}
+let fileStatusFilter="在用";
+function renderRecordsView(){
+ const recs=[...state.records].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+ return `<div class="page-title"><div><h1>填写记录</h1><p>查看通过工作台在线表单保存的记录。记录保存在当前浏览器，可导出完整备份。</p></div><button class="btn primary" data-action="export-records">导出CSV</button></div>
+ <div class="panel table-wrap"><table><thead><tr><th>表单名称</th><th>所属分类</th><th>记录摘要</th><th>填写时间</th><th>操作</th></tr></thead><tbody>
+ ${recs.map(r=>`<tr><td><b>${esc(r.title)}</b></td><td>${esc(getCategory(r.category)?.name||"—")}</td><td>${esc(r.summary||"—")}</td><td>${esc(new Date(r.createdAt).toLocaleString("zh-CN"))}</td><td><button class="btn small" data-action="view-record" data-id="${esc(r.id)}">查看</button> <button class="btn small danger" data-action="delete-record" data-id="${esc(r.id)}">删除</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty-state">暂时没有填写记录。在线表单保存后会显示在这里。</td></tr>'}
+ </tbody></table></div>`;
+}
+function render(){
+ renderSidebar();
+ const main=document.getElementById("mainContent");
+ document.getElementById("crumbCurrent").textContent=activeView==="home"?"资源总览":activeView==="category"?(getCategory(activeCategory)?.name||"业务分类"):({all:"全部业务工具",files:"全部源文件",records:"填写记录"}[activeView]||"资源总览");
+ if(activeView==="home")main.innerHTML=renderHome();
+ else if(activeView==="category")main.innerHTML=renderCategoryView();
+ else if(activeView==="all")main.innerHTML=renderAllView();
+ else if(activeView==="files")main.innerHTML=renderFilesView();
+ else if(activeView==="records")main.innerHTML=renderRecordsView();
+}
+function recordRecent(id){
+ state.recent=[id,...(state.recent||[]).filter(x=>x!==id)].slice(0,8);saveState();
+}
+function openResource(id){
+ const r=getResource(id);if(!r)return;
+ currentResourceId=id;recordRecent(id);
+ if(r.formFields?.length){openOnlineForm(r);return;}
+ openSourceViewer(r.sourceIds||[],r.title);
+}
+function openResourceFiles(id){
+ const r=getResource(id);if(!r)return;
+ recordRecent(id);openSourceViewer(r.sourceIds||[],r.title+"｜关联源文件");
+}
+function openSourceViewer(ids,title){
+ currentSourceIds=[...new Set(ids)].filter(id=>asset(id));
+ currentSourceId=currentSourceIds[0]||null;
+ document.getElementById("sourceTitle").textContent=title||"源文件预览";
+ document.getElementById("sourceSubtitle").textContent=`已关联 ${currentSourceIds.length} 份原始资料；Office文件提供内容预览和原件下载，HTML / TXT可在线编辑。`;
+ renderViewerList();renderViewerPreview();showModal("sourceModal");
+}
+function renderViewerList(){
+ const host=document.getElementById("viewerFileList");
+ host.innerHTML=currentSourceIds.map(id=>{
+  const a=asset(id);if(!a)return "";
+  return `<button class="viewer-file ${id===currentSourceId?"active":""}" data-action="select-source" data-id="${esc(id)}"><span class="ext-icon ${esc(a.ext.toLowerCase())}">${esc(a.ext)}</span><span><b>${esc(a.name)}</b><span>${esc(a.sizeLabel||fmtSize(a.size||0))}${a.overridden?" · 已替换":""}</span></span></button>`;
+ }).join("")||'<div class="empty-state">此工具尚未关联原始文件。可通过“编辑”上传对应源文件。</div>';
+}
+function revokePreview(){if(activePreviewUrl){try{URL.revokeObjectURL(activePreviewUrl)}catch(e){}activePreviewUrl=null}}
+function base64ToBytes(b64){
+ const raw=atob(String(b64||"").replace(/\s/g,""));
+ const out=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+ return out;
+}
+function bytesToBase64(bytes){
+ let bin="";const chunk=0x8000;
+ for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,Math.min(i+chunk,bytes.length)));
+ return btoa(bin);
+}
+function assetBlob(a){
+ const b64=a.rawBase64||a.dataBase64||"";
+ const bytes=base64ToBytes(b64);
+ return new Blob([bytes],{type:a.mime||"application/octet-stream"});
+}
+function renderSheet(sheet,index){
+ const rows=sheet.rows||[],rowMap=new Map(rows.map(r=>[r[0],new Map((r[1]||[]).map(c=>[c[0],c[1]]))]));
+ const maxR=Math.min(sheet.maxRow||0,100),maxC=Math.min(sheet.maxCol||0,22);
+ const merges=sheet.merges||[],starts=new Map(),covered=new Set();
+ merges.forEach(m=>{const [r1,c1,r2,c2]=m;starts.set(`${r1}-${c1}`,{rs:r2-r1+1,cs:c2-c1+1});for(let rr=r1;rr<=r2;rr++)for(let cc=c1;cc<=c2;cc++)if(rr!==r1||cc!==c1)covered.add(`${rr}-${cc}`)});
+ let html="";
+ for(let rr=1;rr<=maxR;rr++){
+  const cells=rowMap.get(rr)||new Map();let row=`<td class="rownum">${rr}</td>`,has=false;
+  for(let cc=1;cc<=maxC;cc++){
+   if(covered.has(`${rr}-${cc}`))continue;
+   const m=starts.get(`${rr}-${cc}`)||{rs:1,cs:1};const val=cells.get(cc)||"";
+   if(val!=="")has=true;
+   row+=`<td${m.cs>1?` colspan="${m.cs}"`:""}${m.rs>1?` rowspan="${m.rs}"`:""}>${esc(val).replace(/\n/g,"<br>")}</td>`;
+  }
+  if(has||rr===1)html+=`<tr>${row}</tr>`;
+ }
+ return `<div class="sheet-wrap"><table class="sheet-table"><tbody>${html||"<tr><td>该工作表暂无可提取的单元格内容。</td></tr>"}</tbody></table></div>`;
+}
+function renderViewerPreview(){
+ revokePreview();
+ const host=document.getElementById("viewerPreview"),meta=document.getElementById("viewerFileMeta"),edit=document.getElementById("editSourceBtn");
+ const a=asset(currentSourceId);
+ if(!a){meta.textContent="未选择文件";edit.disabled=true;host.innerHTML='<div class="preview-paper"><div class="empty-state">请选择左侧文件</div></div>';return}
+ meta.textContent=`${a.name} · ${a.ext.toUpperCase()} · ${a.sizeLabel||fmtSize(a.size||0)}${a.overridden?" · 已替换 / 修改":""}`;
+ edit.disabled=!["html","htm","txt","md","csv","json","xml"].includes(String(a.ext).toLowerCase());
+ const isOverride=!!a.overridden;
+ const ext=String(a.ext||"").toLowerCase();
+ let html="";
+ if(["html","htm"].includes(ext)){
+  const blob=assetBlob(a),url=URL.createObjectURL(blob);activePreviewUrl=url;
+  html=`<iframe class="preview-frame" title="${esc(a.name)}" sandbox="allow-scripts allow-forms allow-downloads allow-popups" src="${url}"></iframe>`;
+ }else if(["txt","md","csv","json","xml"].includes(ext)){
+  const text=new TextDecoder("utf-8").decode(base64ToBytes(a.rawBase64||""));
+  html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><pre style="white-space:pre-wrap;font:11px/1.7 ui-monospace,monospace">${esc(text)}</pre></div>`;
+ }else if(ext==="xlsx"||ext==="xlsm"){
+  const sheets=isOverride?[]:(a.preview?.sheets||[]);
+  if(sheets.length){
+   const active=Math.min(window.currentSheetIndex||0,sheets.length-1);
+   html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-note">Excel 内容预览 · ${sheets.length} 个工作表。可切换查看；下载原件后可在 Excel / WPS 中完整编辑。</div><div class="sheet-tabs">${sheets.map((sh,i)=>`<button class="sheet-tab ${i===active?"active":""} ${sh.obsolete?"obsolete":""}" data-action="sheet-tab" data-index="${i}">${esc(sh.name)}${sh.obsolete?" · 历史/作废":""}</button>`).join("")}</div><div id="sheetContent">${renderSheet(sheets[active],active)}</div></div>`;
+   window.currentSheets=sheets;
+  }else html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-warning">${isOverride?"该文件已替换为新版原件，旧版内容预览已自动清除，避免误看旧数据。":"未生成可用的工作表预览。"}<br>请点击“下载原件”，使用 Excel 或 WPS 打开完整工作簿。</div></div>`;
+ }else if(ext==="docx"){
+  if(!isOverride&&a.previewHtml){
+   html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-note">Word正文提取预览 · 下载DOCX原件可查看完整排版并继续编辑。</div><div class="docx-page">${a.previewHtml}</div></div>`;
+  }else html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-warning">${isOverride?"该Word原件已替换，旧版预览已清除。请下载新版原件后使用 Word / WPS 查看。":"该Word文件暂未生成正文预览。请下载原件后使用 Word / WPS 查看。"}<br>浏览器不能原生完整编辑DOCX文件。</div></div>`;
+ }else if(ext==="doc"){
+  if(!isOverride&&a.previewPdfBase64){
+   const blob=new Blob([base64ToBytes(a.previewPdfBase64)],{type:"application/pdf"});activePreviewUrl=URL.createObjectURL(blob);
+   html=`<div class="preview-paper"><div class="preview-note">旧版DOC文件的PDF只读预览；下载按钮仍提供原始DOC文件。</div><iframe class="preview-frame" src="${activePreviewUrl}"></iframe></div>`;
+  }else html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-warning">DOC为旧版Word格式，浏览器不支持完整原生预览。请下载后使用 Word / WPS 打开。</div></div>`;
+ }else if(ext==="pdf"){
+  const blob=assetBlob(a);activePreviewUrl=URL.createObjectURL(blob);
+  html=`<iframe class="preview-frame" title="${esc(a.name)}" src="${activePreviewUrl}"></iframe>`;
+ }else if(["png","jpg","jpeg","gif","webp","svg"].includes(ext)){
+  const blob=assetBlob(a);activePreviewUrl=URL.createObjectURL(blob);
+  html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><img class="preview-image" src="${activePreviewUrl}" alt="${esc(a.name)}"></div>`;
+ }else{
+  html=`<div class="preview-paper"><h3>${esc(a.name)}</h3><div class="preview-warning">当前格式不支持浏览器内预览。原始文件仍可下载、替换和归档。</div></div>`;
+ }
+ host.innerHTML=html;renderViewerList();
+}
+function downloadAsset(id){
+ const a=asset(id);if(!a){toast("找不到源文件");return}
+ const blob=assetBlob(a),url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download=a.name;document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),120000);
+ toast("原始文件下载已开始");
+}
+function openOriginal(id){
+ const a=asset(id);if(!a)return;
+ const ext=String(a.ext||"").toLowerCase();
+ if(["doc","docx","xls","xlsx","xlsm","ppt","pptx"].includes(ext)){downloadAsset(id);toast("办公文件已下载，请使用 Word / Excel / PowerPoint 或 WPS 打开");return}
+ const blob=assetBlob(a),url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.target="_blank";link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),180000);
+ toast("已请求在新窗口打开原始文件");
+}
+function openOnlineForm(r){
+ currentFormResource=r;
+ document.getElementById("formModalTitle").textContent=r.title;
+ document.getElementById("formModalSub").textContent=(getCategory(r.category)?.name||"")+" · 在线登记 · 保存至当前浏览器";
+ document.getElementById("onlineFields").innerHTML=(r.formFields||[]).map(f=>{
+  const [label,key,type="text",opts=[]]=f;let input="";
+  if(type==="textarea")input=`<textarea name="${esc(key)}" placeholder="请填写${esc(label)}"></textarea>`;
+  else if(type==="select")input=`<select name="${esc(key)}"><option value="">请选择</option>${(opts||[]).map(x=>`<option>${esc(x)}</option>`).join("")}</select>`;
+  else input=`<input name="${esc(key)}" type="${type==="date"?"date":type==="number"?"number":"text"}" placeholder="请填写${esc(label)}">`;
+  return `<div class="field ${type==="textarea"?"full":""}"><label>${esc(label)}</label>${input}</div>`;
+ }).join("");
+ showModal("formModal");
+}
+function saveOnlineRecord(){
+ if(!currentFormResource)return;
+ const form=document.getElementById("onlineForm"),fd=new FormData(form),data={};
+ for(const [k,v] of fd.entries())data[k]=String(v).trim();
+ const missing=(currentFormResource.formFields||[]).filter(f=>!data[f[1]]).length;
+ const subject=data.name||data.candidate||data.dept||data.topic||data.role||"未关联对象";
+ const summary=Object.entries(data).filter(([k,v])=>v).slice(0,3).map(([k,v])=>v).join("；").slice(0,180);
+ state.records.push({id:uid(),resourceId:currentFormResource.id,title:currentFormResource.title,category:currentFormResource.category,subject,summary,data,createdAt:new Date().toISOString()});
+ saveState();hideModal("formModal");render();toast("填写记录已保存");
+}
+function renderCategorySelect(selected){
+ document.getElementById("resourceCategory").innerHTML=state.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.no||"")} ${esc(c.name)}</option>`).join("");
+ if(selected)document.getElementById("resourceCategory").value=selected;
+}
+function renderAssetPicker(selected=[],query=""){
+ const host=document.getElementById("assetPicker"),q=query.toLowerCase();
+ const list=visibleAssets().map(x=>asset(x.id)||x).filter(a=>!state.deletedAssetIds.includes(a.id)&&[a.name,a.ext,a.packageName].join(" ").toLowerCase().includes(q));
+ host.innerHTML=list.map(a=>`<label class="asset-pick-row"><input type="checkbox" name="assetPick" value="${esc(a.id)}" ${selected.includes(a.id)?"checked":""}><span>${esc(a.name)} <small style="color:#91a0b4">(${esc(a.ext.toUpperCase())})</small></span>${state.archivedAssetIds.includes(a.id)?'<small style="color:#a0a8b6">归档</small>':""}</label>`).join("")||'<div class="empty-state">没有匹配的源文件</div>';
+}
+function syncPickerSelection(){
+ const host=document.getElementById("assetPicker");
+ const visible=[...host.querySelectorAll('input[name="assetPick"]')].map(x=>x.value);
+ const checked=[...host.querySelectorAll('input[name="assetPick"]:checked')].map(x=>x.value);
+ pickerSelectedIds=[...new Set([...pickerSelectedIds.filter(id=>!visible.includes(id)),...checked])];
+}
+function openResourceEditor(id=null,category=null){
+ const r=id?getResource(id):null;
+ document.getElementById("resourceModalTitle").textContent=r?"编辑业务资源":"新增业务资源";
+ document.getElementById("resourceId").value=r?.id||"";
+ document.getElementById("resourceName").value=r?.title||"";
+ renderCategorySelect(r?.category||category||activeCategory||state.categories[0]?.id);
+ document.getElementById("resourceKind").value=r?.kind||"原始表单";
+ document.getElementById("resourceTags").value=(r?.tags||[]).join(", ");
+ document.getElementById("resourceDesc").value=r?.desc||"";
+ document.getElementById("resourceFormFields").value=(r?.formFields||[]).map(f=>[f[0],f[1],f[2]||"text",(f[3]||[]).join("/")].join("|")).join("\n");
+ document.getElementById("newResourceFiles").value="";
+ document.getElementById("assetPickerSearch").value="";
+ document.getElementById("deleteResourceBtn").classList.toggle("hidden",!r);
+ pickerSelectedIds=[...(r?.sourceIds||[])];
+ renderAssetPicker(pickerSelectedIds);
+ showModal("resourceModal");
+}
+async function fileToBase64(file){
+ const buf=new Uint8Array(await file.arrayBuffer());return bytesToBase64(buf);
+}
+async function saveAssetFile(file,id=null){
+ const ext=(file.name.split(".").pop()||"file").toLowerCase();
+ const dataBase64=await fileToBase64(file);
+ const assetId=id||("upload_"+uid());
+ const meta={id:assetId,name:file.name,ext,mime:file.type||"application/octet-stream",size:file.size,sizeLabel:fmtSize(file.size),packageName:"新增上传文件",scope:"人事部门",previewType:previewTypeFor(ext),custom:true};
+ if(!state.customAssets.some(x=>x.id===assetId))state.customAssets.push(meta);
+ await putOverride({id:assetId,name:file.name,ext,mime:meta.mime,size:file.size,dataBase64});
+ return assetId;
+}
+async function saveResource(){
+ const id=document.getElementById("resourceId").value||("resource_"+uid());
+ const existing=getResource(id);
+ syncPickerSelection();
+ const title=document.getElementById("resourceName").value.trim();
+ const desc=document.getElementById("resourceDesc").value.trim();
+ const category=document.getElementById("resourceCategory").value;
+ const kind=document.getElementById("resourceKind").value;
+ if(!title||!desc||!category){alert("请填写资源名称、用途说明并选择业务分类。");return}
+ const files=[...document.getElementById("newResourceFiles").files];
+ const uploaded=[];
+ for(const f of files)uploaded.push(await saveAssetFile(f));
+ const sourceIds=[...new Set([...pickerSelectedIds,...uploaded])];
+ let formFields=[];
+ if(kind==="在线表单"){
+  const lines=document.getElementById("resourceFormFields").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  for(const line of lines){
+   const p=line.split("|").map(x=>x.trim());
+   if(p.length<3||!p[0]||!p[1]){alert("在线表单字段格式不正确："+line);return}
+   const type=p[2]||"text";
+   if(!["text","date","number","textarea","select"].includes(type)){alert("字段类型不支持："+type);return}
+   if(type==="select"&&!(p[3]||"").trim()){alert("下拉选择字段需要填写选项："+p[0]);return}
+   formFields.push([p[0],p[1],type,type==="select"?p[3].split("/").map(x=>x.trim()).filter(Boolean):undefined]);
+  }
+  if(!formFields.length){alert("在线表单至少需要定义一个字段。");return}
+ }
+ const obj={id,category,title,kind,tags:document.getElementById("resourceTags").value.split(/[,，]/).map(x=>x.trim()).filter(Boolean),desc,sourceIds};
+ if(kind==="在线表单")obj.formFields=formFields;
+ else if(existing&&existing.formFields)delete existing.formFields;
+ if(existing){Object.assign(existing,obj);}
+ else state.resources.push(obj);
+ saveState();hideModal("resourceModal");render();toast(existing?"资源信息已更新":"已新增业务资源");
+}
+function deleteResource(){
+ const id=document.getElementById("resourceId").value;
+ if(!id||!confirm("确定删除该资源入口吗？关联源文件不会被删除。"))return;
+ state.resources=state.resources.filter(r=>r.id!==id);
+ state.favorites=(state.favorites||[]).filter(x=>x!==id);
+ state.recent=(state.recent||[]).filter(x=>x!==id);
+ saveState();hideModal("resourceModal");render();toast("资源入口已删除");
+}
+function openCategoryEditor(id=null){
+ const c=id?getCategory(id):null;
+ document.getElementById("categoryFormTitle").textContent=c?"编辑分类":"新增分类";
+ document.getElementById("categoryId").value=c?.id||"";
+ document.getElementById("categoryName").value=c?.name||"";
+ document.getElementById("categoryNo").value=c?.no||"";
+ document.getElementById("categoryDesc").value=c?.desc||"";
+}
+function renderCategoryRows(){
+ document.getElementById("categoryRows").innerHTML=state.categories.map(c=>`<tr><td>${esc(c.no||"—")}</td><td><b>${esc(c.name)}</b><div style="font-size:9px;color:#8b98aa">${esc(c.desc||"")}</div></td><td>${state.resources.filter(r=>r.category===c.id).length}</td><td><button class="btn small" data-action="edit-category" data-id="${esc(c.id)}">编辑</button> <button class="btn small danger" data-action="delete-category" data-id="${esc(c.id)}">删除</button></td></tr>`).join("");
+}
+function saveCategory(e){
+ e.preventDefault();
+ const id=document.getElementById("categoryId").value;
+ const name=document.getElementById("categoryName").value.trim();
+ if(state.categories.some(c=>c.name===name&&c.id!==id)){alert("分类名称已存在，请换一个名称。");return}
+ const obj={id:id||("cat_"+uid()),name,no:document.getElementById("categoryNo").value.trim(),desc:document.getElementById("categoryDesc").value.trim(),short:document.getElementById("categoryDesc").value.trim(),symbol:"◈",tone:"blue"};
+ if(id){const c=getCategory(id);if(c)Object.assign(c,obj);}
+ else state.categories.push(obj);
+ saveState();openCategoryEditor();renderCategoryRows();render();toast("分类已保存");
+}
+function deleteCategory(id){
+ if(state.categories.length<=1){alert("至少保留一个业务分类。");return}
+ const count=state.resources.filter(r=>r.category===id).length;
+ if(count){alert("该分类下还有 "+count+" 个资源，请先将资源调整到其他分类或删除资源。");return}
+ if(!confirm("确定删除该空分类吗？"))return;
+ state.categories=state.categories.filter(c=>c.id!==id);saveState();renderCategoryRows();render();toast("分类已删除");
+}
+function openRecordDetail(id){
+ const r=state.records.find(x=>x.id===id);if(!r)return;
+ document.getElementById("recordModalTitle").textContent=r.title;
+ document.getElementById("recordModalSub").textContent=`${getCategory(r.category)?.name||""} · ${new Date(r.createdAt).toLocaleString("zh-CN")}`;
+ document.getElementById("recordDetail").innerHTML=`<div class="form-grid">${Object.entries(r.data||{}).map(([k,v])=>`<div class="field"><label>${esc(k)}</label><div style="padding:9px 10px;border:1px solid #edf1f6;background:#fafcff;border-radius:8px;font-size:11px;white-space:pre-wrap">${esc(v||"—")}</div></div>`).join("")}</div>`;
+ showModal("recordModal");
+}
+function exportRecords(){
+ const rows=[["表单名称","业务分类","填写时间","字段","内容"]];
+ state.records.forEach(r=>Object.entries(r.data||{}).forEach(([k,v])=>rows.push([r.title,getCategory(r.category)?.name||"",r.createdAt,k,v])));
+ const csv="\ufeff"+rows.map(row=>row.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"人事表单填写记录.csv");
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+function toggleFavorite(id){
+ state.favorites=state.favorites||[];
+ state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[id,...state.favorites];
+ saveState();render();
+}
+function getDb(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("public_qinwei_html_works_hr_resource_v51_files",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("files",{keyPath:"id"});
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function putOverride(obj){
+ const db=await getDb();
+ await new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(obj);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+ db.close();sourceOverrides.set(obj.id,obj);
+}
+async function deleteOverride(id){
+ const db=await getDb();await new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();sourceOverrides.delete(id);
+}
+async function loadOverrides(){
+ try{
+  const db=await getDb();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction("files","readonly"),req=tx.objectStore("files").getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});
+  db.close();rows.forEach(x=>sourceOverrides.set(x.id,x));
+  if(!rows.length&&Array.isArray(SNAPSHOT.overrides)&&SNAPSHOT.overrides.length){for(const x of SNAPSHOT.overrides)await putOverride(x);}
+ }catch(e){console.warn(e);toast("本地文件存储初始化失败，建议使用Chrome或Safari最新版");}
+}
+async function replaceCurrentSource(file){
+ if(!currentSourceId||!file)return;
+ const a=asset(currentSourceId);
+ if(!a)return;
+ await saveAssetFile(file,currentSourceId);
+ saveState();renderViewerList();renderViewerPreview();toast("源文件已替换。建议导出完整备份。");
+}
+function openSourceEditor(){
+ const a=asset(currentSourceId);if(!a)return;
+ const txt=new TextDecoder("utf-8").decode(base64ToBytes(a.rawBase64||""));
+ currentEditingSourceId=currentSourceId;
+ document.getElementById("editorTitle").textContent="编辑源文件｜"+a.name;
+ document.getElementById("sourceEditor").value=txt;
+ showModal("editorModal");
+}
+async function saveSourceText(){
+ const a=asset(currentEditingSourceId);if(!a)return;
+ const text=document.getElementById("sourceEditor").value;
+ const bytes=new TextEncoder().encode(text);
+ await putOverride({id:a.id,name:a.name,ext:a.ext,mime:a.mime||"text/plain",size:bytes.length,dataBase64:bytesToBase64(bytes)});
+ hideModal("editorModal");renderViewerList();renderViewerPreview();toast("源文件文本已保存");
+}
+async function readAllOverrides(){
+ try{const db=await getDb();const rows=await new Promise((resolve,reject)=>{const tx=db.transaction("files","readonly"),rq=tx.objectStore("files").getAll();rq.onsuccess=()=>resolve(rq.result||[]);rq.onerror=()=>reject(rq.error)});db.close();return rows;}
+ catch(e){return [...sourceOverrides.values()]}
+}
+async function exportBackup(){
+ const payload={app:"人事业务资源中心",version:"V5.1",exportedAt:new Date().toISOString(),state,overrides:await readAllOverrides()};
+ downloadBlob(new Blob([JSON.stringify(payload)],{type:"application/json;charset=utf-8"}),"人事业务资源中心_V5.1_完整备份.json");
+ toast("完整备份已生成");
+}
+async function importBackupFile(file){
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data.state||!Array.isArray(data.state.resources)||!Array.isArray(data.state.categories))throw new Error("备份结构不正确");
+  if(!confirm("导入备份会覆盖当前工作台的分类、资源和记录。确定继续吗？"))return;
+  state=normalizeState({...defaultState(),...data.state});
+  for(const x of (data.overrides||[]))await putOverride(x);
+  saveState();hideModal("backupModal");render();toast("备份恢复成功");
+ }catch(e){alert("备份导入失败："+e.message)}
+}
+async function downloadSnapshotHtml(){
+ const overrides=await readAllOverrides();
+ const snap={state,overrides};
+ const doc=document.documentElement.cloneNode(true);
+ const script=doc.querySelector("#snapshot-data");
+ script.textContent=JSON.stringify(snap).replace(/</g,"\\u003c");
+ const html="<!DOCTYPE html>\n"+doc.outerHTML;
+ downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),"_人事业务资源中心_V5.1_当前工作副本.html");
+ toast("当前工作副本HTML已生成，已包含本机自定义数据和替换文件");
+}
+function toggleArchive(id){
+ const has=state.archivedAssetIds.includes(id);
+ state.archivedAssetIds=has?state.archivedAssetIds.filter(x=>x!==id):[...state.archivedAssetIds,id];
+ saveState();render();toast(has?"文件已恢复到在用资料":"文件已归档");
+}
+async function deleteAsset(id){
+ const refs=state.resources.filter(r=>(r.sourceIds||[]).includes(id));
+ if(!confirm(refs.length?`该文件关联 ${refs.length} 个业务工具。删除后会从这些工具中移除，确定删除？`:"确定从资料库删除该文件？"))return;
+ state.resources.forEach(r=>r.sourceIds=(r.sourceIds||[]).filter(x=>x!==id));
+ state.customAssets=(state.customAssets||[]).filter(x=>x.id!==id);
+ state.deletedAssetIds=[...new Set([...(state.deletedAssetIds||[]),id])];
+ await deleteOverride(id);saveState();render();toast("文件已从资料库移除");
+}
+function openFileInViewer(id){
+ currentSourceIds=[id];currentSourceId=id;
+ const a=asset(id);
+ document.getElementById("sourceTitle").textContent=a?.name||"源文件预览";
+ document.getElementById("sourceSubtitle").textContent="资料库原始文件";
+ renderViewerList();renderViewerPreview();showModal("sourceModal");
+}
+function globalSearchChanged(value){
+ globalQuery=value;
+ if(value.trim()){activeView="all";activeCategory=null;renderSidebar();document.getElementById("crumbCurrent").textContent="搜索结果";document.getElementById("mainContent").innerHTML=renderAllView();}
+ else render();
+}
+document.addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-action]");if(!btn)return;
+ const a=btn.dataset.action,id=btn.dataset.id;
+ if(a==="home")setView("home");
+ else if(a==="all")setView("all");
+ else if(a==="files"){fileStatusFilter="在用";setView("files")}
+ else if(a==="records")setView("records");
+ else if(a==="category"){categoryQuery="";categoryType="全部";setView("category",id)}
+ else if(a==="filter-category-type"){categoryType=btn.dataset.type;render()}
+ else if(a==="open-resource")openResource(id);
+ else if(a==="view-resource-files")openResourceFiles(id);
+ else if(a==="favorite")toggleFavorite(id);
+ else if(a==="new-resource")openResourceEditor(null,btn.dataset.category||null);
+ else if(a==="edit-resource")openResourceEditor(id);
+ else if(a==="save-resource")await saveResource();
+ else if(a==="delete-resource")deleteResource();
+ else if(a==="manage-categories"){openCategoryEditor();renderCategoryRows();showModal("categoryModal")}
+ else if(a==="edit-category"){openCategoryEditor(id);renderCategoryRows()}
+ else if(a==="delete-category")deleteCategory(id);
+ else if(a==="reset-category")openCategoryEditor();
+ else if(a==="view-file")openFileInViewer(id);
+ else if(a==="download-file")downloadAsset(id);
+ else if(a==="toggle-archive")toggleArchive(id);
+ else if(a==="delete-file")await deleteAsset(id);
+ else if(a==="select-source"){currentSourceId=id;window.currentSheetIndex=0;renderViewerPreview()}
+ else if(a==="download-source")downloadAsset(currentSourceId);
+ else if(a==="open-original")openOriginal(currentSourceId);
+ else if(a==="edit-source")openSourceEditor();
+ else if(a==="replace-source")document.getElementById("replaceSourceInput").click();
+ else if(a==="sheet-tab"){window.currentSheetIndex=Number(btn.dataset.index)||0;renderViewerPreview()}
+ else if(a==="save-source-text")await saveSourceText();
+ else if(a==="save-record")saveOnlineRecord();
+ else if(a==="view-record")openRecordDetail(id);
+ else if(a==="delete-record"){if(confirm("确定删除这条填写记录吗？")){state.records=state.records.filter(x=>x.id!==id);saveState();render()}}
+ else if(a==="export-records")exportRecords();
+ else if(a==="backup"){showModal("backupModal")}
+ else if(a==="export-backup")await exportBackup();
+ else if(a==="download-html")await downloadSnapshotHtml();
+ else if(a==="close-modal"){hideModal(btn.dataset.target);if(btn.dataset.target==="sourceModal")revokePreview()}
+});
+document.getElementById("categoryForm").addEventListener("submit",saveCategory);
+document.getElementById("resourceForm").addEventListener("submit",e=>e.preventDefault());
+document.getElementById("replaceSourceInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(f)await replaceCurrentSource(f);e.target.value=""});
+document.getElementById("importBackupInput").addEventListener("change",e=>importBackupFile(e.target.files?.[0]));
+document.getElementById("globalSearch").addEventListener("input",e=>globalSearchChanged(e.target.value));
+document.getElementById("mainContent").addEventListener("input",e=>{
+ if(e.target.id==="categorySearch"){categoryQuery=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("categorySearch");n.focus();n.setSelectionRange(pos,pos)}
+ if(e.target.id==="allSearch"){globalQuery=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("allSearch");n.focus();n.setSelectionRange(pos,pos)}
+ if(e.target.id==="fileSearch"){globalQuery=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("fileSearch");n.focus();n.setSelectionRange(pos,pos)}
+});
+document.getElementById("mainContent").addEventListener("change",e=>{if(e.target.id==="fileStatus"){fileStatusFilter=e.target.value;render()}});
+document.getElementById("assetPicker").addEventListener("change",syncPickerSelection);
+document.getElementById("assetPickerSearch").addEventListener("input",e=>{
+ syncPickerSelection();
+ renderAssetPicker(pickerSelectedIds,e.target.value);
+});
+document.getElementById("resourceForm").addEventListener("submit",async e=>{e.preventDefault();await saveResource()});
+render();
+loadOverrides().then(()=>render());
+</script>
+<div style="position:fixed;right:12px;bottom:12px;z-index:2147483000;padding:8px 12px;border-radius:8px;background:#14362c;color:white;font:13px system-ui"><a href="./" style="color:white">← 作品目录</a> · 公开演示</div></body>
+</html>

@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>员工全生命周期人事制度与业务表单中心 V4.7</title>
+<style>
+:root{
+ --bg:#f3f6fb;--surface:#fff;--line:#e4eaf2;--text:#172033;--muted:#71809a;
+ --blue:#2864e8;--blue-soft:#edf3ff;--green:#079669;--green-soft:#e9f8f2;
+ --orange:#e88b16;--orange-soft:#fff5e7;--red:#df4b58;--red-soft:#fff0f1;
+ --navy:#17233c;--shadow:0 2px 12px rgba(25,48,88,.045);--radius:11px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:13px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;min-width:230px}
+.brand-mark{width:35px;height:35px;border-radius:10px;background:linear-gradient(145deg,#3478f6,#1d4fc5);display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 10px #2864e833}
+.brand-title{font-size:16px;font-weight:780;letter-spacing:.2px}
+.brand-sub{font-size:9px;color:#8a96aa;letter-spacing:1.4px;margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.date-label{color:var(--muted);font-size:11px;margin-right:5px}
+.btn{border:1px solid var(--line);background:#fff;color:#43516a;border-radius:7px;padding:8px 11px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#b9c9e4;background:#f9fbff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1e55d2}
+.btn.dark{background:#18233a;color:#fff;border-color:#18233a}
+.btn.small{padding:6px 9px;font-size:11px}
+.btn.ghost{border-color:transparent;background:transparent;color:#63738f}
+.btn.danger{color:var(--red);border-color:#f3cdd1;background:#fff8f8}
+.app-shell{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:calc(100vh - 68px)}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 13px;position:sticky;top:68px;height:calc(100vh - 68px);overflow:auto}
+.nav-label{font-size:10px;letter-spacing:1.3px;color:#9aa5b5;font-weight:800;padding:9px 11px 7px}
+.nav-item{width:100%;border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 11px;margin:2px 0;border-radius:8px;color:#60708a;font-weight:650}
+.nav-item:hover{background:#f6f8fc;color:#273954}
+.nav-item.active{background:var(--blue-soft);color:var(--blue)}
+.nav-icon{width:21px;text-align:center;font-size:15px}
+.sidebar-note{margin:22px 5px 0;padding:13px 12px;background:#f7f9fc;border:1px solid #edf1f6;border-radius:9px}
+.sidebar-note b{display:block;font-size:11px;margin-bottom:7px}
+.flow-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.flow-mini span{background:#fff;border:1px solid #e8edf4;border-radius:6px;padding:6px 7px;font-size:10px;color:#687891}
+.sidebar-foot{font-size:10px;line-height:1.7;color:#9aa5b5;padding:15px 10px}
+.main{min-width:0;padding:22px 25px 42px;max-width:1680px;width:100%;margin:0 auto}
+.page{display:none}.page.active{display:block}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 17px}
+h1{font-size:21px;margin:0 0 5px;font-weight:780;letter-spacing:-.35px}
+.page-desc{color:var(--muted);font-size:11px;line-height:1.6}
+.range{display:flex;background:#e9eef6;padding:4px;border-radius:8px;gap:2px}
+.range button{border:0;background:transparent;color:#64728a;padding:7px 13px;border-radius:6px;font-weight:650;font-size:11px}
+.range button.active{background:#17233c;color:#fff;box-shadow:0 1px 4px #1b2c4a18}
+.note-strip{display:flex;align-items:flex-start;gap:9px;background:#fff9ed;border:1px solid #f3e2c1;color:#8a682d;border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:11px;line-height:1.6}
+.note-strip strong{color:#76551f;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);min-height:105px;position:relative;overflow:hidden}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:#687891;font-weight:650;font-size:11px}
+.kpi-value{font-size:27px;font-weight:780;letter-spacing:-.8px;margin:9px 0 4px;color:#111a2c}
+.kpi-foot{color:#8b97aa;font-size:10px}
+.kpi-mark{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-weight:800}
+.kpi-mark.green{background:var(--green-soft);color:var(--green)}
+.kpi-mark.orange{background:var(--orange-soft);color:var(--orange)}
+.kpi-mark.red{background:var(--red-soft);color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(315px,.9fr);gap:13px;margin-bottom:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.panel-head{min-height:48px;padding:0 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-title{font-size:13px;font-weight:760;display:flex;align-items:center;gap:8px}
+.panel-title .dot{width:7px;height:7px;background:var(--blue);border-radius:50%}
+.panel-meta{color:#8794a9;font-size:10px}
+.panel-body{padding:14px 15px}
+.flow-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.flow-step{border:1px solid #e7edf5;background:#fbfcfe;border-radius:8px;padding:10px 8px;min-height:79px;position:relative}
+.flow-step b{display:block;font-size:12px;color:#24344d;margin-bottom:4px}
+.flow-step small{display:block;font-size:10px;color:#8491a6;line-height:1.45}
+.flow-step .count{font-size:16px;font-weight:780;color:var(--blue);margin-top:6px}
+.flow-step:after{content:"›";position:absolute;right:-7px;top:28px;color:#9aa8bd;font-size:18px;z-index:2}
+.flow-step:last-child:after{display:none}
+.bar-group{margin-top:15px}
+.bar-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#697992;margin-bottom:8px}
+.stacked-bar{height:10px;border-radius:20px;overflow:hidden;background:#edf1f6;display:flex}
+.stacked-bar span{height:100%;display:block}
+.legend-row{display:flex;gap:13px;flex-wrap:wrap;margin-top:10px}
+.legend-item{display:flex;align-items:center;gap:5px;color:#71809a;font-size:10px}
+.legend-dot{width:7px;height:7px;border-radius:2px}
+.alert-list{display:flex;flex-direction:column;gap:8px}
+.alert-item{display:flex;align-items:flex-start;gap:9px;padding:10px 10px;border:1px solid #edf0f5;background:#fcfdff;border-radius:8px}
+.alert-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#fff5e7;color:#c17a16;flex-shrink:0}
+.alert-item.red .alert-icon{background:#fff0f1;color:var(--red)}
+.alert-item.green .alert-icon{background:#e9f8f2;color:var(--green)}
+.alert-item b{display:block;font-size:11px;margin-bottom:3px;color:#35435a}
+.alert-item p{margin:0;color:#7d8ba0;font-size:10px;line-height:1.5}
+.module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.module-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.module-card:hover{transform:translateY(-1px);border-color:#c7d5eb}
+.module-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.module-top b{font-size:12px}
+.module-code{font-size:10px;color:#9aa6b7}
+.module-card p{margin:0 0 10px;color:#7c899e;font-size:10px;line-height:1.5;min-height:30px}
+.module-foot{display:flex;align-items:center;justify-content:space-between;color:#7c899e;font-size:10px}
+.module-foot strong{font-size:14px;color:#26354d}
+.progress-line{height:5px;background:#edf1f6;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-line span{height:100%;display:block;background:var(--blue);border-radius:20px}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:13px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;background:#f8fafd;color:#7b8aa2;font-weight:700;font-size:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #edf1f6;color:#4c5b73;font-size:11px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbff}
+.task-name{font-weight:730;color:#25344d;max-width:270px;overflow:hidden;text-overflow:ellipsis}
+.task-sub{font-size:9px;color:#9aa5b5;margin-top:3px}
+.owner{color:#34445e;font-weight:650}
+.status{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:5px;font-size:9px;font-weight:750}
+.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.status.blue{color:#2864e8;background:#edf3ff}.status.green{color:#07875f;background:#e9f8f2}
+.status.orange{color:#b97917;background:#fff5e7}.status.red{color:#d84452;background:#fff0f1}
+.status.gray{color:#77859a;background:#f0f3f7}
+.mini-list{display:flex;flex-direction:column}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf1f6}
+.mini-row:last-child{border-bottom:0}
+.mini-row b{display:block;font-size:11px;color:#3a4961}
+.mini-row small{display:block;color:#8995a8;font-size:9px;margin-top:3px}
+.empty{padding:25px 15px;text-align:center;color:#98a3b4;font-size:11px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid #edf1f6}
+.control{height:32px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:0 9px;color:#4d5c75;outline:none;min-width:120px}
+.control:focus{border-color:#8aaaf4}
+.search{min-width:190px;flex:1;max-width:340px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:13px}
+.board-col{background:#f7f9fc;border:1px solid #e9eef5;border-radius:9px;min-height:170px;padding:10px}
+.board-col-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;color:#566780;margin-bottom:9px}
+.board-col-head span{background:#e9eef6;padding:3px 7px;border-radius:10px;font-size:9px}
+.board-card{background:#fff;border:1px solid #e6ebf2;border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px #1a2d4a08}
+.board-card:hover{border-color:#b8c9e6}
+.board-card b{display:block;font-size:10px;line-height:1.5;color:#35435a;margin:6px 0}
+.board-card small{font-size:9px;color:#8794a8}
+.board-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#8995a8;font-size:9px}
+.section-title{font-size:13px;font-weight:760;margin:0 0 10px;color:#26364f}
+.section-sub{font-size:10px;color:#8794a8;margin:-5px 0 12px}
+.lifecycle{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.life-step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 8px;text-align:center}
+.life-step strong{display:block;font-size:11px;color:#33445e}
+.life-step small{display:block;font-size:9px;color:#8b97aa;margin-top:4px}
+.resource-grid,.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.resource-card,.form-card{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fff;box-shadow:var(--shadow);min-width:0}
+.resource-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.resource-card h3,.form-card h3{font-size:12px;margin:0 0 6px;color:#2b3a53}
+.resource-card p,.form-card p{font-size:10px;color:#7c899d;line-height:1.55;margin:0 0 10px}
+.resource-source{font-size:9px;color:#9aa5b5;line-height:1.5;margin-bottom:10px;overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;border-radius:5px;padding:4px 6px;font-size:9px;font-weight:750;white-space:nowrap}
+.tag.ok{background:#e9f8f2;color:#07875f}.tag.warn{background:#fff5e7;color:#ad711b}
+.tag.danger{background:#fff0f1;color:#d84452}.tag.info{background:#edf3ff;color:#2864e8}.tag.gray{background:#f0f3f7;color:#77859a}
+.pill{display:inline-flex;border:1px solid #e6ebf2;border-radius:20px;padding:5px 9px;font-size:10px;color:#687891;background:#fff;margin:0 5px 6px 0}
+.form-card{display:flex;flex-direction:column;min-height:150px}
+.form-card .btn{margin-top:auto;align-self:flex-start}
+.record-list{margin-top:14px}
+.employee-empty{border:1px dashed #ccd6e4;border-radius:10px;padding:35px;text-align:center;background:#fbfcfe;color:#8794a8}
+.employee-empty strong{display:block;color:#3c4c65;margin-bottom:7px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.setting-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.setting-card h3{font-size:13px;margin:0 0 8px}
+.setting-card p{font-size:10px;color:#7d8ba0;line-height:1.7;margin:0 0 12px}
+.modal{display:none;position:fixed;inset:0;background:#17233c66;z-index:100;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:13px;box-shadow:0 18px 60px #14213c35}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.modal-head h3{font-size:14px;margin:0}
+.modal-body{padding:17px 18px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+.form-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}
+.field label{font-size:10px;font-weight:700;color:#65748d}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ee;border-radius:7px;padding:9px 10px;color:#33445e;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8aaaf4}
+.field textarea{min-height:74px;resize:vertical;line-height:1.55}
+.field.full{grid-column:1/-1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17233c;color:#fff;padding:10px 15px;border-radius:8px;box-shadow:0 5px 20px #17233c33;z-index:200;font-size:11px;display:none}
+.toast.show{display:block}
+.edit-mode [data-editable]{outline:1px dashed #8aaaf4;outline-offset:3px;border-radius:3px;cursor:text}
+.footer-note{font-size:10px;color:#98a3b4;line-height:1.7;margin-top:14px}
+@media(max-width:1250px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.resource-grid,.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:930px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.app-shell{grid-template-columns:190px minmax(0,1fr)}.main{padding:18px}.layout,.lower-grid{grid-template-columns:1fr}.flow-row{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-step:nth-child(3):after{display:none}.lifecycle{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.topbar{height:auto;min-height:64px;padding:10px 13px;align-items:flex-start;gap:10px}.top-actions{flex-wrap:wrap;justify-content:flex-end}.date-label{display:none}.app-shell{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow:auto;gap:4px}.nav-label,.sidebar-note,.sidebar-foot{display:none}.nav-item{width:auto;white-space:nowrap;padding:8px 10px;margin:0;font-size:10px}.nav-icon{display:none}.main{padding:14px 12px 28px}.page-head{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-grid,.form-grid{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-grid,.form-grid-2{grid-template-columns:1fr}.flow-row{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-step:nth-child(2n):after{display:none}.brand{min-width:0}.brand-sub{display:none}.top-actions .btn{padding:7px 8px;font-size:10px}}
+
+/* V2.0：本工作台仅保留业务表单与制度资料入口，旧版任务/员工执行页面不对使用者开放。 */
+#page-dashboard,#page-tasks,#page-people,.nav-item[data-page="dashboard"],.nav-item[data-page="tasks"],.nav-item[data-page="people"]{display:none!important}
+#topAddTask{display:none!important}
+
+@media print{
+ body *{visibility:hidden!important}
+ .modal.open,.modal.open *{visibility:visible!important}
+ .modal.open{display:block!important;position:absolute!important;inset:0!important;background:#fff!important;padding:0!important}
+ .modal.open .modal-box{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important}
+ .modal.open .modal-head button,.modal.open .modal-foot{display:none!important}
+ .modal.open .modal-body{padding:8px 0!important}
+}
+
+
+/* V4.1 员工全生命周期模块看板 */
+#page-lifecycle .module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-lifecycle .module-card{cursor:pointer;min-height:148px;display:flex;flex-direction:column}
+#page-lifecycle .module-card .module-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+#page-lifecycle .module-card .module-count{font-size:20px;font-weight:800;color:var(--blue)}
+#page-lifecycle .life-module-code{font-size:10px;color:#8290a5;background:#f2f5fa;border-radius:5px;padding:3px 6px}
+@media(max-width:1250px){#page-lifecycle .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#page-lifecycle .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V4.1 原始资料浏览器 */
+.source-viewer-box{width:min(1180px,96vw)!important;max-width:1180px!important;height:min(92vh,900px)!important;max-height:94vh!important;overflow:hidden!important;display:flex;flex-direction:column}
+.source-viewer-toolbar{display:flex;gap:8px;align-items:center;padding:10px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.source-viewer-toolbar .search{max-width:none;min-width:180px;flex:1}
+.source-viewer-layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0;flex:1;overflow:hidden}
+.source-file-list{overflow:auto;border-right:1px solid var(--line);background:#fbfcfe;padding:8px}
+.source-file-row{width:100%;display:flex;align-items:flex-start;gap:8px;text-align:left;padding:10px;border:1px solid transparent;background:transparent;border-radius:8px;margin:2px 0;color:#40516b}
+.source-file-row:hover{background:#f0f5ff;border-color:#dce7fb}
+.source-file-row.active{background:#eaf1ff;border-color:#cbdcff;color:#2459ca}
+.source-file-ext{flex:0 0 38px;text-align:center;border-radius:5px;background:#eef2f8;color:#5d6c84;padding:4px 2px;font-size:9px;font-weight:800}
+.source-file-info{min-width:0;flex:1}
+.source-file-name{font-size:11px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.source-file-meta{font-size:9px;color:#8a97aa;margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}
+.source-preview{overflow:auto;padding:15px;min-width:0;background:#fff}
+.source-preview-title{font-size:14px;font-weight:800;margin:0 0 6px;color:#26364f}
+.source-preview-sub{font-size:10px;color:#8a97aa;margin-bottom:12px;line-height:1.6}
+.source-preview-frame{width:100%;height:68vh;border:1px solid var(--line);border-radius:8px;background:#fff}
+.source-preview-image{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:8px}
+.docx-page{max-width:850px;margin:0 auto;padding:22px 26px;border:1px solid #e6eaf0;border-radius:8px;background:#fff;color:#28364b;font-size:12px;line-height:1.85}
+.docx-page h2,.docx-page h3,.docx-page h4{color:#17233c;margin:18px 0 8px}
+.docx-page p{margin:7px 0;white-space:pre-wrap}
+.doc-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:11px}
+.doc-table td{border:1px solid #cfd7e3;padding:7px;vertical-align:top;white-space:pre-wrap}
+.xlsx-preview-wrap{overflow:auto;border:1px solid #e2e8f0;border-radius:8px;max-height:70vh}
+.xlsx-preview-table{border-collapse:collapse;min-width:100%;width:max-content;font-size:10px;background:#fff}
+.xlsx-preview-table td{border:1px solid #dce3ec;padding:7px 9px;min-width:82px;max-width:360px;white-space:pre-wrap;vertical-align:top;color:#33445e}
+.xlsx-preview-table tr:first-child td{background:#f3f6fb;font-weight:700}
+.xlsx-row-number{background:#f7f9fc!important;color:#96a1b1!important;min-width:34px!important;width:34px;text-align:center;font-size:9px}
+.source-sheet-tabs{display:flex;gap:5px;overflow:auto;margin:0 0 10px;padding-bottom:4px}
+.source-sheet-tab{white-space:nowrap;border:1px solid #e0e6ef;border-radius:6px;padding:6px 9px;background:#fff;color:#63728b;font-size:10px;font-weight:650}
+.source-sheet-tab.active{background:#eaf1ff;border-color:#bfd1fb;color:#2459ca}
+.source-sheet-tab.obsolete{border-color:#f1d8a9;color:#9b6a1c;background:#fff9ee}
+.source-file-warning{padding:9px 11px;border-radius:7px;background:#fff7e8;border:1px solid #f3e0b7;color:#8d6a2d;font-size:10px;line-height:1.6;margin-bottom:12px}
+.restricted-card{border:1px solid #f0d8d8;background:#fffafa}
+@media(max-width:760px){.source-viewer-box{width:98vw!important}.source-viewer-layout{grid-template-columns:1fr;grid-template-rows:minmax(130px,190px) minmax(300px,1fr)}.source-file-list{border-right:0;border-bottom:1px solid var(--line)}.source-preview-frame{height:55vh}.source-preview{padding:10px}}
+@media print{
+ body *{visibility:hidden!important}
+ #sourceViewerModal.open,#sourceViewerModal.open *{visibility:visible!important}
+ #sourceViewerModal.open{display:block!important;position:absolute!important;inset:0!important;background:#fff!important;padding:0!important}
+ #sourceViewerModal.open .modal-box{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important}
+ #sourceViewerModal.open .modal-head button,#sourceViewerModal.open .source-viewer-toolbar,#sourceViewerModal.open .source-file-list,#sourceViewerModal.open .source-viewer-foot{display:none!important}
+ #sourceViewerModal.open .source-viewer-layout{display:block!important;overflow:visible!important}
+ #sourceViewerModal.open .source-preview{overflow:visible!important;padding:0!important}
+ #sourceViewerModal.open .source-preview-frame{height:95vh!important}
+}
+
+
+/* V4.7 lifecycle dashboard */
+.life-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:205px;padding:26px 34px;border-radius:18px;background:linear-gradient(115deg,#142b50 0%,#1d477d 58%,#2864e8 100%);color:#fff;box-shadow:0 12px 30px rgba(25,65,130,.14)}
+.life-hero-copy{position:relative;z-index:2;max-width:760px}.life-eyebrow{font-size:10px;letter-spacing:2px;color:#a9c8ff;font-weight:800;margin-bottom:10px}.life-hero h1{font-size:27px;letter-spacing:.3px;margin:0 0 9px;color:#fff}.life-hero p{font-size:12px;line-height:1.8;color:#d7e5ff;margin:0;max-width:690px}.life-hero-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.life-hero .btn{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff}.life-hero .btn.primary{background:#fff;color:#1d55bd;border-color:#fff}
+.life-hero-visual{position:relative;width:230px;height:165px;flex:0 0 230px;margin-right:5%;}.life-orbit{position:absolute;border:1px solid rgba(255,255,255,.22);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg)}.orbit-one{width:220px;height:110px}.orbit-two{width:180px;height:145px;transform:translate(-50%,-50%) rotate(40deg)}.life-orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.12)}.life-orbit-core b{font-size:24px}.life-orbit-core small{font-size:7px;line-height:1.15;letter-spacing:1px;text-align:center;color:#c8dcff}.orbit-node{position:absolute;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#fff;color:#2256b5;font-weight:900;box-shadow:0 5px 15px rgba(0,0,0,.15)}.node-a{top:9px;left:30px}.node-b{top:15px;right:25px}.node-c{bottom:7px;left:49px}.node-d{bottom:11px;right:38px}
+.life-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 22px}.life-kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}.life-kpi-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:900}.life-kpi:nth-child(1) .life-kpi-icon{background:#edf3ff;color:#2864e8}.life-kpi:nth-child(2) .life-kpi-icon{background:#e8f8f2;color:#079669}.life-kpi:nth-child(3) .life-kpi-icon{background:#fff4e7;color:#e88b16}.life-kpi:nth-child(4) .life-kpi-icon{background:#f2edff;color:#7656ca}.life-kpi strong{display:block;font-size:24px;line-height:1.1;color:#172033}.life-kpi small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.life-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0 12px}.life-toolbar h2{font-size:16px;margin:0 0 4px}.life-toolbar p{font-size:11px;color:var(--muted);margin:0}.life-search-wrap{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;width:min(360px,100%);height:38px;color:#789}.life-search-wrap input{border:0;outline:0;width:100%;background:transparent;color:var(--text);font-size:12px}
+.life-stage-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:20px}.life-stage{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 14px;min-height:91px;cursor:pointer;transition:.18s}.life-stage:hover,.life-stage.active{border-color:#8db0ff;box-shadow:0 5px 18px rgba(40,100,232,.09);transform:translateY(-1px)}.life-stage .stage-no{font-size:10px;font-weight:800;color:#2864e8;letter-spacing:.6px}.life-stage b{display:block;font-size:12px;margin:6px 0}.life-stage small{color:var(--muted);font-size:10px}.life-stage .stage-count{position:absolute;right:12px;top:12px;background:#edf3ff;color:#2864e8;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:800}
+.life-module-toolbar{align-items:center}.life-filter-pills{display:flex;gap:5px;flex-wrap:wrap}.life-filter-pills button{border:1px solid var(--line);background:#fff;color:#60718d;border-radius:20px;padding:6px 11px;font-size:10px}.life-filter-pills button.active{background:#edf3ff;border-color:#bcd0ff;color:#245ed4;font-weight:800}
+.life-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.life-module-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;position:relative;overflow:hidden}.life-module-card:hover{transform:translateY(-2px);border-color:#9bb8f4;box-shadow:0 8px 22px rgba(25,55,100,.09)}.life-module-card.selected{border-color:#2864e8;box-shadow:0 0 0 2px rgba(40,100,232,.1)}.life-module-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--module-color,#2864e8)}.life-module-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.life-module-index{font-size:10px;font-weight:900;color:var(--module-color,#2864e8);background:var(--module-soft,#edf3ff);padding:5px 8px;border-radius:7px}.life-module-stage{font-size:10px;color:var(--muted)}.life-module-card h3{font-size:13px;margin:11px 0 6px}.life-module-card p{font-size:10px;line-height:1.65;color:var(--muted);min-height:34px;margin:0}.life-module-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eff2f7;margin-top:12px;padding-top:10px}.life-module-bottom strong{font-size:12px;color:#2864e8}.life-module-bottom small{font-size:10px;color:var(--muted)}.life-module-open{font-size:10px;color:#2864e8;font-weight:800}
+.life-detail-panel{margin-top:18px;border:1px solid #cbd9f5;border-radius:15px;background:#fff;box-shadow:0 8px 25px rgba(30,70,130,.08);overflow:hidden}.life-detail-head{padding:17px 20px;background:linear-gradient(100deg,#f1f6ff,#fff);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.life-detail-head h2{font-size:16px;margin:0 0 5px}.life-detail-head p{font-size:11px;color:var(--muted);margin:0}.life-detail-body{padding:17px 20px}.life-detail-section-title{font-size:11px;font-weight:900;color:#52627e;margin:0 0 10px}.life-form-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.life-form-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff}.life-form-item h4{font-size:11px;margin:0 0 4px}.life-form-item p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}.life-form-item .btn{white-space:nowrap}.life-source-missing{font-size:10px;color:#b7791f;background:#fff8eb;border:1px solid #f4dfb9;border-radius:8px;padding:8px 10px;margin-top:10px}.life-policy-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.life-policy-tags button{font-size:10px;border:1px solid #dce6f8;background:#f7faff;color:#315d9d;padding:6px 9px;border-radius:8px}.life-footer-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;margin:18px 0 6px}.life-footer-dot{width:7px;height:7px;border-radius:50%;background:#079669}
+@media(max-width:1050px){.life-stage-track{grid-template-columns:repeat(3,minmax(0,1fr))}.life-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-hero-visual{margin-right:0}}
+@media(max-width:700px){.life-hero{padding:22px;min-height:0}.life-hero-visual{display:none}.life-hero h1{font-size:21px}.life-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-toolbar{align-items:stretch;flex-direction:column}.life-search-wrap{width:100%}.life-stage-track{grid-template-columns:repeat(2,minmax(0,1fr))}.life-module-grid,.life-form-list{grid-template-columns:1fr}.life-module-toolbar{align-items:stretch}.life-detail-head{align-items:flex-start;flex-direction:column}}
+
+
+.asset-manager-toolbar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}.asset-manager-toolbar .search{flex:1}.asset-manager-layout{display:grid;grid-template-columns:minmax(280px,38%) 1fr;min-height:55vh;max-height:66vh}.asset-manager-list{overflow:auto;border-right:1px solid var(--line);padding:9px}.asset-manager-row{width:100%;text-align:left;display:flex;align-items:center;gap:9px;border:1px solid transparent;background:#fff;padding:9px;border-radius:8px;margin-bottom:4px;cursor:pointer}.asset-manager-row:hover,.asset-manager-row.active{background:#f1f6ff;border-color:#cbdcff}.asset-manager-row b{display:block;font-size:11px;color:var(--text)}.asset-manager-row small{display:block;font-size:9px;color:var(--muted);margin-top:4px}.asset-manager-ext{width:36px;height:36px;flex:0 0 36px;border-radius:8px;background:#eef3fb;color:#345b9c;display:grid;place-items:center;font-size:9px;font-weight:900}.asset-manager-detail{overflow:auto;padding:16px}.asset-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.asset-edit-grid .field.full{grid-column:1/-1}.asset-form-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border:1px solid var(--line);border-radius:9px;max-height:210px;overflow:auto}.asset-form-checks label{display:flex;align-items:center;gap:7px;font-size:10px;color:#4e5f7b}.asset-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.asset-audit-flag{font-size:9px;background:#fff5e7;color:#a96a0c;padding:4px 7px;border-radius:6px}.audit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.audit-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcff}.audit-item b,.audit-item small{display:block;font-size:10px;color:var(--muted)}.audit-item strong{display:block;font-size:22px;margin:6px 0;color:#1e2b43}.audit-note{font-size:10px;line-height:1.8;color:#667894;background:#f6f8fc;border-radius:8px;padding:10px 12px;margin-top:11px}.audit-actions{display:flex;gap:8px;margin-top:12px}@media(max-width:800px){.asset-manager-layout{grid-template-columns:1fr}.asset-manager-list{max-height:230px;border-right:0;border-bottom:1px solid var(--line)}.asset-edit-grid,.asset-form-checks{grid-template-columns:1fr}.audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-manager-toolbar{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-mark">HR</div>
+  <div><div class="brand-title" data-editable="true" data-key="brand-title">人事制度与业务表单中心</div><div class="brand-sub">HR POLICY & BUSINESS FORMS · V4.7</div></div>
+ </div>
+ <div class="top-actions">
+  <span class="date-label">表单中心 · <b id="todayLabel">—</b></span>
+  <button class="btn small" id="editTextBtn">✎ 编辑内容</button>
+  <button class="btn small" id="backupBtn">↓ 数据备份</button>
+  <label class="btn small" for="importFile">↑ 导入备份</label><input id="importFile" type="file" accept=".json,application/json" hidden>
+  <button class="btn small" id="downloadHtmlBtn">⇩ 下载HTML</button>
+ </div>
+</header>
+
+<div class="app-shell">
+ <aside class="sidebar">
+  <div class="nav-label">人事管理中心</div>
+  <button class="nav-item active" data-page="lifecycle"><span class="nav-icon">◫</span>员工全生命周期看板</button>
+  <button class="nav-item" data-page="policies"><span class="nav-icon">▣</span>制度原文与资料库</button>
+  <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>系统设置与数据管理</button>
+  <div class="nav-label">使用范围</div>
+  <div class="sidebar-note">
+   <b>一个核心入口，三类管理能力</b>
+   <p style="font-size:10px;line-height:1.65;color:#7c899e;margin:0">生命周期看板承载业务制度与表单；制度资料库管理原文；系统设置负责目录、模板及数据维护。</p>
+  </div>
+  <div class="sidebar-foot">单 HTML 表单工具<br>模板可共享；填写记录默认保存在本机浏览器。</div>
+ </aside>
+
+ <main class="main">
+  <section class="page" id="page-dashboard">
+   <div class="page-head">
+    <div><h1 data-editable="true" data-key="dash-title">人事运行总览</h1><div class="page-desc" data-editable="true" data-key="dash-desc">制度管标准 · 表单管执行 · 任务管进度 · 数据管结果</div></div>
+    <div class="range" id="rangePicker"><button data-range="0">今日</button><button class="active" data-range="7">7天</button><button data-range="30">30天</button><button data-range="90">90天</button><button data-range="all">全部</button></div>
+   </div>
+   <div class="note-strip"><strong>数据口径提示</strong><span>已根据近期上传的11月攻坚计划预置任务，初始状态统一为「待更新 / 待确认」，不代表实际完成情况。请按真实进度修改；制度文件已收录也不等于已经审批或正式执行。</span></div>
+   <div class="kpis" id="kpiGrid"></div>
+   <div class="layout">
+    <div class="panel">
+     <div class="panel-head"><div class="panel-title"><span class="dot"></span>人事管理闭环进度</div><div class="panel-meta">6个管理环节 + HRBP</div></div>
+     <div class="panel-body">
+      <div class="flow-row" id="flowSteps"></div>
+      <div class="bar-group">
+       <div class="bar-title"><span>任务状态分布</span><b id="taskTotal">0 项</b></div>
+       <div class="stacked-bar" id="statusBar"></div>
+       <div class="legend-row" id="statusLegend"></div>
+      </div>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-head"><div class="panel-title"><span class="dot" style="background:var(--orange)"></span>风险与待办提醒</div><div class="panel-meta">需要关注的管理节点</div></div>
+     <div class="panel-body"><div class="alert-list" id="alertList"></div></div>
+    </div>
+   </div>
+   <div class="section-title">人事业务模块</div>
+   <div class="section-sub">按公司现有「选对人—任清责—带会做—查结果—奖与调—持续改进」主框架组织</div>
+   <div class="module-grid" id="moduleGrid"></div>
+   <div class="lower-grid">
+    <div class="panel">
+     <div class="panel-head"><div class="panel-title"><span class="dot"></span>近期重点任务</div><button class="btn small ghost" data-goto="tasks">查看全部 →</button></div>
+     <div class="table-wrap"><table><thead><tr><th>任务 / 模块</th><th>负责人</th><th>截止时间</th><th>进度</th><th>状态</th></tr></thead><tbody id="dashTaskRows"></tbody></table></div>
+    </div>
+    <div class="panel">
+     <div class="panel-head"><div class="panel-title"><span class="dot" style="background:var(--green)"></span>最近表单记录</div><button class="btn small ghost" data-goto="forms">进入表单中心 →</button></div>
+     <div class="panel-body"><div class="mini-list" id="recentRecords"></div></div>
+    </div>
+   </div>
+   <div class="footer-note">看板的任务、员工和表单数据均由使用者录入；没有实际记录的指标不自动推算为完成。人事执行结果以审批文件、员工签收和业务验收证据为准。</div>
+  </section>
+
+  <section class="page" id="page-tasks">
+   <div class="page-head"><div><h1 data-editable="true" data-key="tasks-title">任务节点跟进</h1><div class="page-desc" data-editable="true" data-key="tasks-desc">把每项人事工作拆成责任人、当前节点、截止日期、下一步动作和验收证据。</div></div><button class="btn primary" id="addTaskPage">＋ 新建任务</button></div>
+   <div class="panel">
+    <div class="toolbar">
+     <input class="control search" id="taskSearch" placeholder="搜索任务、负责人、模块…">
+     <select class="control" id="taskStatusFilter"><option value="">全部状态</option><option>待更新</option><option>待开始</option><option>进行中</option><option>待确认</option><option>待审批</option><option>已完成</option><option>已暂停</option><option>逾期</option></select>
+     <select class="control" id="taskModuleFilter"><option value="">全部模块</option></select>
+     <button class="btn small" id="exportTasksBtn">导出任务CSV</button>
+    </div>
+    <div class="board" id="kanbanBoard"></div>
+    <div class="panel-head"><div class="panel-title">任务明细台账</div><div class="panel-meta">点击任意任务可修改节点和进度</div></div>
+    <div class="table-wrap"><table><thead><tr><th>任务名称</th><th>模块</th><th>负责人</th><th>截止日期</th><th>当前节点 / 下一步</th><th>进度</th><th>状态</th><th>操作</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+   </div>
+  </section>
+
+  <section class="page" id="page-people">
+   <div class="page-head"><div><h1 data-editable="true" data-key="people-title">员工全周期管理</h1><div class="page-desc" data-editable="true" data-key="people-desc">从招聘录用、入职试用、转正任职，到调薪调岗、员工关系和离职交接，统一跟踪关键节点。</div></div><button class="btn primary" id="addEmployeeBtn">＋ 新增员工</button></div>
+   <div class="lifecycle">
+    <div class="life-step"><strong>招聘录用</strong><small>需求 / 面试 / 核验 / Offer</small></div>
+    <div class="life-step"><strong>入职办理</strong><small>资料 / 合同 / 建档</small></div>
+    <div class="life-step"><strong>试用期</strong><small>任务 / 反馈 / 月度评价</small></div>
+    <div class="life-step"><strong>转正评审</strong><small>员工申请 / 部门评价 / 审批</small></div>
+    <div class="life-step"><strong>在职管理</strong><small>绩效 / 面谈 / 培训</small></div>
+    <div class="life-step"><strong>调薪调岗</strong><small>申请 / 审批 / 生效</small></div>
+    <div class="life-step"><strong>离职交接</strong><small>交接 / 证明 / 归档</small></div>
+   </div>
+   <div class="note-strip"><strong>节点提醒</strong><span>录入员工后，可填写试用期预计结束日、劳动合同到期日。系统会生成转正评审准备、合同到期复核等待办；具体日期与流程以劳动合同和公司正式制度为准。</span></div>
+   <div class="panel">
+    <div class="panel-head"><div class="panel-title"><span class="dot"></span>员工基础台账</div><div class="panel-meta" id="employeeCount">0 人</div></div>
+    <div class="toolbar"><input class="control search" id="employeeSearch" placeholder="搜索姓名、部门、岗位…"><button class="btn small" id="exportEmployeesBtn">导出员工CSV</button></div>
+    <div class="table-wrap" id="employeeTableWrap"><table><thead><tr><th>姓名</th><th>部门</th><th>岗位</th><th>直属负责人</th><th>入职日期</th><th>试用期预计结束</th><th>合同到期</th><th>状态</th><th>操作</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+   </div>
+   <div class="panel" style="margin-top:13px">
+    <div class="panel-head"><div class="panel-title"><span class="dot" style="background:var(--orange)"></span>员工关系风险识别</div><div class="panel-meta">以事实记录和持续跟进为准</div></div>
+    <div class="panel-body">
+     <div id="riskTypeList"></div>
+     <div style="margin-top:9px"><button class="btn small" data-form="risk">＋ 新建员工关系风险跟进记录</button></div>
+    </div>
+   </div>
+  </section>
+
+
+
+  <section class="page active" id="page-lifecycle">
+   <div class="life-hero">
+    <div class="life-hero-copy">
+     <div class="life-eyebrow">HR POLICY & PEOPLE OPERATIONS</div>
+     <h1>员工全生命周期人事管理看板</h1>
+     <p>按员工从入职前到离职退出的业务顺序，集中查看制度依据与实际业务表单。选择任一模块，直接打开对应源文件或业务工具。</p>
+     <div class="life-hero-actions">
+      <button class="btn primary" data-page="forms">浏览全部业务表单 <span>→</span></button>
+      <button class="btn" data-page="policies">查看制度原文资料库</button>
+     </div>
+    </div>
+    <div class="life-hero-visual" aria-hidden="true">
+     <div class="life-orbit orbit-one"></div><div class="life-orbit orbit-two"></div>
+     <div class="life-orbit-core"><b>HR</b><small>PEOPLE<br>JOURNEY</small></div>
+     <span class="orbit-node node-a">招</span><span class="orbit-node node-b">入</span><span class="orbit-node node-c">绩</span><span class="orbit-node node-d">离</span>
+    </div>
+   </div>
+   <div class="life-kpi-grid" id="lifeKpis"></div>
+   <div class="life-toolbar">
+    <div><h2>员工生命周期路径</h2><p>按业务发生顺序排列，点击阶段卡片查看该阶段全部表单。</p></div>
+    <div class="life-search-wrap"><span>⌕</span><input id="lifeModuleSearch" placeholder="搜索业务模块、制度或表单名称…"></div>
+   </div>
+   <div id="lifeFlow" class="life-stage-track"></div>
+   <div class="life-toolbar life-module-toolbar">
+    <div><h2>生命周期业务模块</h2><p>每个模块均展示实际关联表单；没有源文件的项目会明确标记，不会用通用空白表单冒充原件。</p></div>
+    <div class="life-filter-pills" id="lifeStageFilters">
+     <button class="active" data-life-filter="全部">全部</button>
+     <button data-life-filter="入职前">入职前</button>
+     <button data-life-filter="入职与试用">入职与试用</button>
+     <button data-life-filter="在职管理">在职管理</button>
+     <button data-life-filter="离职退出">离职退出</button>
+     <button data-life-filter="持续改进">持续改进</button>
+    </div>
+   </div>
+   <div id="lifeModuleGrid" class="life-module-grid"></div>
+   <div id="lifeDetailPanel" class="life-detail-panel" hidden></div>
+   <div class="life-footer-note"><span class="life-footer-dot"></span>工作台边界：只管理人事制度、源文件与业务表单，不包含任务分派、执行进度、责任人跟踪或逾期提醒。</div>
+  </section>
+
+  <section class="page" id="page-forms">
+   <div class="page-head"><div><div class="section-sub" style="margin-bottom:5px">员工全生命周期看板　/　业务模块　/　表单工具</div><h1 data-editable="true" data-key="forms-title">业务模块表单</h1><div class="page-desc" data-editable="true" data-key="forms-desc">这里仅展示当前生命周期业务模块对应的表单，选择表单即可进入实际填写或原始文件预览。</div></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" data-back-life>← 返回生命周期看板</button><button class="btn" id="addFormTemplateBtn">＋ 新增自定义表单</button><button class="btn" id="exportRecordsBtn">导出填写记录</button></div></div>
+   <div class="note-strip"><strong>工作台边界</strong><span>本工作台只提供人事业务表单、制度原文和源文件资料包，不包含任务分派、执行进度、责任人跟踪或逾期提醒。源文件关联以业务实际用途为准；Offer通知书只归入录用Offer，员工入职登记不再错配Offer文件。未找到对应原件的表单会明确提示，不会拿其他文件代替。</span></div>
+   <div class="toolbar panel" style="margin-bottom:12px"><input class="control search" id="formSearch" placeholder="搜索表单名称、业务场景或关键词…"><select class="control" id="formCategoryFilter"><option value="">全部分类</option></select></div>
+   <div class="form-grid" id="formGrid"></div>
+   <div class="panel record-list">
+    <div class="panel-head"><div class="panel-title"><span class="dot" style="background:var(--green)"></span>已登记表单记录</div><div class="panel-meta" id="recordCount">0 条</div></div>
+    <div class="table-wrap"><table><thead><tr><th>表单名称</th><th>关联员工 / 候选人</th><th>记录摘要</th><th>登记时间</th><th>操作</th></tr></thead><tbody id="recordRows"></tbody></table></div>
+   </div>
+  </section>
+
+  <section class="page" id="page-policies">
+   <div class="page-head"><div><h1 data-editable="true" data-key="policies-title">业务资料库</h1><div class="page-desc" data-editable="true" data-key="policies-desc">集中查看可正常打开、预览、下载和维护的制度原件及业务资料。</div></div><div style="display:flex;align-items:center;gap:8px"><button class="btn small" id="openAssetManagerTop">管理源文件</button><span class="tag info">原始文件可维护</span></div></div>
+   <div class="note-strip"><strong>资料使用规则</strong><span>这里只展示已纳入共享版、可正常打开或下载的制度原件和业务模板。员工个人档案、薪酬及劳动关系敏感台账不在此处展示。</span></div>
+   <div class="section-title">原始资料包</div>
+   <div class="section-sub">按实际业务用途归类。只保留可用资料入口；每份源文件均可编辑名称、调整分类、上传替换或删除，并可重新关联到业务表单。</div>
+   <div class="resource-grid" id="sourcePackageGrid"></div>
+  </section>
+
+  <section class="page" id="page-settings">
+   <div class="page-head"><div><h1 data-editable="true" data-key="settings-title">使用说明与数据管理</h1><div class="page-desc">单 HTML 离线运行版 · 无需安装 · 无需服务器</div></div></div>
+   <div class="settings-grid">
+    <div class="setting-card"><h3>① 数据保存与备份</h3><p>表单填写记录、模板修改和可编辑文字保存在当前浏览器的本地存储中。建议每周导出一次 JSON 备份；换电脑或换浏览器时，通过导入备份恢复。</p><button class="btn primary small" id="settingsBackup">下载数据备份 JSON</button> <label class="btn small" for="importFile">导入 JSON 备份</label></div>
+    <div class="setting-card"><h3>② 下载当前 HTML 快照</h3><p>下载当前表单中心页面，并把填写记录、模板修改及已编辑文字一并写入快照。可另存为一个新的 HTML 文件，方便留档或迁移。</p><button class="btn small" id="settingsHtml">下载当前 HTML</button></div>
+    <div class="setting-card"><h3>③ 资料与业务工具维护</h3><p>统一管理制度原件、业务表单、文件分类和业务关联。可新增、编辑、替换、删除文件，也可修改每个表单对应的源文件。</p><button class="btn small primary" id="openAssetManager">打开资料维护中心</button></div>
+    <div class="setting-card"><h3>④ 共享与版本管理</h3><p>源文件、分类和表单关联的修改保存在当前浏览器。维护完成后，下载新版HTML并替换部门共享版本；其他同事使用旧文件不会自动同步。</p><span class="tag warn">修改后请下载新版HTML分发</span></div>
+   </div>
+   <div class="panel" style="margin-top:13px">
+    <div class="panel-head"><div class="panel-title">资料分类核对与维护</div><div class="panel-meta">原始58份资料逐项核对，并新增1份整合工作簿</div></div>
+    <div class="panel-body">
+     <div class="audit-grid">
+      <div class="audit-item"><b>已核对原始文件</b><strong>58</strong><small>来自《人事组织方案.zip》内嵌资料</small></div>
+      <div class="audit-item"><b>重复备份归档</b><strong>3组</strong><small>入职通知书、HR岗位问答Word、前端岗位问答Word；保留原件但不重复展示</small></div>
+      <div class="audit-item"><b>试用期工作簿整合</b><strong>3合1</strong><small>归并重复工作表，保留11张有效业务表，剔除已作废页</small></div>
+      <div class="audit-item"><b>业务错配修正</b><strong>6类</strong><small>Offer、员工登记、背景核验、申诉、培训需求、员工异动均按实际内容处理</small></div>
+     </div>
+     <div class="audit-note"><b>核对原则：</b>不因文件在某个压缩包目录中，就直接认定它属于该业务；以文件正文用途为准。原件没有的表单标记为“待补齐”，不拿相似文件代替。</div>
+     <div class="audit-actions"><button class="btn primary small" id="openAssetManager2">管理全部资料与关联</button><button class="btn danger small" id="resetDataBtn">清空本地填写记录</button></div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<!-- task modal -->
+<div class="modal" id="taskModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="taskModalTitle">新建人事任务</h3><button class="btn small ghost" data-close="taskModal">✕</button></div>
+ <form id="taskForm"><div class="modal-body">
+  <input type="hidden" id="taskId">
+  <div class="form-grid-2">
+   <div class="field full"><label>任务名称 *</label><input id="taskTitle" required placeholder="例如：完成试用期节点台账"></div>
+   <div class="field"><label>所属模块</label><select id="taskModule"></select></div>
+   <div class="field"><label>负责人</label><input id="taskOwner" placeholder="填写主责人"></div>
+   <div class="field"><label>协同人 / 验收人</label><input id="taskPartner" placeholder="填写协同人或验收人"></div>
+   <div class="field"><label>截止日期</label><input id="taskDue" type="date"></div>
+   <div class="field"><label>当前状态</label><select id="taskStatus"><option>待更新</option><option>待开始</option><option>进行中</option><option>待确认</option><option>待审批</option><option>已完成</option><option>已暂停</option><option>逾期</option></select></div>
+   <div class="field"><label>优先级</label><select id="taskPriority"><option>高</option><option>中</option><option>低</option></select></div>
+   <div class="field"><label>完成进度（0-100）</label><input id="taskProgress" type="number" min="0" max="100" value="0"></div>
+   <div class="field full"><label>当前节点 / 流程路径</label><input id="taskNode" placeholder="例如：资料收集 → 审核 → 审批 → 归档"></div>
+   <div class="field full"><label>下一步动作</label><textarea id="taskNext" placeholder="下一步具体要做什么，谁来做，何时完成"></textarea></div>
+   <div class="field full"><label>验收标准 / 结果证据</label><textarea id="taskAcceptance" placeholder="达到什么结果才算完成？需要什么材料或验收记录？"></textarea></div>
+   <div class="field full"><label>备注 / 来源</label><textarea id="taskNotes" placeholder="补充说明"></textarea></div>
+  </div>
+ </div><div class="modal-foot"><button type="button" class="btn" data-close="taskModal">取消</button><button type="button" class="btn danger small" id="deleteTaskBtn" style="display:none;margin-right:auto">删除任务</button><button type="submit" class="btn primary">保存任务</button></div></form>
+</div></div>
+
+<!-- employee modal -->
+<div class="modal" id="employeeModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="employeeModalTitle">新增员工档案</h3><button class="btn small ghost" data-close="employeeModal">✕</button></div>
+ <form id="employeeForm"><div class="modal-body">
+  <input type="hidden" id="employeeId">
+  <div class="form-grid-2">
+   <div class="field"><label>员工姓名 *</label><input id="employeeName" required></div>
+   <div class="field"><label>部门</label><input id="employeeDept"></div>
+   <div class="field"><label>岗位</label><input id="employeeRole"></div>
+   <div class="field"><label>直属负责人</label><input id="employeeManager"></div>
+   <div class="field"><label>入职日期</label><input id="employeeJoin" type="date"></div>
+   <div class="field"><label>试用期预计结束日</label><input id="employeeProbation" type="date"></div>
+   <div class="field"><label>劳动合同到期日</label><input id="employeeContract" type="date"></div>
+   <div class="field"><label>当前状态</label><select id="employeeStatus"><option>试用期</option><option>正式在职</option><option>待入职</option><option>离职办理中</option><option>已离职</option></select></div>
+   <div class="field full"><label>备注</label><textarea id="employeeNotes" placeholder="例如：关键节点、资料缺项、需要跟进的事项"></textarea></div>
+  </div>
+  <p class="footer-note">保存员工后，系统会按填写的日期生成对应的入职资料、转正评审或合同到期提醒任务。请以实际合同和经批准制度为准。</p>
+ </div><div class="modal-foot"><button type="button" class="btn" data-close="employeeModal">取消</button><button type="button" class="btn danger small" id="deleteEmployeeBtn" style="display:none;margin-right:auto">删除档案</button><button type="submit" class="btn primary">保存员工</button></div></form>
+</div></div>
+
+<!-- record modal -->
+<div class="modal" id="recordModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="recordModalTitle">新建表单记录</h3><button class="btn small ghost" data-close="recordModal">✕</button></div>
+ <form id="recordForm"><div class="modal-body"><div class="form-grid-2" id="recordFields"></div></div><div class="modal-foot"><button type="button" class="btn" data-close="recordModal">取消</button><button type="submit" class="btn primary">保存记录</button></div></form>
+</div></div>
+
+
+<!-- form template editor -->
+<div class="modal" id="templateModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="templateModalTitle">新增自定义表单</h3><button class="btn small ghost" data-close="templateModal">✕</button></div>
+ <form id="templateForm"><div class="modal-body">
+  <input type="hidden" id="templateKey">
+  <div class="form-grid-2">
+   <div class="field"><label>表单名称 *</label><input id="templateName" required></div>
+   <div class="field"><label>业务场景 *</label><select id="templateCategory"></select></div>
+   <div class="field full"><label>用途说明</label><textarea id="templateDesc"></textarea></div>
+   <div class="field full"><label>使用提醒</label><textarea id="templateTips"></textarea></div>
+   <div class="field full"><label>配套制度 / 资料来源</label><input id="templateSource"></div>
+   <div class="field full"><label>表单字段（每行一个，格式：字段名称|类型|选项）</label><textarea id="templateFields" style="min-height:145px" placeholder="员工姓名|text&#10;部门 / 岗位|text&#10;面谈日期|date&#10;面谈事实与背景|textarea&#10;面谈类型|select|日常沟通/绩效反馈/员工关怀"></textarea><div class="footer-note">支持类型：text、number、date、textarea、select。select 选项用 / 分隔。示例：事项类型|select|奖励/改进/其他。</div></div>
+  </div>
+ </div><div class="modal-foot"><button type="button" class="btn" data-close="templateModal">取消</button><button type="button" class="btn danger small" id="deleteTemplateBtn" style="display:none;margin-right:auto">删除自建模板</button><button type="submit" class="btn primary">保存模板</button></div></form>
+</div></div>
+
+
+<!-- source file viewer -->
+<div class="modal" id="sourceViewerModal"><div class="modal-box source-viewer-box">
+ <div class="modal-head">
+  <div><h3 id="sourceViewerTitle">原始资料预览</h3><div class="panel-meta" id="sourceViewerSub">选择左侧文件查看原文</div></div>
+  <button class="btn small ghost" data-close-source>✕</button>
+ </div>
+ <div class="source-viewer-toolbar">
+  <input class="control search" id="sourceFileSearch" placeholder="搜索当前资料包中的文件…">
+  <select class="control" id="sourceScopeFilter"><option value="">全部资料</option><option value="部门可用">部门可用</option><option value="人事内部">人事内部</option></select>
+  <button class="btn small" id="sourceEditBtn" disabled>编辑文本 / HTML</button>
+  <button class="btn small" id="sourceRestoreBtn" disabled>恢复原件</button>
+  <button class="btn small" id="sourceOpenOriginalBtn" disabled>打开原始文件</button>
+  <label class="btn small" for="replaceSourceInput">上传替换源文件</label><input id="replaceSourceInput" type="file" style="display:none">
+  <button class="btn small primary" id="sourceDownloadBtn" disabled>下载原件</button>
+ </div>
+ <div class="source-viewer-layout">
+  <aside class="source-file-list" id="sourceFileList"><div class="empty">请选择资料包</div></aside>
+  <section class="source-preview" id="sourcePreview"><div class="empty">选择左侧文件，查看源文件内容</div></section>
+ </div>
+ <div class="modal-foot source-viewer-foot">
+  <span class="panel-meta" id="sourcePreviewNote">原始格式以下载文件为准。</span>
+  <button class="btn" data-close-source>关闭</button>
+  <button class="btn" id="sourcePrintBtn" disabled>打印预览</button>
+  <button class="btn primary" id="sourceDownloadBtn2" disabled>下载原件</button>
+ </div>
+</div></div>
+
+
+<!-- Asset and form-source manager -->
+<div class="modal" id="assetManagerModal"><div class="modal-box" style="width:min(1120px,96vw);max-height:92vh">
+ <div class="modal-head"><div><h3>资料与业务工具维护中心</h3><div class="panel-meta">编辑文件名称、业务分类、适用范围、源文件内容及表单关联</div></div><button class="btn small ghost" data-close="assetManagerModal">✕</button></div>
+ <div class="asset-manager-toolbar">
+  <input class="control search" id="assetManagerSearch" placeholder="搜索文件名、分类、扩展名…">
+  <select class="control" id="assetManagerPackage"><option value="">全部业务分类</option></select>
+  <button class="btn primary small" id="addSourceAssetBtn">＋ 新增源文件</button><input id="addSourceAssetInput" type="file" hidden>
+ </div>
+ <div class="asset-manager-layout">
+  <aside class="asset-manager-list" id="assetManagerList"></aside>
+  <section class="asset-manager-detail" id="assetManagerDetail"><div class="empty">选择左侧资料，编辑分类、名称或业务关联。</div></section>
+ </div>
+ <div class="modal-foot"><span class="panel-meta">所有改动先保存在本机；下载新版HTML后才会随文件分发。</span><button class="btn" data-close="assetManagerModal">关闭</button><button class="btn primary" id="assetManagerExport">下载包含本次修改的HTML</button></div>
+</div></div>
+
+<!-- policy editor modal -->
+<div class="modal" id="policyModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="policyModalTitle">新增制度条目</h3><button class="btn small ghost" data-close="policyModal">✕</button></div>
+ <form id="policyForm"><div class="modal-body">
+  <input type="hidden" id="policyKey">
+  <div class="form-grid-2">
+   <div class="field full"><label>制度 / 资料名称 *</label><input id="policyName" required placeholder="填写制度名称"></div>
+   <div class="field"><label>所属环节</label><input id="policyCat" placeholder="例如：03 带会做"></div>
+   <div class="field"><label>资料类型</label><input id="policyKind" placeholder="制度 / 表单 / 执行方法 / 台账"></div>
+   <div class="field"><label>当前状态</label><select id="policyStatus"><option>资料已收录</option><option>主方案基准</option><option>执行中</option><option>待审批</option><option>审批口径待确认</option><option>版本待统一</option><option>历史表单待核验</option><option>执行工具待补齐</option><option>工具待补齐</option><option>任务来源</option><option>待修订</option><option>待发布</option><option>已归档</option><option>空白台账结构待填充</option></select></div>
+   <div class="field"><label>版本号</label><input id="policyVersion" placeholder="例如：V1.0 / 2026修订版"></div>
+   <div class="field"><label>责任人</label><input id="policyOwner" placeholder="维护责任人"></div>
+   <div class="field"><label>适用范围</label><input id="policyScope" placeholder="全公司 / 指定部门 / 指定岗位"></div>
+   <div class="field full"><label>资料库文件名 / 存放位置</label><input id="policyFile" placeholder="填写原文件名，方便回资料库检索"></div>
+   <div class="field full"><label>管理说明 / 版本备注</label><textarea id="policyDesc" placeholder="说明适用场景、执行要求、版本差异或待确认事项"></textarea></div>
+  </div>
+ </div><div class="modal-foot"><button type="button" class="btn" data-close="policyModal">取消</button><button type="button" class="btn danger small" id="deletePolicyBtn" style="display:none;margin-right:auto">删除自建条目</button><button type="submit" class="btn primary">保存制度条目</button></div></form>
+</div></div>
+
+<!-- detail modal -->
+<div class="modal" id="detailModal"><div class="modal-box">
+ <div class="modal-head"><h3 id="detailTitle">详情</h3><button class="btn small ghost" data-close="detailModal">✕</button></div>
+ <div class="modal-body" id="detailBody"></div>
+ <div class="modal-foot"><button class="btn" data-close="detailModal">关闭</button><button class="btn primary" id="printRecordDetailBtn">打印 / 另存为 PDF</button></div>
+</div></div>
+
+<script id="seed-data" type="application/json">{"tasks": [], "employees": [], "records": [], "textEdits": {}, "policyUpdates": {}, "customPolicies": [], "customForms": [], "formUpdates": {}}</script>
+<script id="source-library-data" type="application/json">{"packages":[{"id":"org","name":"组织与人才管理方案","desc":"公司组织与人才管理主方案、六个业务环节及配套方法 / 模板","fileIds":["org_02","org_03","org_04","org_05","org_08","org_12","org_13","org_15","org_16","org_17","org_18","org_19","org_20","org_22"],"count":14},{"id":"recruit","name":"招聘管理工具包","desc":"前端、后端、人力资源岗位宾果、面试核验及候选人综合评估工具","fileIds":["recruit_01","recruit_02","recruit_03","recruit_04","recruit_05"],"count":5}],"assets":[{"id":"org_02","packageId":"org","packageName":"组织与人才管理方案","name":"01_主方案__组织与人才管理执行纲要_执行落地版.html","ext":"HTML","mime":"text/html;charset=utf-8","size":529,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFf5Li75pa55qGIX1/nu4Tnu4fkuI7kurrmiY3nrqHnkIbmiafooYznurLopoFf5omn6KGM6JC95Zyw54mIPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFf5Li75pa55qGIX1/nu4Tnu4fkuI7kurrmiY3nrqHnkIbmiafooYznurLopoFf5omn6KGM6JC95Zyw54mIPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_主方案__组织与人才管理执行纲要_执行落地版<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_主方案__组织与人才管理执行纲要_执行落地版<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_03","packageId":"org","packageName":"组织与人才管理方案","name":"01_01_选人底色进入面试与录用处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFfMDFf6YCJ5Lq65bqV6Imy6L+b5YWl6Z2i6K+V5LiO5b2V55So5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFfMDFf6YCJ5Lq65bqV6Imy6L+b5YWl6Z2i6K+V5LiO5b2V55So5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_01_选人底色进入面试与录用处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_01_选人底色进入面试与录用处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_04","packageId":"org","packageName":"组织与人才管理方案","name":"01_02_技术岗位面试检验问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":475,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFfMDJf5oqA5pyv5bKX5L2N6Z2i6K+V5qOA6aqM6Zeu562UPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFfMDJf5oqA5pyv5bKX5L2N6Z2i6K+V5qOA6aqM6Zeu562UPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_02_技术岗位面试检验问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_02_技术岗位面试检验问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_05","packageId":"org","packageName":"组织与人才管理方案","name":"人力资源岗位底子_36项72组面试问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":497,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2QXzM26aG5NzLnu4TpnaLor5Xpl67nrZQ8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT7kurrlipvotYTmupDlspfkvY3lupXlrZBfMzbpobk3Mue7hOmdouivlemXruetlDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>人力资源岗位底子_36项72组面试问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>人力资源岗位底子_36项72组面试问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_08","packageId":"org","packageName":"组织与人才管理方案","name":"前端工程师岗位底子_36项72组面试问答.html","ext":"HTML","mime":"text/html;charset=utf-8","size":503,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2QXzM26aG5NzLnu4TpnaLor5Xpl67nrZQ8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT7liY3nq6/lt6XnqIvluIjlspfkvY3lupXlrZBfMzbpobk3Mue7hOmdouivlemXruetlDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>前端工程师岗位底子_36项72组面试问答<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>前端工程师岗位底子_36项72组面试问答<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_12","packageId":"org","packageName":"组织与人才管理方案","name":"02_01_部门职责与岗位责任处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":493,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDJfMDFf6YOo6Zeo6IGM6LSj5LiO5bKX5L2N6LSj5Lu75aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDJfMDFf6YOo6Zeo6IGM6LSj5LiO5bKX5L2N6LSj5Lu75aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>02_01_部门职责与岗位责任处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>02_01_部门职责与岗位责任处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_13","packageId":"org","packageName":"组织与人才管理方案","name":"03_01_全栈人员试用期管理办法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":481,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDNfMDFf5YWo5qCI5Lq65ZGY6K+V55So5pyf566h55CG5Yqe5rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDNfMDFf5YWo5qCI5Lq65ZGY6K+V55So5pyf566h55CG5Yqe5rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>03_01_全栈人员试用期管理办法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>03_01_全栈人员试用期管理办法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_15","packageId":"org","packageName":"组织与人才管理方案","name":"04_01_小战役专项任务处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":481,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDRfMDFf5bCP5oiY5b255LiT6aG55Lu75Yqh5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDRfMDFf5bCP5oiY5b255LiT6aG55Lu75Yqh5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>04_01_小战役专项任务处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>04_01_小战役专项任务处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_16","packageId":"org","packageName":"组织与人才管理方案","name":"05_01_入职后不胜任处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":475,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDVfMDFf5YWl6IGM5ZCO5LiN6IOc5Lu75aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDVfMDFf5YWl6IGM5ZCO5LiN6IOc5Lu75aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>05_01_入职后不胜任处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>05_01_入职后不胜任处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_17","packageId":"org","packageName":"组织与人才管理方案","name":"06_01_COE错误纠正与机制改进处理方法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":499,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDZfMDFfQ09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5aSE55CG5pa55rOVPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDZfMDFfQ09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5aSE55CG5pa55rOVPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>06_01_COE错误纠正与机制改进处理方法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>06_01_COE错误纠正与机制改进处理方法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_18","packageId":"org","packageName":"组织与人才管理方案","name":"COE错误纠正与机制改进报告_空白模板.html","ext":"HTML","mime":"text/html;charset=utf-8","size":501,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+Q09F6ZSZ6K+v57qg5q2j5LiO5py65Yi25pS56L+b5oql5ZGKX+epuueZveaooeadvzwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPkNPRemUmeivr+e6oOato+S4juacuuWItuaUuei/m+aKpeWRil/nqbrnmb3mqKHmnb88L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>COE错误纠正与机制改进报告_空白模板<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>COE错误纠正与机制改进报告_空白模板<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_19","packageId":"org","packageName":"组织与人才管理方案","name":"07_01_HRBP运行与持续检查奖惩兑现_整合版.html","ext":"HTML","mime":"text/html;charset=utf-8","size":509,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDdfMDFfSFJCUOi/kOihjOS4juaMgee7reajgOafpeWlluaDqeWFkeeOsF/mlbTlkIjniYg8L3RpdGxlPjxtYWluIHN0eWxlPSJtYXgtd2lkdGg6NjgwcHg7bWFyZ2luOjMycHggYXV0bztmb250OjE2cHgvMS43IHN5c3RlbS11aTtwYWRkaW5nOjE2cHgiPjxoMT4wN18wMV9IUkJQ6L+Q6KGM5LiO5oyB57ut5qOA5p+l5aWW5oOp5YWR546wX+aVtOWQiOeJiDwvaDE+PHA+5YWs5byA5ryU56S66KGo5Y2VPC9wPjxwPjxsYWJlbD7kuovpobkgPGlucHV0IHZhbHVlPSLnpLrkvovkuovpobkiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7otJ/otKPkurogPGlucHV0IHBsYWNlaG9sZGVyPSLmvJTnpLrop5LoibIiPjwvbGFiZWw+PC9wPjxwPjxsYWJlbD7or7TmmI4gPHRleHRhcmVhIHBsYWNlaG9sZGVyPSLloavlhpnnpLrkvosiPjwvdGV4dGFyZWE+PC9sYWJlbD48L3A+PC9tYWluPjwvaHRtbD4=","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>07_01_HRBP运行与持续检查奖惩兑现_整合版<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>07_01_HRBP运行与持续检查奖惩兑现_整合版<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_20","packageId":"org","packageName":"组织与人才管理方案","name":"07_02_HRBP管理办法.html","ext":"HTML","mime":"text/html;charset=utf-8","size":447,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDdfMDJfSFJCUOeuoeeQhuWKnuazlTwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPjA3XzAyX0hSQlDnrqHnkIblip7ms5U8L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>07_02_HRBP管理办法<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>07_02_HRBP管理办法<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"org_22","packageId":"org","packageName":"组织与人才管理方案","name":"08_01_选对人_结果先行汇报流程图_V2.html","ext":"HTML","mime":"text/html;charset=utf-8","size":495,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDhfMDFf6YCJ5a+55Lq6X+e7k+aenOWFiOihjOaxh+aKpea1geeoi+Wbvl9WMjwvdGl0bGU+PG1haW4gc3R5bGU9Im1heC13aWR0aDo2ODBweDttYXJnaW46MzJweCBhdXRvO2ZvbnQ6MTZweC8xLjcgc3lzdGVtLXVpO3BhZGRpbmc6MTZweCI+PGgxPjA4XzAxX+mAieWvueS6ul/nu5PmnpzlhYjooYzmsYfmiqXmtYHnqIvlm75fVjI8L2gxPjxwPuWFrOW8gOa8lOekuuihqOWNlTwvcD48cD48bGFiZWw+5LqL6aG5IDxpbnB1dCB2YWx1ZT0i56S65L6L5LqL6aG5Ij48L2xhYmVsPjwvcD48cD48bGFiZWw+6LSf6LSj5Lq6IDxpbnB1dCBwbGFjZWhvbGRlcj0i5ryU56S66KeS6ImyIj48L2xhYmVsPjwvcD48cD48bGFiZWw+6K+05piOIDx0ZXh0YXJlYSBwbGFjZWhvbGRlcj0i5aGr5YaZ56S65L6LIj48L3RleHRhcmVhPjwvbGFiZWw+PC9wPjwvbWFpbj48L2h0bWw+","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>08_01_选对人_结果先行汇报流程图_V2<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>08_01_选对人_结果先行汇报流程图_V2<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_01","packageId":"recruit","packageName":"招聘管理工具包","name":"01_后端工程师岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDFf5ZCO56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDFf5ZCO56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>01_后端工程师岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>01_后端工程师岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_02","packageId":"recruit","packageName":"招聘管理工具包","name":"02_前端工程师岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":505,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDJf5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDJf5YmN56uv5bel56iL5biI5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>02_前端工程师岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>02_前端工程师岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_03","packageId":"recruit","packageName":"招聘管理工具包","name":"03_人力资源岗位底子宾果与面试核验.html","ext":"HTML","mime":"text/html;charset=utf-8","size":499,"sizeLabel":"0.5 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDNf5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDNf5Lq65Yqb6LWE5rqQ5bKX5L2N5bqV5a2Q5a6+5p6c5LiO6Z2i6K+V5qC46aqMPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>03_人力资源岗位底子宾果与面试核验<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>03_人力资源岗位底子宾果与面试核验<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_04","packageId":"recruit","packageName":"招聘管理工具包","name":"04_候选人综合评估表.html","ext":"HTML","mime":"text/html;charset=utf-8","size":457,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+MDRf5YCZ6YCJ5Lq657u85ZCI6K+E5Lyw6KGoPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+MDRf5YCZ6YCJ5Lq657u85ZCI6K+E5Lyw6KGoPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>04_候选人综合评估表<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>04_候选人综合评估表<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"},{"id":"recruit_05","packageId":"recruit","packageName":"招聘管理工具包","name":"招聘资料目录.html","ext":"HTML","mime":"text/html;charset=utf-8","size":439,"sizeLabel":"0.4 KB","scope":"演示模板","sanitized":true,"removedSheets":[],"rawBase64":"PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iemgtQ04iPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+5oub6IGY6LWE5paZ55uu5b2VPC90aXRsZT48bWFpbiBzdHlsZT0ibWF4LXdpZHRoOjY4MHB4O21hcmdpbjozMnB4IGF1dG87Zm9udDoxNnB4LzEuNyBzeXN0ZW0tdWk7cGFkZGluZzoxNnB4Ij48aDE+5oub6IGY6LWE5paZ55uu5b2VPC9oMT48cD7lhazlvIDmvJTnpLrooajljZU8L3A+PHA+PGxhYmVsPuS6i+mhuSA8aW5wdXQgdmFsdWU9IuekuuS+i+S6i+mhuSI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPui0n+i0o+S6uiA8aW5wdXQgcGxhY2Vob2xkZXI9Iua8lOekuuinkuiJsiI+PC9sYWJlbD48L3A+PHA+PGxhYmVsPuivtOaYjiA8dGV4dGFyZWEgcGxhY2Vob2xkZXI9IuWhq+WGmeekuuS+iyI+PC90ZXh0YXJlYT48L2xhYmVsPjwvcD48L21haW4+PC9odG1sPg==","previewType":"html","preview":null,"note":"公开演示模板","previewHtml":"<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><title>招聘资料目录<\/title><main style=\"max-width:680px;margin:32px auto;font:16px/1.7 system-ui;padding:16px\"><h1>招聘资料目录<\/h1><p>公开演示表单<\/p><p><label>事项 <input value=\"示例事项\"><\/label><\/p><p><label>负责人 <input placeholder=\"演示角色\"><\/label><\/p><p><label>说明 <textarea placeholder=\"填写示例\"><\/textarea><\/label><\/p><\/main><\/html>"}],"restricted":[]}</script>
+
+<div class="toast" id="toast"></div>
+<script>
+const APP_KEY = "public_qinwei_html_works_hr_lifecycle_v47";
+const SEED = JSON.parse(document.getElementById("seed-data").textContent);
+const MODULES = [
+ {name:"招聘与选人",code:"01",desc:"岗位需求、人才画像、面试核验、Offer 与到岗"},
+ {name:"组织与岗位",code:"02",desc:"组织架构、部门职责、岗位责任与授权确认"},
+ {name:"试用期与培训",code:"03",desc:"入职办理、试用期节点、新人培训与转正评审"},
+ {name:"绩效与履责",code:"04",desc:"月度任务、结果评价、管理者评价与胜任判断"},
+ {name:"奖惩与改进",code:"05",desc:"贡献奖励、履职改进、不胜任处理与岗位调整"},
+ {name:"持续改进",code:"06",desc:"COE纠错、根因分析、行动跟踪与复发预防"},
+ {name:"HRBP业务支持",code:"+1",desc:"业务事项跟进、阻塞升级、专业验收与任务闭环"},
+ {name:"员工关系",code:"ER",desc:"员工面谈、风险识别、劳动关系与争议预防"},
+ {name:"员工全周期",code:"EC",desc:"员工档案、合同、入转调离关键节点"},
+ {name:"制度建设",code:"SYS",desc:"制度盘点、版本管理、表单整合与月末验收"}
+];
+const RESOURCES = [
+ {cat:"00 总纲",name:"组织与人才管理执行纲要（执行落地版）",file:"01_主方案__组织与人才管理执行落地版.html",status:"主方案基准",kind:"主方案",desc:"以选对人、任清责、带会做、查结果、奖与调、持续改进六环节为主线，HRBP 横向贯穿。",tone:"info"},
+ {cat:"01 选对人",name:"选人底色进入面试与录用处理方法",file:"01_01_选人底色进入面试与录用处理方法.html",status:"资料已收录",kind:"执行方法",desc:"围绕诚信、担当、学习、协作、执行进行行为追问、事实核验和实战验证。",tone:"ok"},
+ {cat:"01 选对人",name:"技术岗位面试检验问答",file:"01_02_技术岗位面试检验问答.html",status:"资料已收录",kind:"面试工具",desc:"技术岗位面试问答与岗位能力核验工具。",tone:"ok"},
+ {cat:"01 选对人",name:"前端 / 后端 / 人力资源岗位底子宾果与问答",file:"招聘管理模块_可编辑HTML交付包_V0.1.zip；前端、后端、人力资源岗位问答 HTML/DOCX",status:"资料已收录",kind:"招聘工具包",desc:"岗位底子宾果、36项72组问答、候选人综合评估表及招聘管理入口。",tone:"ok"},
+ {cat:"02 任清责",name:"部门职责与岗位责任处理方法",file:"02_01_部门职责与岗位责任处理方法.html",status:"资料已收录",kind:"执行方法",desc:"明确部门结果、岗位责任、权限资源、验收人和责任委任。首批岗位填充及签署情况需继续维护。",tone:"ok"},
+ {cat:"03 带会做",name:"员工试用期管理与考核办法（修订版）",file:"员工试用期管理办法_修订版.docx / 员工试用期管理与考核办法.docx",status:"版本待统一",kind:"制度",desc:"现有修订版强调入职告知、月初定任务、月末100分制考核、结果沟通和转正评审；需与主方案阶段节点及历史7天表统一。",tone:"warn"},
+ {cat:"03 带会做",name:"转正制度及流程 / 入职7天双向考核",file:"转正制度及流程.xlsx；入职.zip 内含入职7天双向考核、转正审批表、试用期延长协议等",status:"历史表单待核验",kind:"制度与表单",desc:"工作簿含通用、部门专用、旧版及标注作废的表单；启用前先确认当前适用版本，避免旧表混用。",tone:"warn"},
+ {cat:"03 带会做",name:"新人培训安排与培训记录",file:"主方案培训章节；入职7天双向考核配套资料",status:"执行工具待补齐",kind:"流程与表单",desc:"已明确两周内完成、第一周集中培训及讲师分工；仍需维护课程排期、签到、反馈、复述/实操验证和补训记录。",tone:"warn"},
+ {cat:"04 查结果",name:"月度履责评价 / 季度胜任判断",file:"在职资料包｜绩效考核（通用版）.xlsx",status:"工具待补齐",kind:"评价工具",desc:"直属负责人负责专业评价，HR负责标准、流程、证据完整性和评价校准；需形成首批真实评价样例。",tone:"warn"},
+ {cat:"05 奖与调",name:"入职后不胜任处理方法",file:"05_01_入职后不胜任处理方法.html",status:"资料已收录",kind:"执行方法",desc:"按岗位标准、真实任务、资源权限、带教反馈和事实证据等前提核实，再进入反馈、改进、复核和处理。",tone:"ok"},
+ {cat:"05 奖与调",name:"奖惩制度与员工签收确认",file:"07_01 HRBP整合版奖惩章节；11月制度闭环计划",status:"审批口径待确认",kind:"制度与表单",desc:"区分贡献奖励、履职改进与COE；奖励区间、审批权限、重复问题周期和生效日期以最终审批版为准。",tone:"warn"},
+ {cat:"06 持续改进",name:"COE错误纠正与机制改进处理方法",file:"06_01_COE错误纠正与机制改进处理方法.html",status:"资料已收录",kind:"执行方法",desc:"围绕事实、根因、行动Owner、截止日期、横向排查、验证证据和关闭结论形成闭环。",tone:"ok"},
+ {cat:"06 持续改进",name:"COE错误纠正与机制改进报告模板",file:"06_02_COE错误纠正与机制改进报告_填写模板.docx",status:"资料已收录",kind:"配套模板",desc:"用于记录事件时间线、根因分析、纠正预防措施、责任人、验证和关闭。",tone:"ok"},
+ {cat:"+1 HRBP",name:"HRBP运行与持续检查奖惩兑现整合版",file:"07_01_HRBP运行与持续检查奖惩兑现_整合版.html",status:"资料已收录",kind:"运行机制",desc:"HRBP将事项台账、责任节点、事实记录、问题闭环与奖惩兑现连接起来。",tone:"ok"},
+ {cat:"+1 HRBP",name:"HRBP管理办法 / 每周运行跟进表",file:"07_02_HRBP管理办法.html；07_03_HRBP每周运行跟进表.xlsx",status:"资料已收录",kind:"执行工具",desc:"用于周跟进、事项状态、责任人、截止日期和闭环记录；业务验收由专业负责人承担。",tone:"ok"},
+ {cat:"员工关系",name:"员工关系风险识别与处理表",file:"员工关系风险识别与处理表.xlsx",status:"资料已收录",kind:"风险工具",desc:"包含工作状态、主动性、情绪沟通、绩效、试用期、离职倾向、薪酬、岗位适配、诚信合规和关键岗位稳定等风险识别及跟进记录模板。",tone:"ok"},
+ {cat:"员工全周期",name:"入职资料包",file:"入职.zip",status:"资料已收录",kind:"资料包",desc:"含入职通知书、劳动合同、入职7天双向考核、招聘需求分析、人才画像、岗位JD、用人标准、候选人评估等。",tone:"ok"},
+ {cat:"员工全周期",name:"在职管理资料包",file:"在职.zip",status:"资料已收录",kind:"资料包",desc:"含履职改进告知书、警告函、人才盘点、绩效考核、加薪流程、员工面谈、员工手册等。",tone:"ok"},
+ {cat:"员工全周期",name:"离职管理资料包",file:"离职.zip",status:"资料已收录",kind:"资料包",desc:"含协商解除协议、离职证明、离职表及主管离职交接清单。",tone:"ok"},
+ {cat:"员工全周期",name:"人力资源管理系统基础台账",file:"人力资源管理系统.xlsx",status:"空白台账结构待填充",kind:"台账模板",desc:"已发现员工管理、调薪记录、调岗记录、劳动合同、五险一金、带教明细和员工面谈等工作表结构；需按现有数据补录。",tone:"gray"},
+ {cat:"计划与验收",name:"2026年11月人事总监四周攻坚任务表",file:"2026年11月人事总监四周攻坚任务表.xlsx",status:"任务来源",kind:"工作计划",desc:"明确11月招聘、试用期、奖惩、新人培训、HRBP闭环、COE和人事执行手册等目标。",tone:"info"},
+ {cat:"计划与验收",name:"2026年在职资料包｜绩效考核（通用版）.xlsx",file:"2026年在职资料包｜绩效考核（通用版）.xlsx_压缩包核对版.xlsx",status:"任务来源",kind:"工作计划",desc:"按现有资料核对六个管理环节，列出已有内容、缺口、待确认事项、责任分工和月末验收口径。",tone:"info"}
+
+];
+const RISK_TYPES = ["工作状态下滑风险","主动性下降风险","情绪与沟通风险","绩效风险","试用期风险","离职倾向风险","薪酬不满风险","岗位不适配风险","诚信合规风险","关键岗位稳定风险"];
+const FORMS = [
+ {id:"hire",cat:"招聘与选人",title:"招聘需求确认表",desc:"确认岗位背景、招聘人数、岗位画像、薪资范围和面试决策人。",source:"招聘需求分析评估表.xlsx",fields:[["部门","dept"],["招聘岗位","job"],["招聘人数","count"],["招聘原因","reason","textarea"],["核心要求 / 必备条件","must","textarea"],["薪资范围","salary"],["期望到岗时间","deadline","date"],["审批人","approver"]]},
+ {id:"candidate",cat:"招聘与选人",title:"候选人综合评估表",desc:"记录候选人经历、专业能力、AI使用、核验风险和推荐理由。",source:"04_候选人综合评估表.html",fields:[["候选人姓名","name"],["应聘岗位","job"],["学历 / 学校","education"],["相关工作年限","years"],["核心项目与成果","projects","textarea"],["AI工具使用年限 / 订阅 / 作品","ai","textarea"],["主要优势","strengths","textarea"],["待核验风险","risks","textarea"],["核验结论","verify","textarea"],["推荐理由","recommend","textarea"]]},
+ {id:"interview",cat:"招聘与选人",title:"面试记录与核验表",desc:"把面试问题、候选人回答、事实证据和结论放在同一条记录。",source:"技术岗位面试检验问答；岗位底子宾果问答",fields:[["候选人姓名","name"],["应聘岗位","job"],["面试轮次","round"],["面试官","interviewer"],["重点问题及回答","qa","textarea"],["项目 / 履历核验","check","textarea"],["待补充核验项","todo","textarea"],["面试结论","result","select",["通过","待补充验证","不通过"]]]},
+ {id:"onboard",cat:"入职与试用",title:"员工入职登记表",desc:"登记入职基础信息、岗位、直属负责人、合同与资料归档节点。",source:"入职通知书.docx；入职.zip",fields:[["员工姓名","name"],["部门","dept"],["岗位","role"],["直属负责人","manager"],["入职日期","date","date"],["合同签署情况","contract","select",["已签署","待签署","待核验"]],["入职资料归档情况","docs","select",["齐全","缺少资料","待核验"]],["备注","notes","textarea"]]},
+ {id:"probation",cat:"入职与试用",title:"试用期节点记录表",desc:"记录阶段任务、实际结果、证据、直属上级评价和员工反馈。",source:"员工试用期管理办法_修订版.docx；转正制度及流程.xlsx",fields:[["员工姓名","name"],["部门 / 岗位","role"],["考核节点","node","select",["入职告知","首周反馈","30天阶段验收","月度考核","转正前评审","其他"]],["本阶段任务","target","textarea"],["实际结果与证据","result","textarea"],["评分 / 评价","score"],["直属上级意见","managerOpinion","textarea"],["员工反馈与沟通记录","feedback","textarea"],["下一步动作","next","textarea"]]},
+ {id:"regular",cat:"入职与试用",title:"转正评审记录表",desc:"记录员工试用期总结、部门评价、人事复核和审批结论。",source:"转正审批表.xlsx；转正制度及流程.xlsx",fields:[["员工姓名","name"],["部门 / 岗位","role"],["入职日期","joinDate","date"],["拟转正日期","regularDate","date"],["试用期结果与成果","result","textarea"],["主要差距与改进","gap","textarea"],["部门评审意见","deptOpinion","textarea"],["HR复核意见","hrOpinion","textarea"],["审批结论","decision","select",["按期转正","提前转正","延长 / 补充评估","不予转正 / 其他"]]]},
+ {id:"training",cat:"入职与试用",title:"新人培训签到与反馈表",desc:"记录培训模块、讲师、完成情况、复述/实操验证和补训。",source:"主方案培训章节；入职7天双向考核配套资料",fields:[["员工姓名","name"],["培训模块","module"],["讲师","trainer"],["培训日期","date","date"],["培训内容摘要","content","textarea"],["复述 / 实操验证结果","test","textarea"],["员工反馈","feedback","textarea"],["是否需要补训","makeup","select",["否","是"]]]},
+ {id:"performance",cat:"绩效与履责",title:"月度履责评价 / 绩效面谈",desc:"以岗位任务和实际交付为依据，记录结果、差距、原因和改进动作。",source:"绩效考核（通用版）.xlsx；绩效初审工作表.xlsx",fields:[["员工姓名","name"],["部门 / 岗位","role"],["评价月份","month"],["本月关键目标","target","textarea"],["实际结果与数据","result","textarea"],["质量 / 时效 / 协作表现","quality","textarea"],["差距原因","gap","textarea"],["管理者评价","manager","textarea"],["员工反馈","feedback","textarea"],["下月改进动作","next","textarea"]]},
+ {id:"reward",cat:"奖惩与改进",title:"贡献奖励 / 履职改进记录",desc:"登记事实、证据、责任认定建议、审批与员工告知。",source:"人事组织方案｜HRBP奖惩兑现整合版（内部参考）",fields:[["员工姓名","name"],["事项类型","type","select",["贡献奖励","履职改进","其他"]],["发生日期","date","date"],["事实描述","facts","textarea"],["证据材料 / 链接","evidence","textarea"],["处理建议","suggestion","textarea"],["审批人及结论","approval","textarea"],["员工告知 / 签收情况","sign","select",["已签收","待签收","拒签留痕","待处理"]]]},
+ {id:"risk",cat:"员工关系",title:"员工关系风险跟进记录",desc:"按事实识别风险，记录沟通反馈、判断、措施和下次跟进时间。",source:"员工关系风险识别与处理表.xlsx",fields:[["员工姓名","name"],["部门 / 岗位","role"],["风险类型","risk","select",RISK_TYPES],["事实依据 / 具体表现","facts","textarea"],["员工反馈","employeeFeedback","textarea"],["直属上级反馈","managerFeedback","textarea"],["当前判断","judgement","select",["风险降低","风险不变","风险升高","待进一步核实"]],["下一步动作","next","textarea"],["下次跟进日期","followDate","date"]]},
+ {id:"change",cat:"调薪调岗",title:"调薪 / 调岗审批记录",desc:"记录调整原因、原岗位/薪酬、新岗位/薪酬、生效日期及审批。",source:"在职资料包｜加薪制度及流程.xlsx",fields:[["员工姓名","name"],["调整类型","type","select",["调薪","调岗","调薪+调岗"]],["原部门 / 岗位 / 薪酬","old","textarea"],["调整后部门 / 岗位 / 薪酬","new","textarea"],["调整原因","reason","textarea"],["生效日期","date","date"],["审批人及结论","approval","textarea"]]},
+ {id:"interview_hr",cat:"员工关系",title:"员工面谈记录表",desc:"记录面谈主题、事实、员工陈述、管理判断和后续动作。",source:"人资面谈.xlsx；员工面谈表",fields:[["员工姓名","name"],["面谈日期","date","date"],["面谈主题","topic"],["面谈事实与背景","facts","textarea"],["员工陈述","employee","textarea"],["HR判断","hr","textarea"],["沟通结论","conclusion","textarea"],["后续动作 / 复核时间","next","textarea"]]},
+ {id:"exit",cat:"离职与劳动关系",title:"离职办理与交接记录",desc:"记录离职原因、离职日期、工作交接、资产归还、离职证明和档案归档。",source:"离职资料包｜离职表、离职证明、主管离职交接清单",fields:[["员工姓名","name"],["部门 / 岗位","role"],["离职原因","reason","textarea"],["离职日期","date","date"],["工作交接情况","work","textarea"],["资产 / 权限回收","assets","textarea"],["离职证明办理","certificate","select",["已办理","待办理","不适用"]],["档案归档情况","archive","select",["已归档","待归档"]]]},
+ {id:"coe",cat:"持续改进",title:"COE错误纠正与机制改进报告",desc:"记录事件、影响、根因、纠正预防措施、Owner、验证和关闭结论。",source:"06_01_COE错误纠正处理方法.html；06_02 COE报告模板.docx",fields:[["事件名称","event"],["发生日期","date","date"],["影响范围 / 后果","impact","textarea"],["根因分析","root","textarea"],["纠正与预防措施","actions","textarea"],["行动Owner","owner"],["完成期限","due","date"],["验证方式 / 证据","verify","textarea"],["关闭状态","status","select",["未关闭","整改中","待验证","已关闭"]]]},
+ {id:"talent",cat:"在职管理",title:"人才盘点 / 在岗胜任评估表",desc:"登记关键岗位、人才状态、在岗胜任判断、关键优势与能力差距。",source:"人才盘点（样表）.xlsx；员工在职评测表.xlsx",fields:[["员工姓名 / 岗位","name"],["部门","dept"],["岗位使命与关键责任","responsibility","textarea"],["关键结果 / 验收标准","result","textarea"],["当前胜任判断","fit","select",["胜任","基本胜任","待观察","需改进","待评估"]],["关键优势","strengths","textarea"],["能力差距 / 风险","gaps","textarea"],["下一步培养 / 调整动作","next","textarea"]]},
+ {id:"background",cat:"招聘与选人",title:"候选人背景核验记录表",desc:"记录学历、工作经历、项目和关键信息核验过程及结论。",source:"招聘管理工具包｜候选人综合评估表",fields:[["候选人姓名","name"],["应聘岗位","job"],["核验日期","date","date"],["学历及核验渠道","education","textarea"],["工作经历核验","experience","textarea"],["项目经历 / 作品核验","projects","textarea"],["信息差异及候选人说明","differences","textarea"],["核验结论","result","select",["核实一致","部分核实","无法核实","存在重大不一致","待补材料"]],["处理建议","suggestion","textarea"]]},
+ {id:"offer",cat:"招聘与选人",title:"录用审批确认表",desc:"内部确认候选人、岗位、薪酬、到岗时间及审批结论；此表不是发给候选人的Offer通知书。",source:"招聘管理模块；录用审批资料",desc:"确认拟录用人选、岗位、薪酬、到岗时间、审批及Offer状态。",source:"招聘管理模块；录用审批资料",fields:[["候选人姓名","name"],["录用部门 / 岗位","job"],["面试结论","interview","textarea"],["背景核验结论","verify","textarea"],["拟定薪酬方案","salary","textarea"],["预计到岗日期","date","date"],["录用理由","reason","textarea"],["审批意见","approval","textarea"],["Offer状态","status","select",["未发放","已发放待回复","已接受","已拒绝","已撤回"]]]},
+ {id:"offer_notice",cat:"招聘与选人",title:"Offer录用通知书（原始Word）",desc:"面向候选人发出的正式录用通知，打开可查看原始Word内容并下载原件；不与内部录用审批表混用。",source:"入职通知书.docx（原始Word）",fields:[]},
+ {id:"contract",cat:"入职管理",title:"劳动合同签订 / 到期核对表",desc:"登记合同签署、期限、续签提醒和文件归档情况。",source:"入职资料包｜劳动合同.docx",fields:[["员工姓名","name"],["部门 / 岗位","job"],["合同类型","type","select",["固定期限","无固定期限","以完成一定工作任务为期限","其他"]],["合同起始日期","start","date"],["合同到期日期","end","date"],["签署状态","sign","select",["已签署","待签署","待核验"]],["续签沟通情况","renew","textarea"],["文件归档位置","archive"],["备注","notes","textarea"]]},
+ {id:"job_card",cat:"组织与岗位",title:"部门职责 / 岗位责任确认表",desc:"明确部门或岗位使命、关键职责、交付结果、权限和验收人。",source:"部门职责与岗位责任处理方法；岗位责任卡",fields:[["部门 / 岗位名称","job"],["岗位使命","mission","textarea"],["核心职责","duties","textarea"],["关键交付结果及验收标准","results","textarea"],["岗位权限 / 决策范围","authority","textarea"],["协作关系 / 所需资源","resources","textarea"],["直属上级 / 验收人","manager"],["员工确认","employee","textarea"],["部门负责人确认","approval","textarea"]]},
+ {id:"exit_handover",cat:"离职与劳动关系",title:"离职交接与权限回收清单",desc:"核对工作交接、资料归还、资产、账号权限和离职文件归档。",source:"离职.zip；主管离职交接清单.xlsx",fields:[["员工姓名","name"],["部门 / 岗位","job"],["最后工作日","date","date"],["工作事项及项目交接","work","textarea"],["文件 / 资料交接","docs","textarea"],["设备 / 资产归还","assets","textarea"],["系统账号 / 权限回收","access","textarea"],["接收人确认","receiver","textarea"],["离职证明 / 文件归档","archive","textarea"]]},
+ {id:"complaint",cat:"员工关系",title:"员工意见 / 申诉受理记录表",desc:"记录员工诉求、事实核查、相关人员反馈、处理意见和结果反馈。",source:"在职资料包｜员工关系风险识别与处理表.xlsx",fields:[["员工姓名 / 部门","employee"],["受理日期","date","date"],["事项类别","type","select",["工作安排","绩效评价","薪酬福利","管理沟通","制度执行","劳动关系","其他"]],["员工陈述与诉求","request","textarea"],["核查事实及材料","facts","textarea"],["相关人员反馈","feedback","textarea"],["处理意见及依据","decision","textarea"],["反馈员工日期及内容","result","textarea"],["后续复核安排","follow","textarea"]]},
+ {id:"training_need",cat:"在职管理",title:"员工培训需求与效果评估表",desc:"从岗位能力差距出发，记录培训目标、培训安排和效果验证。",source:"培训管理资料；员工培训记录",fields:[["员工 / 部门","employee"],["岗位 / 能力项","job"],["需求来源","source","select",["岗位要求","绩效差距","业务变化","员工申请","管理要求","其他"]],["当前能力差距","gap","textarea"],["培训目标","target","textarea"],["培训方式 / 讲师","method"],["计划日期","date","date"],["培训结果 / 反馈","result","textarea"],["效果验证","verify","textarea"]]}
+,
+ {id:"transfer",cat:"员工异动",title:"员工调岗 / 异动审批表",desc:"记录异动前后部门、岗位、汇报关系、生效日期、交接安排和审批结论；当前为内置工具，待公司专用原件确认。",source:"暂无对应原始文件（内置工具）",fields:[["员工姓名","name"],["原部门 / 岗位","oldRole"],["调整后部门 / 岗位","newRole"],["调整原因","reason","textarea"],["汇报关系变化","manager","textarea"],["生效日期","date","date"],["工作交接安排","handover","textarea"],["部门负责人意见","deptOpinion","textarea"],["HR复核意见","hrOpinion","textarea"],["审批结论","decision","select",["同意","不同意","补充材料后再审"]]]},
+ {id:"attendance",cat:"考勤与休假",title:"考勤异常 / 请休假记录表",desc:"记录请假类别、起止时间、考勤异常原因、审批人及销假情况；具体规则以公司现行考勤制度为准。",source:"暂无对应原始文件（内置工具）",fields:[["员工姓名","name"],["部门 / 岗位","role"],["事项类型","type","select",["事假","病假","年假","调休","迟到 / 早退","缺勤异常","其他"]],["开始时间","start","date"],["结束时间","end","date"],["时长 / 天数","duration"],["事由 / 异常说明","reason","textarea"],["审批人及结论","approval","textarea"],["销假 / 考勤核对情况","close","textarea"]]} ,];
+let rangeDays = "7";
+let editMode = false;
+let currentForm = null;
+function uid(){return "R"+Date.now().toString(36)+Math.random().toString(36).slice(2,6).toUpperCase()}
+function todayISO(d=new Date()){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function addDays(date,days){if(!date)return "";const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+days);return todayISO(d)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function loadState(){
+ try{
+  if(window.__HR_SNAPSHOT__)return {...clone(SEED),...clone(window.__HR_SNAPSHOT__)};
+  const raw=localStorage.getItem(APP_KEY);if(raw)return {...clone(SEED),...JSON.parse(raw)};
+ }catch(e){}
+ return clone(SEED);
+}
+let state=loadState();
+function saveState(){
+ try{localStorage.setItem(APP_KEY,JSON.stringify(state));}
+ catch(e){toast("浏览器本地存储不可用，请及时下载 JSON 备份");}
+}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function showModal(id){document.getElementById(id).classList.add("open")}
+function hideModal(id){document.getElementById(id).classList.remove("open")}
+function statusClass(s){if(s==="已完成")return "green";if(s==="进行中")return "blue";if(["待审批","待确认"].includes(s))return "orange";if(s==="逾期")return "red";return "gray"}
+function isDone(t){return t.status==="已完成"}
+function isOverdue(t){return !!t.due && t.due<todayISO() && !isDone(t) && t.status!=="已暂停"}
+function effectiveStatus(t){return isOverdue(t)?"逾期":t.status}
+function fmtDate(d){return d?d.replaceAll("-","."):"未设置"}
+function dateDiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+function getFilteredTasks(){
+ const q=(document.getElementById("taskSearch")?.value||"").toLowerCase();
+ const st=document.getElementById("taskStatusFilter")?.value||"";
+ const mod=document.getElementById("taskModuleFilter")?.value||"";
+ return state.tasks.filter(t=>{
+  const hay=[t.title,t.owner,t.partner,t.module,t.nextAction].join(" ").toLowerCase();
+  return (!q||hay.includes(q))&&(!st||effectiveStatus(t)===st)&&(!mod||t.module===mod);
+ });
+}
+function renderKpis(){
+ const tasks=state.tasks,active=tasks.filter(t=>!isDone(t)&&t.status!=="已暂停");
+ const pending=active.filter(t=>["待更新","待开始","待确认","待审批"].includes(t.status));
+ const overdue=active.filter(isOverdue);
+ const days=rangeDays==="all"?9999:Number(rangeDays);
+ const due=active.filter(t=>t.due&&dateDiff(todayISO(),t.due)>=0&&dateDiff(todayISO(),t.due)<=days);
+ const data=[
+  ["进行中任务",active.length,"未完成且未暂停","▣","blue"],
+  ["待处理节点",pending.length,"待更新 / 待确认 / 待审批","◷","orange"],
+  [rangeDays==="0"?"今日到期":rangeDays==="all"?"未完成任务":"区间内到期",rangeDays==="all"?active.length:due.length,rangeDays==="all"?"全部未完成任务":`未来 ${rangeDays} 天（含今天）`,"◷","green"],
+  ["逾期任务",overdue.length,"需更新期限或处理状态","!","red"],
+  ["制度 / 表单目录",RESOURCES.length+FORMS.length,"已纳入的资料与表单入口","▤","blue"]
+ ];
+ document.getElementById("kpiGrid").innerHTML=data.map(d=>`<div class="kpi"><div class="kpi-top"><span>${d[0]}</span><span class="kpi-mark ${d[4]}">${d[3]}</span></div><div class="kpi-value">${d[1]}</div><div class="kpi-foot">${d[2]}</div></div>`).join("");
+}
+function renderFlow(){
+ const flow=[
+  ["01 选对人","招聘与人才识别","招聘与选人"],
+  ["02 任清责","组织与岗位责任","组织与岗位"],
+  ["03 带会做","入职、试用、培训","试用期与培训"],
+  ["04 查结果","绩效与履责评价","绩效与履责"],
+  ["05 奖与调","激励、改进、调整","奖惩与改进"],
+  ["06 持续改进","COE与机制优化","持续改进"]
+ ];
+ document.getElementById("flowSteps").innerHTML=flow.map(f=>{
+  const n=state.tasks.filter(t=>t.module===f[2]).length;
+  return `<div class="flow-step"><b>${f[0]}</b><small>${f[1]}</small><div class="count">${n} 项</div></div>`;
+ }).join("");
+ const statuses=[["进行中","#2864e8",t=>t.status==="进行中"],["待处理","#e88b16",t=>!isOverdue(t)&&["待更新","待开始","待确认","待审批"].includes(t.status)],["已完成","#079669",t=>t.status==="已完成"],["逾期","#df4b58",isOverdue]];
+ const total=state.tasks.length||1;
+ document.getElementById("taskTotal").textContent=state.tasks.length+" 项";
+ document.getElementById("statusBar").innerHTML=statuses.map(s=>`<span style="width:${state.tasks.filter(s[2]).length/total*100}%;background:${s[1]}"></span>`).join("");
+ document.getElementById("statusLegend").innerHTML=statuses.map(s=>`<span class="legend-item"><i class="legend-dot" style="background:${s[1]}"></i>${s[0]} ${state.tasks.filter(s[2]).length}</span>`).join("");
+}
+function renderAlerts(){
+ const overdue=state.tasks.filter(isOverdue);
+ const pending=state.tasks.filter(t=>["待确认","待审批"].includes(t.status));
+ const due=state.tasks.filter(t=>!isDone(t)&&t.due&&dateDiff(todayISO(),t.due)>=0&&dateDiff(todayISO(),t.due)<=7);
+ const arr=[];
+ if(overdue.length)arr.push({tone:"red",icon:"!",title:`${overdue.length} 项任务已逾期`,desc:overdue.slice(0,3).map(t=>t.title).join("；")+"。请更新实际进度或调整截止日期。"});
+ if(pending.length)arr.push({tone:"",icon:"⌛",title:`${pending.length} 项任务等待确认 / 审批`,desc:pending.slice(0,2).map(t=>t.title).join("；")+"。"});
+ arr.push({tone:"",icon:"⚑",title:"试用期制度版本需统一",desc:"7天双向考核、阶段节点和月度考核资料并存；先确认现行版本，再按版本触发员工节点。"});
+ arr.push({tone:"",icon:"✓",title:"制度资料与执行状态分开管理",desc:"资料已收录不等于已审批；任务已完成需有记录、签收或验收证据。"});
+ if(!overdue.length&&due.length)arr.unshift({tone:"green",icon:"◷",title:`未来7天有 ${due.length} 项任务到期`,desc:due.slice(0,3).map(t=>`${t.title}（${fmtDate(t.due)}）`).join("；")});
+ document.getElementById("alertList").innerHTML=arr.slice(0,4).map(a=>`<div class="alert-item ${a.tone}"><div class="alert-icon">${a.icon}</div><div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p></div></div>`).join("");
+}
+function renderModules(){
+ document.getElementById("moduleGrid").innerHTML=MODULES.map(m=>{
+  const list=state.tasks.filter(t=>t.module===m.name),done=list.filter(isDone).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  return `<div class="module-card" data-module-click="${esc(m.name)}"><div class="module-top"><b>${esc(m.name)}</b><span class="module-code">${m.code}</span></div><p>${esc(m.desc)}</p><div class="module-foot"><span>${list.length} 项任务</span><strong>${pct}%</strong></div><div class="progress-line"><span style="width:${pct}%"></span></div></div>`;
+ }).join("");
+}
+function renderDashTasks(){
+ const list=state.tasks.filter(t=>!isDone(t)).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999")).slice(0,6);
+ document.getElementById("dashTaskRows").innerHTML=list.length?list.map(t=>`<tr data-edit-task="${t.id}"><td><div class="task-name">${esc(t.title)}</div><div class="task-sub">${esc(t.module)}</div></td><td class="owner">${esc(t.owner||"未分配")}</td><td>${fmtDate(t.due)}</td><td><div class="progress-line" style="width:65px;display:inline-block;vertical-align:middle;margin:0 5px 0 0"><span style="width:${Math.max(0,Math.min(100,t.progress||0))}%"></span></div>${t.progress||0}%</td><td><span class="status ${statusClass(effectiveStatus(t))}">${effectiveStatus(t)}</span></td></tr>`).join(""):`<tr><td colspan="5" class="empty">暂无待办任务</td></tr>`;
+ const recs=[...state.records].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,5);
+ document.getElementById("recentRecords").innerHTML=recs.length?recs.map(r=>`<div class="mini-row"><div><b>${esc(r.formTitle)}</b><small>${esc(r.subject||"未关联对象")} · ${fmtDate(r.createdAt.slice(0,10))}</small></div><span class="tag info">已登记</span></div>`).join(""):`<div class="empty">暂无表单记录<br>可在表单中心新建第一条记录</div>`;
+}
+function renderDashboard(){renderKpis();renderFlow();renderAlerts();renderModules();renderDashTasks()}
+function renderKanban(){
+ const cols=[["待开始",t=>["待更新","待开始"].includes(t.status)],["进行中",t=>t.status==="进行中"],["待确认 / 审批",t=>["待确认","待审批"].includes(t.status)],["已完成",t=>t.status==="已完成"],["已暂停",t=>t.status==="已暂停"]];
+ document.getElementById("kanbanBoard").innerHTML=cols.map(c=>{
+  const list=getFilteredTasks().filter(c[1]);
+  return `<div class="board-col"><div class="board-col-head">${c[0]} <span>${list.length}</span></div>${list.length?list.map(t=>`<div class="board-card" data-edit-task="${t.id}"><span class="tag ${t.priority==="高"?"danger":t.priority==="中"?"warn":"gray"}">${t.priority||"中"}优先级</span><b>${esc(t.title)}</b><small>${esc(t.module)} · ${esc(t.owner||"未分配")}</small><div class="board-card-foot"><span>${fmtDate(t.due)}</span><span>${t.progress||0}%</span></div></div>`).join(""):`<div class="empty">暂无任务</div>`}</div>`;
+ }).join("");
+}
+function renderTaskTable(){
+ const list=getFilteredTasks().sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+ document.getElementById("taskRows").innerHTML=list.length?list.map(t=>`<tr><td><div class="task-name">${esc(t.title)}</div><div class="task-sub">${esc(t.partner||"")}</div></td><td>${esc(t.module)}</td><td class="owner">${esc(t.owner||"未分配")}</td><td>${fmtDate(t.due)}</td><td style="max-width:240px;white-space:normal"><div>${esc(t.node||"—")}</div><div class="task-sub">${esc(t.nextAction||"")}</div></td><td>${Math.max(0,Math.min(100,t.progress||0))}%</td><td><span class="status ${statusClass(effectiveStatus(t))}">${effectiveStatus(t)}</span></td><td><button class="btn small" data-edit-task="${t.id}">编辑</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">暂无符合条件的任务</td></tr>`;
+}
+function renderTasks(){renderKanban();renderTaskTable()}
+function fillModuleSelects(){
+ const opts=MODULES.map(m=>`<option>${esc(m.name)}</option>`).join("");
+ document.getElementById("taskModule").innerHTML=opts;
+ document.getElementById("taskModuleFilter").innerHTML='<option value="">全部模块</option>'+opts;
+}
+function openTaskModal(id){
+ const t=state.tasks.find(x=>x.id===id);
+ document.getElementById("taskModalTitle").textContent=t?"编辑任务":"新建人事任务";
+ document.getElementById("taskId").value=t?.id||"";
+ document.getElementById("taskTitle").value=t?.title||"";
+ document.getElementById("taskModule").value=t?.module||"招聘与选人";
+ document.getElementById("taskOwner").value=t?.owner||"";
+ document.getElementById("taskPartner").value=t?.partner||"";
+ document.getElementById("taskDue").value=t?.due||"";
+ document.getElementById("taskStatus").value=t?.status||"待开始";
+ document.getElementById("taskPriority").value=t?.priority||"中";
+ document.getElementById("taskProgress").value=t?.progress??0;
+ document.getElementById("taskNode").value=t?.node||"";
+ document.getElementById("taskNext").value=t?.nextAction||"";
+ document.getElementById("taskAcceptance").value=t?.acceptance||"";
+ document.getElementById("taskNotes").value=t?.notes||"";
+ document.getElementById("deleteTaskBtn").style.display=t?"inline-flex":"none";
+ showModal("taskModal");
+}
+document.getElementById("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=document.getElementById("taskId").value||uid();
+ const obj={id,title:document.getElementById("taskTitle").value.trim(),module:document.getElementById("taskModule").value,owner:document.getElementById("taskOwner").value.trim(),partner:document.getElementById("taskPartner").value.trim(),due:document.getElementById("taskDue").value,status:document.getElementById("taskStatus").value,priority:document.getElementById("taskPriority").value,progress:Number(document.getElementById("taskProgress").value||0),node:document.getElementById("taskNode").value.trim(),nextAction:document.getElementById("taskNext").value.trim(),acceptance:document.getElementById("taskAcceptance").value.trim(),notes:document.getElementById("taskNotes").value.trim()};
+ const i=state.tasks.findIndex(t=>t.id===id);if(i>=0)state.tasks[i]=obj;else state.tasks.push(obj);
+ saveState();hideModal("taskModal");renderAll();toast("任务已保存");
+});
+document.getElementById("deleteTaskBtn").addEventListener("click",()=>{
+ const id=document.getElementById("taskId").value;if(!id)return;
+ if(confirm("确定删除这条任务吗？")){state.tasks=state.tasks.filter(t=>t.id!==id);saveState();hideModal("taskModal");renderAll();toast("任务已删除")}
+});
+function renderPeople(){
+ const q=(document.getElementById("employeeSearch")?.value||"").toLowerCase();
+ const list=state.employees.filter(e=>[e.name,e.dept,e.role,e.manager].join(" ").toLowerCase().includes(q));
+ document.getElementById("employeeCount").textContent=state.employees.length+" 人";
+ document.getElementById("employeeRows").innerHTML=list.length?list.map(e=>`<tr><td class="owner">${esc(e.name)}</td><td>${esc(e.dept||"—")}</td><td>${esc(e.role||"—")}</td><td>${esc(e.manager||"—")}</td><td>${fmtDate(e.joinDate)}</td><td>${fmtDate(e.probationEnd)}</td><td>${fmtDate(e.contractEnd)}</td><td><span class="status ${e.status==="正式在职"?"green":e.status==="离职办理中"?"orange":"blue"}">${esc(e.status)}</span></td><td><button class="btn small" data-edit-employee="${e.id}">编辑</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">暂无员工档案。请从新增员工开始建立全周期节点。</td></tr>`;
+ document.getElementById("riskTypeList").innerHTML=RISK_TYPES.map(x=>`<span class="pill">${esc(x)}</span>`).join("");
+}
+function openEmployeeModal(id){
+ const e=state.employees.find(x=>x.id===id);
+ document.getElementById("employeeModalTitle").textContent=e?"编辑员工档案":"新增员工档案";
+ document.getElementById("employeeId").value=e?.id||"";
+ document.getElementById("employeeName").value=e?.name||"";
+ document.getElementById("employeeDept").value=e?.dept||"";
+ document.getElementById("employeeRole").value=e?.role||"";
+ document.getElementById("employeeManager").value=e?.manager||"";
+ document.getElementById("employeeJoin").value=e?.joinDate||"";
+ document.getElementById("employeeProbation").value=e?.probationEnd||"";
+ document.getElementById("employeeContract").value=e?.contractEnd||"";
+ document.getElementById("employeeStatus").value=e?.status||"试用期";
+ document.getElementById("employeeNotes").value=e?.notes||"";
+ document.getElementById("deleteEmployeeBtn").style.display=e?"inline-flex":"none";
+ showModal("employeeModal");
+}
+document.getElementById("employeeForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const oldId=document.getElementById("employeeId").value;
+ const id=oldId||uid();
+ const obj={id,name:document.getElementById("employeeName").value.trim(),dept:document.getElementById("employeeDept").value.trim(),role:document.getElementById("employeeRole").value.trim(),manager:document.getElementById("employeeManager").value.trim(),joinDate:document.getElementById("employeeJoin").value,probationEnd:document.getElementById("employeeProbation").value,contractEnd:document.getElementById("employeeContract").value,status:document.getElementById("employeeStatus").value,notes:document.getElementById("employeeNotes").value.trim()};
+ const i=state.employees.findIndex(x=>x.id===id);if(i>=0)state.employees[i]=obj;else{
+  state.employees.push(obj);
+  if(obj.joinDate)state.tasks.push({id:uid(),title:obj.name+"｜入职资料与劳动合同归档",module:"员工全周期",owner:"HR",partner:obj.manager||"直属负责人",due:addDays(obj.joinDate,1),status:"待更新",priority:"高",progress:0,node:"资料收集 → 合同签署 → 档案归档",nextAction:"核对入职资料、劳动合同签署和员工档案。",acceptance:"入职资料及合同状态有记录，缺项有责任人和补齐日期。",notes:"由员工档案自动生成。"});
+  if(obj.probationEnd)state.tasks.push({id:uid(),title:obj.name+"｜转正评审准备",module:"员工全周期",owner:"HR",partner:obj.manager||"直属负责人",due:addDays(obj.probationEnd,-7),status:"待更新",priority:"高",progress:0,node:"任务证据收集 → 部门评价 → HR复核 → 审批",nextAction:"提前核对试用期任务、月度评价、沟通记录和转正审批材料。",acceptance:"在合同约定试用期届满前完成评审及必要沟通。",notes:"由员工档案自动生成；具体流程以正式制度为准。"});
+  if(obj.contractEnd)state.tasks.push({id:uid(),title:obj.name+"｜劳动合同到期复核",module:"员工全周期",owner:"HR",partner:obj.manager||"直属负责人",due:addDays(obj.contractEnd,-30),status:"待更新",priority:"中",progress:0,node:"合同到期提醒 → 续签意向 → 审批 / 归档",nextAction:"提前核对合同到期日期、续签意向和审批安排。",acceptance:"到期前形成续签或其他处理结论并完成归档。",notes:"由员工档案自动生成。"});
+ }
+ saveState();hideModal("employeeModal");renderAll();toast("员工档案已保存");
+});
+document.getElementById("deleteEmployeeBtn").addEventListener("click",()=>{
+ const id=document.getElementById("employeeId").value;if(!id)return;
+ if(confirm("确定删除该员工档案吗？已生成的任务不会自动删除。")){state.employees=state.employees.filter(e=>e.id!==id);saveState();hideModal("employeeModal");renderAll();toast("员工档案已删除")}
+});
+function allForms(){
+ const base=FORMS.map((f,i)=>({...f,...(state.formUpdates?.[i]||{}),key:"base:"+i,custom:false}));
+ const custom=(state.customForms||[]).map(f=>({...f,key:"custom:"+f.id,custom:true}));
+ return [...base,...custom];
+}
+function getForm(key){
+ if(String(key).startsWith("base:")){
+  const i=Number(String(key).split(":")[1]);const f=FORMS[i];
+  return f?{...f,...(state.formUpdates?.[i]||{}),key:"base:"+i,custom:false}:null;
+ }
+ const id=String(key).replace("custom:","");
+ const f=(state.customForms||[]).find(x=>x.id===id);
+ return f?{...f,key:"custom:"+id,custom:true}:null;
+}
+
+const LIFE_MODULES = [
+ {id:"01",title:"组织规划与岗位管理",stage:"入职前规划",desc:"组织架构、编制需求、部门职责、岗位责任与任职标准。",cats:["组织与岗位"],forms:["job_card"],policyKeys:["部门职责与岗位责任处理方法","组织与人才管理执行纲要"]},
+ {id:"02",title:"招聘需求与人才选拔",stage:"招聘选拔",desc:"招聘需求、人才画像、岗位JD、面试核验、候选人评估与背景调查。",cats:["招聘与选人"],forms:["hire","candidate","interview","background"],policyKeys:["选人底色进入面试与录用处理方法","技术岗位面试检验问答"]},
+ {id:"03",title:"录用审批与Offer发放",stage:"录用决策",desc:"内部录用审批与对候选人发出的Offer通知书分开管理。",cats:["招聘与选人"],forms:["offer","offer_notice"],policyKeys:["录用","Offer"]},
+ {id:"04",title:"入职办理与劳动合同",stage:"入职办理",desc:"员工入职登记、劳动合同签署、竞业协议及入职资料核验。",cats:["入职管理"],forms:["onboard","contract"],policyKeys:["劳动合同","入职"]},
+ {id:"05",title:"试用期管理与转正",stage:"试用期",desc:"阶段任务、7天双向考核、试用期评估、转正审批与培训反馈。",cats:["入职与试用"],forms:["probation","regular","training"],policyKeys:["试用期管理办法","转正制度"]},
+ {id:"06",title:"岗位任职与在岗履职",stage:"在职任职",desc:"在岗人才盘点、能力评估、岗位胜任判断与发展建议。",cats:["在职管理"],forms:["talent"],policyKeys:["人才盘点","员工在职评测"]},
+ {id:"07",title:"考勤、工时与休假",stage:"在职管理",desc:"考勤异常、请假、休假及出勤记录；表单为内置工具，制度依据以员工手册为准。",cats:["考勤与休假"],forms:["attendance"],policyKeys:["员工手册"]},
+ {id:"08",title:"绩效管理与面谈",stage:"绩效管理",desc:"月度绩效评价、绩效初审、绩效面谈和结果确认。",cats:["绩效与履责"],forms:["performance"],policyKeys:["绩效考核","绩效初审"]},
+ {id:"09",title:"薪酬、调薪与福利",stage:"薪酬管理",desc:"加薪制度、调薪审批及薪酬政策资料；薪酬口径需核对有效版本。",cats:["调薪调岗"],forms:["change"],policyKeys:["加薪制度","员工手册"]},
+ {id:"10",title:"激励、奖惩与履职改进",stage:"激励与改进",desc:"贡献奖励、履职改进、警告告知及奖惩依据。",cats:["奖惩与改进"],forms:["reward"],policyKeys:["奖惩兑现","履职改进"]},
+ {id:"11",title:"培训发展与人才培养",stage:"培训发展",desc:"在职员工培训需求、培养计划、培训效果验证与人才发展。",cats:["在职管理"],forms:["training_need"],policyKeys:["新人培训","人才盘点"]},
+ {id:"12",title:"员工关系与沟通",stage:"员工关系",desc:"员工面谈、风险识别、意见申诉受理与沟通记录。",cats:["员工关系"],forms:["risk","interview_hr","complaint"],policyKeys:["员工关系风险","人资面谈"]},
+ {id:"13",title:"员工异动与岗位调整",stage:"员工异动",desc:"员工调岗、部门调整、岗位变化及审批记录；与薪酬调整分开管理。",cats:["员工异动"],forms:["transfer"],policyKeys:["部门职责与岗位责任处理方法","加薪制度"]},
+ {id:"14",title:"离职办理与劳动关系终止",stage:"离职退出",desc:"离职申请、解除协议、离职证明、工作交接及权限回收。",cats:["离职与劳动关系"],forms:["exit","exit_handover"],policyKeys:["离职管理"]},
+ {id:"15",title:"COE纠错与制度持续改进",stage:"持续改进",desc:"错误纠正、根因分析、预防措施、验证关闭与机制优化。",cats:["持续改进"],forms:["coe"],policyKeys:["COE错误纠正"]}
+];
+
+const LIFE_STAGE_GROUPS=[
+ {key:"入职前",title:"01 入职前规划",sub:"组织与人才需求",ids:["01","02","03"],color:"#2864e8",soft:"#edf3ff"},
+ {key:"入职与试用",title:"02 入职与试用",sub:"录用、入职、融入与转正",ids:["04","05"],color:"#079669",soft:"#e8f8f2"},
+ {key:"在职管理",title:"03 在职管理",sub:"任职、考勤、绩效、薪酬、发展",ids:["06","07","08","09","10","11","12","13"],color:"#7656ca",soft:"#f2edff"},
+ {key:"离职退出",title:"04 离职与退出",sub:"离职办理与关系终止",ids:["14"],color:"#e88b16",soft:"#fff4e7"},
+ {key:"持续改进",title:"05 持续改进",sub:"制度纠错与机制优化",ids:["15"],color:"#d65370",soft:"#fff0f3"}
+];
+let lifeActiveFilter="全部",lifeActiveModule=null;
+function getLifeForms(m){
+ return m.forms.map(id=>FORMS.find(f=>f.id===id)).filter(Boolean).map(f=>({...f,key:"base:"+FORMS.findIndex(x=>x.id===f.id),sourceIds:getFormSourceIds(f.id)}));
+}
+function getLifeGroup(id){return LIFE_STAGE_GROUPS.find(g=>g.ids.includes(id))||LIFE_STAGE_GROUPS[2]}
+function renderLifecycleBoard(){
+ const totalForms=LIFE_MODULES.reduce((n,m)=>n+getLifeForms(m).length,0);
+ const mapped=LIFE_MODULES.reduce((n,m)=>n+getLifeForms(m).filter(f=>f.sourceIds.length).length,0);
+ document.getElementById("lifeKpis").innerHTML=[
+  ["生命周期业务模块",LIFE_MODULES.length,"完整覆盖员工全周期","▦"],
+  ["业务表单入口",totalForms,"按实际业务场景归类","▤"],
+  ["已关联原始资料",mapped,"可查看对应源文件","▣"],
+  ["有效资料文件",allManagedAssets().filter(a=>!DUPLICATE_ASSETS[a.id]&&!ARCHIVED_ASSETS[a.id]).length,"重复备份与旧版拆分工作簿单独归档","↗"]
+ ].map(x=>`<div class="life-kpi"><span class="life-kpi-icon">${x[3]}</span><div><strong>${x[1]}</strong><small>${x[0]} · ${x[2]}</small></div></div>`).join("");
+ document.getElementById("lifeFlow").innerHTML=LIFE_STAGE_GROUPS.map((g,i)=>{
+  const count=LIFE_MODULES.filter(m=>g.ids.includes(m.id)).length;
+  const forms=LIFE_MODULES.filter(m=>g.ids.includes(m.id)).reduce((n,m)=>n+getLifeForms(m).length,0);
+  return `<div class="life-stage" data-life-stage="${g.key}" style="--module-color:${g.color}"><span class="stage-count">${count}个模块</span><div class="stage-no">${String(i+1).padStart(2,"0")} / 05</div><b>${g.title}</b><small>${g.sub} · ${forms}个表单入口</small></div>`;
+ }).join("");
+ renderLifeModuleCards();
+ if(lifeActiveModule)renderLifeDetail(lifeActiveModule);
+}
+function renderLifeModuleCards(){
+ const q=(document.getElementById("lifeModuleSearch")?.value||"").trim().toLowerCase();
+ const list=LIFE_MODULES.filter(m=>{
+  const group=getLifeGroup(m.id);
+  const forms=getLifeForms(m);
+  const hay=[m.id,m.title,m.stage,m.desc,...forms.map(f=>f.title),...m.policyKeys].join(" ").toLowerCase();
+  return (lifeActiveFilter==="全部"||group.key===lifeActiveFilter)&&(!q||hay.includes(q));
+ });
+ document.getElementById("lifeModuleGrid").innerHTML=list.map(m=>{
+  const g=getLifeGroup(m.id),forms=getLifeForms(m),mapped=forms.filter(f=>f.sourceIds.length).length;
+  return `<article class="life-module-card ${lifeActiveModule===m.id?"selected":""}" data-life-module="${m.id}" style="--module-color:${g.color};--module-soft:${g.soft}">
+   <div class="life-module-head"><span class="life-module-index">${m.id} / 15</span><span class="life-module-stage">${m.stage}</span></div>
+   <h3>${m.title}</h3><p>${m.desc}</p>
+   <div class="life-module-bottom"><span><strong>${forms.length}</strong> 个业务表单 · <small>${mapped}个已关联源文件</small></span><span class="life-module-open">查看业务内容 →</span></div>
+  </article>`;
+ }).join("")||'<div class="empty">没有找到匹配的业务模块</div>';
+}
+function renderLifeDetail(id){
+ const m=LIFE_MODULES.find(x=>x.id===id);if(!m)return;
+ const g=getLifeGroup(id),forms=getLifeForms(m);
+ const list=forms.map(f=>{
+  const sourceNames=f.sourceIds.map(sid=>sourceAsset(sid)?.name).filter(Boolean);
+  const btn=f.sourceIds.length?`<button class="btn small primary" data-life-form-open="${f.id}">打开实际源文件 →</button>`:`<button class="btn small" disabled>尚无对应原件</button>`;
+  return `<div class="life-form-item"><div><h4>${f.title}</h4><p>${f.desc}${sourceNames.length?`<br>关联原件：${sourceNames.join("、")}`:""}</p></div>${btn}</div>`;
+ }).join("");
+ const policyButtons=m.policyKeys.map(k=>`<button data-life-policy-key="${esc(k)}">${esc(k)}</button>`).join("");
+ const panel=document.getElementById("lifeDetailPanel");
+ panel.hidden=false;
+ panel.innerHTML=`<div class="life-detail-head"><div><div class="life-module-index" style="display:inline-block;margin-bottom:8px;background:${g.soft};color:${g.color}">${m.id} / 15 · ${g.title}</div><h2>${m.title}</h2><p>${m.desc}</p></div><button class="btn small" id="closeLifeDetail">收起 ×</button></div>
+  <div class="life-detail-body"><div class="life-detail-section-title">该业务场景对应的表单工具（${forms.length}）</div>
+  <div class="life-form-list">${list||'<div class="empty">当前模块暂无已配置的表单工具。</div>'}</div>
+  ${forms.some(f=>!f.sourceIds.length)?'<div class="life-source-missing">黄色标记表示该表单尚未关联可验证的原始文件。不会把其他业务文件错配过来，也不会以通用空白表单冒充原件。</div>':""}
+  <div class="life-policy-tags"><b style="font-size:10px;color:#52627e;align-self:center">关联制度原文：</b>${policyButtons}</div></div>`;
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function openLifecycleModule(id){
+ lifeActiveModule=id;
+ renderLifeModuleCards();
+ renderLifeDetail(id);
+}
+function openLifecyclePolicy(id){
+ const m=LIFE_MODULES.find(x=>x.id===id);if(!m)return;
+ const matches=allPolicies().filter(r=>m.policyKeys.some(k=>(r.name||"").includes(k)||k.includes(r.name||"")));
+ if(matches.length){showPolicy(matches[0].key);return;}
+ goPage("policies");
+ toast("该模块暂未匹配到可打开的原始资料，请在资料维护中心补充关联。");
+}
+
+function renderForms(){
+ const q=(document.getElementById("formSearch")?.value||"").toLowerCase();
+ const cat=(document.getElementById("formCategoryFilter")?.value||"");
+ const list=allForms().filter(f=>(!cat||f.cat===cat)&&(!q||[f.title,f.cat,f.desc,f.source].join(" ").toLowerCase().includes(q)));
+ document.getElementById("formGrid").innerHTML=list.map(f=>{
+  const sourceIds=getFormSourceIds(f.id);
+  const sourceBtn=sourceIds.length?`<button class="btn small" data-form-sources="${f.id}">查看源文件</button>`:"";
+  if(f.id==="offer_notice")return `<div class="form-card"><div class="resource-top"><span class="tag info">${esc(f.cat)}</span><span class="panel-meta">原始Word</span></div><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p><div class="resource-source">关联原件：入职通知书.docx<br>打开后显示原始通知书正文，不以录用审批表代替。</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button class="btn small primary" data-form-sources="offer_notice">打开Offer通知书原件 →</button><button class="btn small" data-edit-form="${f.key}">编辑关联信息</button></div></div>`;
+  return `<div class="form-card"><div class="resource-top"><span class="tag info">${esc(f.cat)}</span><span class="panel-meta">${f.fields.length} 个字段</span></div><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p><div class="resource-source">关联源资料：${esc(f.source||"未关联")}<br>${f.custom?"自定义模板":"在线登记工具（原件另行关联）"}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><button class="btn small primary" data-use-form="${f.key}">打开关联源文件 →</button>${sourceBtn}<button class="btn small" data-edit-form="${f.key}">编辑模板</button></div></div>`;
+ }).join("")||`<div class="empty">没有找到匹配的表单</div>`;
+ const recs=[...state.records].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ document.getElementById("recordCount").textContent=recs.length+" 条";
+ document.getElementById("recordRows").innerHTML=recs.length?recs.map(r=>`<tr><td><b>${esc(r.formTitle)}</b></td><td>${esc(r.subject||"—")}</td><td style="max-width:310px;white-space:normal">${esc(r.summary||"—")}</td><td>${fmtDate(r.createdAt.slice(0,10))}</td><td><button class="btn small" data-view-record="${r.id}">查看</button> <button class="btn small danger" data-delete-record="${r.id}">删除</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">暂无登记记录</td></tr>`;
+}
+function openRecordForm(formKey){
+ const f=getForm(formKey);if(!f)return;currentForm=f;
+ document.getElementById("recordModalTitle").textContent="新建｜"+f.title;
+ document.getElementById("recordFields").innerHTML=f.fields.map(field=>{
+  const [label,key,type,opts]=field;let input="";
+  if(type==="textarea")input=`<textarea class="dynamic-field" data-key="${key}" placeholder="请填写${label}"></textarea>`;
+  else if(type==="select")input=`<select class="dynamic-field" data-key="${key}"><option value="">请选择</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  else input=`<input class="dynamic-field" data-key="${key}" type="${type==="date"?"date":"text"}" placeholder="请填写${label}">`;
+  return `<div class="field ${type==="textarea"?"full":""}"><label>${esc(label)}</label>${input}</div>`;
+ }).join("");
+ showModal("recordModal");
+}
+document.getElementById("recordForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!currentForm)return;
+ const fields={};document.querySelectorAll("#recordFields .dynamic-field").forEach(el=>fields[el.dataset.key]=el.value.trim());
+ const subject=fields.name||fields.employee||fields.job||fields.event||"未关联对象";
+ const summary=Object.entries(fields).filter(([k,v])=>v).slice(0,3).map(([k,v])=>v).join("；").slice(0,150);
+ state.records.push({id:uid(),formId:currentForm.id,formTitle:currentForm.title,category:currentForm.cat,subject,summary,fields,createdAt:new Date().toISOString()});
+ saveState();hideModal("recordModal");renderAll();toast("表单记录已保存");
+});
+function openTemplateModal(key){
+ const f=key?getForm(key):null;
+ document.getElementById("templateModalTitle").textContent=f?"编辑表单模板":"新增自定义表单";
+ document.getElementById("templateKey").value=key||"";
+ document.getElementById("templateName").value=f?.title||"";
+ const formCats=[...new Set(allForms().map(x=>x.cat))];
+ document.getElementById("templateCategory").innerHTML=formCats.map(c=>`<option>${esc(c)}</option>`).join("");
+ document.getElementById("templateCategory").value=f?.cat||formCats[0]||"招聘与选人";
+ document.getElementById("templateDesc").value=f?.desc||"";
+ document.getElementById("templateTips").value=f?.tips||"";
+ document.getElementById("templateSource").value=f?.source||"";
+ document.getElementById("templateFields").value=(f?.fields||[]).map(x=>[x[0],x[2]||"text",Array.isArray(x[3])?x[3].join("/"):x[3]||""].join("|")).join("\n");
+ document.getElementById("deleteTemplateBtn").style.display=f?.custom?"inline-flex":"none";
+ showModal("templateModal");
+}
+document.getElementById("templateForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const key=document.getElementById("templateKey").value;
+ const lines=document.getElementById("templateFields").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const fields=[];
+ for(const line of lines){
+  const parts=line.split("|").map(x=>x.trim()),label=parts[0],type=parts[1]||"text",opts=parts[2]||"";
+  if(!["text","number","date","textarea","select"].includes(type)){alert("字段类型不支持："+type);return;}
+  fields.push([label,label,type,type==="select"?opts.split("/").filter(Boolean):undefined]);
+ }
+ if(!fields.length){alert("请至少添加一个表单字段");return;}
+ const obj={id:key.startsWith("custom:")?key.replace("custom:",""):(key?getForm(key).id:uid()),cat:document.getElementById("templateCategory").value,title:document.getElementById("templateName").value.trim(),desc:document.getElementById("templateDesc").value.trim(),tips:document.getElementById("templateTips").value.trim(),source:document.getElementById("templateSource").value.trim(),fields};
+ if(key.startsWith("base:")){state.formUpdates=state.formUpdates||{};state.formUpdates[Number(key.split(":")[1])]=obj;}
+ else if(key.startsWith("custom:")){const id=key.replace("custom:",""),i=state.customForms.findIndex(x=>x.id===id);if(i>=0)state.customForms[i]=obj;}
+ else {state.customForms=state.customForms||[];state.customForms.push(obj);}
+ saveState();hideModal("templateModal");renderAll();toast("表单模板已保存");
+});
+document.getElementById("deleteTemplateBtn").addEventListener("click",()=>{
+ const key=document.getElementById("templateKey").value;if(!key.startsWith("custom:"))return;
+ if(confirm("确定删除这个自定义表单模板吗？已保存的填写记录不会删除。")){
+  const id=key.replace("custom:","");state.customForms=state.customForms.filter(x=>x.id!==id);saveState();hideModal("templateModal");renderAll();toast("自定义模板已删除");
+ }
+});
+function toneForPolicy(status){
+ if(["资料已收录","执行中","主方案基准"].includes(status))return "ok";
+ if(["待审批","审批口径待确认","版本待统一","历史表单待核验","执行工具待补齐"].includes(status))return "warn";
+ if(["已归档","空白台账结构待填充"].includes(status))return "gray";
+ return "info";
+}
+function allPolicies(){
+ const base=RESOURCES.map((r,i)=>{const p={...r,...(state.policyUpdates?.[i]||{})};return {...p,tone:toneForPolicy(p.status),key:"base:"+i,baseIndex:i};});
+ const extra=(state.customPolicies||[]).map(p=>({...p,key:"custom:"+p.id,tone:toneForPolicy(p.status)}));
+ return [...base,...extra];
+}
+function getPolicyByKey(key){
+ if(String(key).startsWith("base:")){
+  const i=Number(String(key).split(":")[1]);
+  const r=RESOURCES[i];if(!r)return null;const p={...r,...(state.policyUpdates?.[i]||{})};return {...p,tone:toneForPolicy(p.status),key:"base:"+i,baseIndex:i};
+ }
+ const id=String(key).replace("custom:","");
+ const p=(state.customPolicies||[]).find(x=>x.id===id);
+ return p?{...p,key:"custom:"+id,tone:toneForPolicy(p.status)}:null;
+}
+function renderSourcePackages(){
+ const groups=new Map();
+ SOURCE_LIBRARY.assets.forEach(a=>{
+  if(DUPLICATE_ASSETS[a.id]||ARCHIVED_ASSETS[a.id])return;
+  const name=assetPackageName(a);if(!groups.has(name))groups.set(name,[]);
+  groups.get(name).push(a.id);
+ });
+ const packages=[...groups.entries()].map(([name,fileIds])=>({id:"grp:"+name,name,count:fileIds.length,fileIds,desc:"按实际业务用途归类；点击查看组内原始制度、Word、Excel、PDF及HTML文件。"}));
+ document.getElementById("sourcePackageGrid").innerHTML=packages.map(p=>`<div class="resource-card"><div class="resource-top"><span class="tag info">业务资料分类</span><span class="panel-meta">${p.count} 份文件</span></div><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="resource-source">文件按业务用途重新归类，不再沿用原压缩包中混杂的目录名称。</div><button class="btn small primary" data-open-package="${esc(p.id)}">打开资料分类 →</button></div>`).join("");
+
+}
+function renderPolicies(){
+ renderSourcePackages();
+}
+
+function showRecord(id){
+ const r=state.records.find(x=>x.id===id);if(!r)return;
+ document.getElementById("detailTitle").textContent=r.formTitle+"｜"+r.subject;
+ document.getElementById("detailBody").innerHTML=`<div class="resource-source">登记时间：${new Date(r.createdAt).toLocaleString("zh-CN")}</div><div class="form-grid-2">${Object.entries(r.fields).map(([k,v])=>`<div class="field"><label>${esc(k)}</label><div style="font-size:11px;line-height:1.6;color:#34445e;white-space:pre-wrap;border:1px solid #edf1f6;border-radius:7px;padding:9px">${esc(v||"—")}</div></div>`).join("")}</div>`;
+ showModal("detailModal");
+}
+function policySourceIds(r){
+ const n=(r.name||"")+" "+(r.file||"");
+ const has=(x)=>n.includes(x);
+ const ids=[];
+ if(has("选人底色"))ids.push("org_03");
+ if(has("技术岗位面试"))ids.push("org_04");
+ if(has("前端")||has("后端")||has("岗位底子"))ids.push("recruit_01","recruit_02","recruit_03","org_05","org_08");
+ if(has("组织与人才管理执行纲要")||has("主方案"))ids.push("org_02");
+ if(has("部门职责")||has("岗位责任"))ids.push("org_12");
+ if(has("试用期管理与考核办法")||has("试用期管理办法"))ids.push("special_probation_1","special_probation_2","org_13","org_14");
+ if(has("转正制度")||has("转正审批"))ids.push("probation_master");
+ if(has("转正制度")||has("入职7天双向考核"))ids.push("onboard_04","onboard_11","onboard_12");
+ if(has("新人培训"))ids.push("org_02");
+ if(has("月度履责")||has("绩效"))ids.push("incumbent_11","incumbent_10");
+ if(has("入职后不胜任"))ids.push("org_16");
+ if(has("奖惩制度")||has("奖惩"))ids.push("org_19","incumbent_09","incumbent_01");
+ if(has("COE错误纠正与机制改进报告模板"))ids.push("org_18");
+ else if(has("COE错误纠正")||has("COE"))ids.push("org_17","org_18");
+ if(has("员工关系风险"))ids.push("incumbent_06");
+ if(has("人才盘点"))ids.push("incumbent_03");
+ if(has("员工面谈")||has("人资面谈"))ids.push("incumbent_04");
+ if(has("加薪"))ids.push("incumbent_05");
+ if(has("离职"))ids.push("exit_01","exit_02","exit_03","exit_04");
+ if(has("入职资料包"))return {packageId:"onboard"};
+ if(has("在职管理资料包"))return {packageId:"incumbent"};
+ if(has("离职管理资料包"))return {packageId:"exit"};
+ if(has("人事组织方案")||has("组织与人才管理方案"))return {packageId:"org"};
+ const existing=[...new Set(ids)].filter(id=>SOURCE_LIBRARY.assets.some(a=>a.id===id));
+ return {fileIds:existing};
+}
+function showPolicy(key){
+ const r=getPolicyByKey(key);if(!r)return;
+ const found=policySourceIds(r);
+ if(found.packageId){openPackageViewer(found.packageId);return;}
+ if(found.fileIds?.length){openSourceFiles(found.fileIds,r.name);return;}
+ document.getElementById("detailTitle").textContent=r.name;
+ document.getElementById("detailBody").innerHTML=`<div style="margin-bottom:10px"><span class="tag ${r.tone||toneForPolicy(r.status)}">${esc(r.status||"待维护")}</span> <span class="tag gray">${esc(r.kind||"资料条目")}</span></div><p style="font-size:12px;line-height:1.8;color:#53637b">${esc(r.desc||"暂无管理说明")}</p><div class="field"><label>所属环节</label><div>${esc(r.cat||"未分类")}</div></div><div class="field"><label>源文件名称</label><div style="font-size:11px;color:#34445e;line-height:1.7">${esc(r.file||"未关联原件")}</div></div><div class="source-file-warning">目前没有在已收录源文件中匹配到这条资料的原件，因此暂时只能查看索引说明。请补充对应的原始文件后再关联。</div>`;
+ showModal("detailModal");
+}
+
+const SOURCE_LIBRARY=JSON.parse(document.getElementById("source-library-data").textContent);
+const FORM_SOURCE_MAP={
+ hire:["onboard_08","onboard_02","onboard_07","onboard_09"],
+ offer_notice:["onboard_05"],
+ candidate:["recruit_04","onboard_03"],
+ interview:["org_04","org_05","org_08","recruit_01","recruit_02","recruit_03"],
+ onboard:[],
+ probation:["special_probation_2","onboard_04","onboard_10"],
+ regular:["probation_master"],
+ training:[],
+ performance:["incumbent_11","incumbent_10"],
+ reward:["org_19","incumbent_09","incumbent_01"],
+ risk:["incumbent_06"],
+ change:["incumbent_05"],
+ interview_hr:["incumbent_04"],
+ exit:["exit_01","exit_02","exit_04"],
+ coe:["org_17","org_18"],
+ talent:["incumbent_03","incumbent_07"],
+ background:[],
+ offer:[],
+ contract:["onboard_01","onboard_06"],
+ job_card:["org_12"],
+ exit_handover:["exit_03"],
+ complaint:[],
+ training_need:[],
+ transfer:[],
+ attendance:[]
+};
+let currentSourcePackageId=null,currentSourceFileIds=[],currentSourceFileId=null,currentSourceSheetIndex=0;
+let activeSourcePreviewUrl=null;
+const sourceOverrideCache=new Map();
+
+function sourceBase64Bytes(value){
+ const clean=String(value||"").replace(/^data:[^,]*,/i,"").replace(/\s/g,"");
+ const raw=atob(clean),bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return bytes;
+}
+function sourceObjectUrl(a,b64,mime){
+ const bytes=sourceBase64Bytes(b64);
+ return URL.createObjectURL(new Blob([bytes],{type:mime||a?.mime||"application/octet-stream"}));
+}
+function triggerSourceDownload(blob,name){
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download=name||"source-file";link.style.display="none";
+ document.body.appendChild(link);link.click();
+ window.setTimeout(()=>{link.remove();URL.revokeObjectURL(url)},60000);
+}
+function decodeSourceText(b64){
+ try{return new TextDecoder("utf-8").decode(sourceBase64Bytes(b64))}catch(e){return ""}
+}
+
+const ASSET_PACKAGE_CLASS={
+ org_01:"组织与岗位管理",org_02:"组织与岗位管理",org_12:"组织与岗位管理",
+ org_03:"招聘与人才选拔",org_04:"招聘与人才选拔",org_05:"招聘与人才选拔",org_06:"历史归档（重复Word版）",org_07:"招聘与人才选拔",org_08:"招聘与人才选拔",org_09:"历史归档（重复Word版）",org_10:"招聘与人才选拔",org_11:"招聘与人才选拔",
+ onboard_02:"招聘与人才选拔",onboard_03:"招聘与人才选拔",onboard_07:"招聘与人才选拔",onboard_08:"招聘与人才选拔",onboard_09:"招聘与人才选拔",
+ recruit_01:"招聘与人才选拔",recruit_02:"招聘与人才选拔",recruit_03:"招聘与人才选拔",recruit_04:"招聘与人才选拔",recruit_05:"招聘与人才选拔",recruit_06:"招聘与人才选拔",recruit_07:"重复备份（已归并）",
+ onboard_01:"录用与入职办理",onboard_05:"录用与入职办理",onboard_06:"录用与入职办理",
+ probation_master:"试用期与转正",onboard_11:"历史归档（已整合）",onboard_12:"历史归档（已整合）",incumbent_02:"历史归档（已整合）",
+ org_13:"试用期与转正",org_14:"试用期与转正",onboard_04:"试用期与转正",onboard_10:"试用期与转正",onboard_11:"试用期与转正",onboard_12:"试用期与转正",special_probation_1:"试用期与转正（历史版本）",special_probation_2:"试用期与转正",
+ incumbent_01:"在职管理",incumbent_02:"在职管理",incumbent_03:"在职管理",incumbent_04:"在职管理",incumbent_05:"在职管理",incumbent_06:"在职管理",incumbent_07:"在职管理",incumbent_08:"在职管理",incumbent_09:"在职管理",incumbent_10:"在职管理",incumbent_11:"在职管理",
+ exit_01:"离职管理",exit_02:"离职管理",exit_03:"离职管理",exit_04:"离职管理",
+ org_15:"管理方法与持续改进",org_16:"管理方法与持续改进",org_17:"管理方法与持续改进",org_18:"管理方法与持续改进",org_19:"HRBP运行机制",org_20:"HRBP运行机制",org_21:"HRBP运行机制",org_22:"管理汇报工具"
+};
+const DUPLICATE_ASSETS={
+ org_06:{of:"org_05",reason:"与人力资源岗位底子HTML版正文高度重复（文本相似度约98.6%）。主库使用HTML版，Word副本留在维护中心归档。"},
+ org_09:{of:"org_08",reason:"与前端工程师岗位底子HTML版正文高度重复（文本相似度约98.7%）。主库使用HTML版，Word副本留在维护中心归档。"},
+ recruit_07:{of:"onboard_05",reason:"同名《入职通知书.docx》，正文提取后完全一致。统一使用录用与入职办理中的主文件，重复副本留档。"}
+};
+const ARCHIVED_ASSETS={
+ onboard_11:{of:"probation_master",reason:"原工作簿与转正审批表、提前转正个人改进计划存在大量重复工作表；已与另外两份工作簿合并为11张有效工作表的整合版。"},
+ onboard_12:{of:"probation_master",reason:"原工作簿与转正制度及流程、提前转正个人改进计划存在大量重复工作表；有效转正审批表已纳入整合版。"},
+ incumbent_02:{of:"probation_master",reason:"原工作簿包含大量重复的7天考核、转正流程工作表；其独有的提前转正个人改进计划已并入整合版。"}
+};
+function getFormSourceIds(formId){
+ const custom=state.formSourceUpdates?.[formId];
+ const ids=Array.isArray(custom)?custom:(FORM_SOURCE_MAP[formId]||[]);
+ return [...new Set(ids)].filter(id=>!!sourceAsset(id));
+}
+function applySourceCatalogState(){
+ state.customSourceAssets=state.customSourceAssets||[];
+ state.deletedSourceAssets=state.deletedSourceAssets||[];
+ const deleted=new Set(state.deletedSourceAssets);
+ SOURCE_LIBRARY.assets=SOURCE_LIBRARY.assets.filter(a=>!deleted.has(a.id));
+ state.customSourceAssets.forEach(a=>{if(!SOURCE_LIBRARY.assets.some(x=>x.id===a.id)&&!deleted.has(a.id))SOURCE_LIBRARY.assets.push(a)});
+}
+function assetPackageName(a){
+ const override=sourceOverrideCache.get(a.id);
+ return override?.packageName || ASSET_PACKAGE_CLASS[a.id] || a.packageName || "未分类资料";
+}
+
+function openSourceDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open("qw_public_lifecycle_files_v1",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("files",{keyPath:"id"});
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function loadSourceOverrides(){
+ try{
+  const embedded=Array.isArray(window.__HR_SOURCE_OVERRIDES__)?window.__HR_SOURCE_OVERRIDES__:[];
+  if(embedded.length){const db0=await openSourceDB();await new Promise((resolve,reject)=>{const tx=db0.transaction("files","readwrite");embedded.forEach(x=>tx.objectStore("files").put(x));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db0.close();}
+  const db=await openSourceDB();const rows=await new Promise((resolve,reject)=>{
+  const tx=db.transaction("files","readonly"),rq=tx.objectStore("files").getAll();
+  rq.onsuccess=()=>resolve(rq.result||[]);rq.onerror=()=>reject(rq.error);
+ });rows.forEach(x=>sourceOverrideCache.set(x.id,x));db.close();
+  state.customSourceAssets=state.customSourceAssets||[];state.deletedSourceAssets=state.deletedSourceAssets||[];state.formSourceUpdates=state.formSourceUpdates||{};
+  applySourceCatalogState();
+ }catch(e){console.warn("源文件替换缓存读取失败",e)}
+}
+async function saveSourceOverride(id,obj){
+ const merged={...(sourceOverrideCache.get(id)||{}),id,...obj};
+ const db=await openSourceDB();await new Promise((resolve,reject)=>{
+  const tx=db.transaction("files","readwrite");tx.objectStore("files").put(merged);
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });db.close();sourceOverrideCache.set(id,merged);
+}
+function openActualForm(key){
+ const f=getForm(key);if(!f)return;
+ const ids=getFormSourceIds(f.id);
+ if(ids.length){openSourceFiles(ids,f.title+"｜实际源文件");return;}
+ if(Array.isArray(f.fields)&&f.fields.length){openRecordForm(key);return;}
+ alert("该表单尚未配置源文件或可填写字段，请在资料维护中心补充。");
+}
+function sourceAsset(id){
+ const a=SOURCE_LIBRARY.assets.find(a=>a.id===id)||state.customSourceAssets?.find(a=>a.id===id);if(!a)return null;
+ const ov=sourceOverrideCache.get(id);return ov?{...a,...ov,packageName:ov.packageName||ASSET_PACKAGE_CLASS[a.id]||a.packageName,overridden:true}: {...a,packageName:assetPackageName(a)};
+}
+function sourcePackage(id){
+ if(String(id).startsWith("grp:")){
+  const name=String(id).slice(4),fileIds=SOURCE_LIBRARY.assets.filter(a=>assetPackageName(a)===name&&!DUPLICATE_ASSETS[a.id]).map(a=>a.id);
+  return {id,name,count:fileIds.length,fileIds,desc:"按业务用途归类的源文件"};
+ }
+ return SOURCE_LIBRARY.packages.find(p=>p.id===id)||null;
+}
+function openPackageViewer(packageId){
+ const p=sourcePackage(packageId);if(!p)return;
+ currentSourcePackageId=packageId;currentSourceFileIds=[...p.fileIds];
+ document.getElementById("sourceViewerTitle").textContent=p.name;
+ document.getElementById("sourceViewerSub").textContent=`${p.count} 份源文件 · ${p.desc}`;
+ document.getElementById("sourceFileSearch").value="";
+ document.getElementById("sourceScopeFilter").value="";
+ currentSourceFileId=null;
+ renderSourceFileList();
+ showModal("sourceViewerModal");
+ const first=currentSourceFileIds.map(sourceAsset).find(Boolean);
+ if(first)selectSourceFile(first.id);
+}
+function openSourceFiles(fileIds,title){
+ currentSourcePackageId=null;
+ currentSourceFileIds=[...new Set(fileIds)].filter(id=>sourceAsset(id));
+ document.getElementById("sourceViewerTitle").textContent=title||"关联源文件";
+ document.getElementById("sourceViewerSub").textContent=`已关联 ${currentSourceFileIds.length} 份原始资料，可逐份预览和下载`;
+ document.getElementById("sourceFileSearch").value="";
+ document.getElementById("sourceScopeFilter").value="";
+ currentSourceFileId=null;
+ renderSourceFileList();
+ showModal("sourceViewerModal");
+ const first=currentSourceFileIds.map(sourceAsset).find(Boolean);
+ if(first)selectSourceFile(first.id);
+}
+function renderSourceFileList(){
+ const q=(document.getElementById("sourceFileSearch").value||"").toLowerCase();
+ const scope=document.getElementById("sourceScopeFilter").value||"";
+ const files=currentSourceFileIds.map(sourceAsset).filter(Boolean).filter(a=>(!scope||a.scope===scope)&&(!q||[a.name,a.ext,a.packageName].join(" ").toLowerCase().includes(q)));
+ document.getElementById("sourceFileList").innerHTML=files.length?files.map(a=>`<button class="source-file-row ${a.id===currentSourceFileId?"active":""}" data-source-file-id="${a.id}"><span class="source-file-ext">${esc(a.ext)}</span><span class="source-file-info"><span class="source-file-name">${esc(a.name)}</span><span class="source-file-meta"><span>${esc(a.sizeLabel)}</span><span>${a.scope==="人事内部"?"人事内部":"部门可用"}</span>${a.sanitized?'<span>已脱敏</span>':""}</span></span></button>`).join(""):`<div class="empty">当前筛选条件下没有文件</div>`;
+}
+function selectSourceFile(id){
+ const a=sourceAsset(id);if(!a)return;
+ currentSourceFileId=id;currentSourceSheetIndex=0;
+ renderSourceFileList();renderSourcePreview();
+}
+function renderSourcePreview(){
+ const a=sourceAsset(currentSourceFileId),box=document.getElementById("sourcePreview");
+ const d1=document.getElementById("sourceDownloadBtn"),d2=document.getElementById("sourceDownloadBtn2"),pr=document.getElementById("sourcePrintBtn");
+ const openBtn=document.getElementById("sourceOpenOriginalBtn");
+ if(activeSourcePreviewUrl){try{URL.revokeObjectURL(activeSourcePreviewUrl)}catch(e){}activeSourcePreviewUrl=null}
+ if(!a){
+  box.innerHTML='<div class="empty">选择左侧文件查看内容</div>';
+  d1.disabled=d2.disabled=pr.disabled=openBtn.disabled=true;
+  return;
+ }
+ d1.disabled=d2.disabled=pr.disabled=openBtn.disabled=false;
+ const editBtn=document.getElementById("sourceEditBtn");
+ editBtn.disabled=!["html","text"].includes(a.previewType);
+ editBtn.textContent=a.overridden?"继续编辑文本 / HTML":"编辑文本 / HTML";
+ document.getElementById("sourceRestoreBtn").disabled=!a.overridden;
+ const ext=String(a.ext||"").toLowerCase();
+ const office=["doc","docx","xls","xlsx","xlsm","ppt","pptx"].includes(ext);
+ openBtn.textContent=office?"下载原件（用办公软件打开）":"新窗口打开原件";
+ openBtn.title=office?"浏览器不能原生完整呈现此办公文件，下载后使用 Word / Excel / PowerPoint 打开。":"在新标签页打开完整原始文件。";
+ const downloadLabel=a.sanitized?"下载脱敏共享版":"下载原件";
+ d1.textContent=downloadLabel;d2.textContent=downloadLabel;
+ document.getElementById("sourceViewerSub").textContent=`${a.packageName} · ${a.name} · ${a.sizeLabel}${a.overridden?" · 已替换/修改":""}`;
+ const nativeNote=office?"原件已完整内嵌。下方为内容提取预览；请点击“下载原件（用办公软件打开）”查看完整原始版式、公式及分页。":"原始文件可通过“新窗口打开原件”查看；预览区用于快速查看内容。";
+ document.getElementById("sourcePreviewNote").textContent=a.note||nativeNote;
+ let body="";
+ if(a.previewType==="xlsx"){
+  const sheets=a.preview?.sheets||[];
+  const sheet=sheets[currentSourceSheetIndex]||sheets[0];
+  const tabs=sheets.map((sh,i)=>`<button class="source-sheet-tab ${i===currentSourceSheetIndex?"active":""} ${sh.obsolete?"obsolete":""}" data-source-sheet-index="${i}">${esc(sh.name)}${sh.obsolete?" · 历史/作废":""}</button>`).join("");
+  body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-preview-sub">Excel 内容预览 · ${sheets.length} 个工作表 · 可切换工作表。${a.sanitized?"当前展示的是剔除历史个人记录后的共享版。":""}</div><div class="source-sheet-tabs">${tabs}</div>${sheet?renderXlsxSheet(sheet):'<div class="source-file-warning">未生成工作表预览，但原始 Excel 文件已内嵌。请点击“下载原件（用办公软件打开）”。</div>'}`;
+ }else if(a.previewType==="docx"){
+  body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-preview-sub">Word 内容提取预览 · 原始 DOCX 文件可下载后继续编辑。</div>${a.previewHtml||'<div class="source-file-warning">未生成 Word 内容预览。原始文件仍可下载，请使用 Word / WPS 打开。</div>'}`;
+ }else if(a.previewType==="html"){
+  body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-preview-sub">HTML 文件预览 · 下方显示页面；点击“新窗口打开原件”可运行完整原始文件。</div><div id="sourceHtmlFrameHost"></div>`;
+ }else if(a.previewType==="pdf"||a.previewType==="pdf-converted"){
+  const b64=a.previewType==="pdf-converted"?a.previewPdfBase64:a.rawBase64;
+  if(b64){activeSourcePreviewUrl=sourceObjectUrl(a,b64,"application/pdf");body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-preview-sub">${a.previewType==="pdf-converted"?"旧版 Word 文件的 PDF 只读预览；下载按钮仍提供原始 DOC 文件。":"PDF 原件预览。"}</div><iframe class="source-preview-frame" title="${esc(a.name)}" src="${activeSourcePreviewUrl}"></iframe>`}
+  else body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-file-warning">PDF 预览数据缺失，但原件仍可下载。</div>`;
+ }else if(a.previewType==="image"){
+  if(a.rawBase64){activeSourcePreviewUrl=sourceObjectUrl(a,a.rawBase64,a.mime);body=`<div class="source-preview-title">${esc(a.name)}</div><img class="source-preview-image" alt="${esc(a.name)}" src="${activeSourcePreviewUrl}">`}
+  else body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-file-warning">图片预览数据缺失，但原件仍可下载。</div>`;
+ }else if(a.previewType==="text"){
+  const txt=a.previewText||decodeSourceText(a.rawBase64);
+  body=`<div class="source-preview-title">${esc(a.name)}</div><pre style="white-space:pre-wrap;line-height:1.7;background:#f8fafd;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:11px">${esc(txt)}</pre>`;
+ }else{
+  body=`<div class="source-preview-title">${esc(a.name)}</div><div class="source-file-warning">此格式不能在浏览器内完整预览。原始文件已保存在本 HTML 中，请点击“下载原件”后使用对应办公软件打开。</div>`;
+ }
+ box.innerHTML=body;
+ if(a.previewType==="html"){
+  const host=document.getElementById("sourceHtmlFrameHost");
+  if(host){
+   const frame=document.createElement("iframe");
+   frame.className="source-preview-frame";frame.title=a.name;
+   frame.setAttribute("sandbox","allow-scripts allow-forms allow-downloads");
+   frame.srcdoc=a.previewHtml||decodeSourceText(a.rawBase64);
+   host.appendChild(frame);
+  }
+ }
+}
+function renderXlsxSheet(sheet){
+ const rowMap=new Map((sheet.rows||[]).map(r=>[r[0],new Map(r[1].map(c=>[c[0],c[1]]))]));
+ const merges=sheet.merges||[];
+ const starts=new Map(),covered=new Set();
+ for(const m of merges){const [r1,c1,r2,c2]=m;starts.set(`${r1}-${c1}`,{rs:r2-r1+1,cs:c2-c1+1});for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(r!==r1||c!==c1)covered.add(`${r}-${c}`)}
+ const maxR=Math.min(sheet.maxRow||0,220),maxC=Math.min(sheet.maxCol||0,32);
+ let rows="";
+ for(let r=1;r<=maxR;r++){
+  const cells=rowMap.get(r)||new Map();
+  let row=`<td class="xlsx-row-number">${r}</td>`;
+  let any=false;
+  for(let c=1;c<=maxC;c++){
+   if(covered.has(`${r}-${c}`))continue;
+   const m=starts.get(`${r}-${c}`)||{rs:1,cs:1};
+   const val=cells.get(c)||"";
+   if(val)any=true;
+   row+=`<td${m.cs>1?` colspan="${m.cs}"`:""}${m.rs>1?` rowspan="${m.rs}"`:""}>${esc(val).replace(/\n/g,"<br>")}</td>`;
+  }
+  if(any||r===1)rows+=`<tr>${row}</tr>`;
+ }
+ return `<div class="xlsx-preview-wrap"><table class="xlsx-preview-table"><tbody>${rows||'<tr><td>空白工作表</td></tr>'}</tbody></table></div>`;
+}
+function downloadCurrentSource(){
+ const a=sourceAsset(currentSourceFileId);
+ if(!a){toast("请先选择源文件");return}
+ const b64=a.rawBase64||(a.rawDataUrl?String(a.rawDataUrl).split(",")[1]:"");
+ if(!b64){toast("该文件缺少原始二进制数据，无法下载");return}
+ try{
+  const bytes=sourceBase64Bytes(b64);
+  const blob=new Blob([bytes],{type:a.mime||"application/octet-stream"});
+  triggerSourceDownload(blob,a.name);
+  toast("原始文件下载已开始");
+ }catch(err){alert("文件下载失败："+(err?.message||err))}
+}
+function openCurrentSourceOriginal(){
+ const a=sourceAsset(currentSourceFileId);
+ if(!a){toast("请先选择源文件");return}
+ const b64=a.rawBase64||(a.rawDataUrl?String(a.rawDataUrl).split(",")[1]:"");
+ if(!b64){toast("该文件缺少原始二进制数据，无法打开");return}
+ try{
+  const bytes=sourceBase64Bytes(b64);
+  const blob=new Blob([bytes],{type:a.mime||"application/octet-stream"});
+  const ext=String(a.ext||"").toLowerCase();
+  const office=["doc","docx","xls","xlsx","xlsm","ppt","pptx"].includes(ext);
+  if(office){
+   triggerSourceDownload(blob,a.name);
+   toast("浏览器不能完整预览此办公格式，已下载原件，请用 Word / Excel / PowerPoint 打开");
+   return;
+  }
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.target="_blank";link.rel="noopener";link.style.display="none";
+  document.body.appendChild(link);link.click();
+  window.setTimeout(()=>{link.remove();URL.revokeObjectURL(url)},120000);
+  toast("已在新标签页打开原始文件");
+ }catch(err){alert("打开原始文件失败："+(err?.message||err))}
+}
+function openFormSources(formId){
+ const ids=getFormSourceIds(formId);
+ if(ids.length)openSourceFiles(ids,"表单关联源文件");
+}
+
+
+
+function editCurrentSourceText(){
+ const a=sourceAsset(currentSourceFileId);if(!a||!["html","text"].includes(a.previewType))return;
+ const current=a.previewType==="html"?(a.previewHtml||""):(a.previewText||"");
+ const editor=document.createElement("div");editor.className="source-text-editor";
+ editor.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>源文件文本编辑</b><span class="panel-meta">保存后仅更新本浏览器中的工作副本</span></div><textarea id="sourceRawEditor" style="width:100%;min-height:55vh;font:12px/1.55 ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:8px"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" id="saveSourceTextBtn">保存修改</button><button class="btn" id="cancelSourceTextBtn">取消</button></div>`;
+ document.getElementById("sourcePreview").replaceChildren(editor);
+ document.getElementById("sourceRawEditor").value=current;
+ document.getElementById("saveSourceTextBtn").onclick=async()=>{
+  const value=document.getElementById("sourceRawEditor").value;
+  const bytes=new TextEncoder().encode(value);let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));
+  const obj=a.previewType==="html"?{previewHtml:value,previewText:value,rawBase64:btoa(binary),mime:"text/html;charset=utf-8",overridden:true}:{previewText:value,rawBase64:btoa(binary),mime:"text/plain;charset=utf-8",overridden:true};
+  await saveSourceOverride(a.id,obj);renderSourcePreview();toast("源文件文本修改已保存，可下载修改后的版本");
+ };
+ document.getElementById("cancelSourceTextBtn").onclick=renderSourcePreview;
+}
+async function replaceCurrentSource(file){
+ const a=sourceAsset(currentSourceFileId);if(!a||!file)return;
+ if(!confirm(`确定用“${file.name}”替换当前源文件“${a.name}”吗？原始内嵌文件不会被覆盖，可通过重新打开原始版本恢复。`))return;
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file)});
+ const mime=file.type||"application/octet-stream";
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ let previewType=["html","htm"].includes(ext)?"html":["txt","md","csv"].includes(ext)?"text":["png","jpg","jpeg","webp"].includes(ext)?"image":["pdf"].includes(ext)?"pdf":"download";
+ const obj={name:file.name,ext:ext.toUpperCase(),mime,rawDataUrl:data,rawBase64:String(data).split(",")[1]||"",sizeLabel:(file.size/1024).toFixed(1)+" KB",previewType,overridden:true,previewHtml:"",previewText:""};
+ if(previewType==="html"||previewType==="text"){
+  const txt=await file.text();if(previewType==="html")obj.previewHtml=txt;else obj.previewText=txt;
+ }
+ if(previewType==="image")obj.previewImageUrl=data;
+ await saveSourceOverride(a.id,obj);
+ renderSourceFileList();renderSourcePreview();toast("源文件替换成功，已保存在本浏览器");
+}
+function restoreOriginalSource(){
+ if(!currentSourceFileId)return;
+ if(!confirm("恢复为HTML内嵌的原始源文件？当前替换版本将从本浏览器工作副本中移除。"))return;
+ const dbReq=indexedDB.open("qw_public_lifecycle_files_v1",1);
+ dbReq.onsuccess=()=>{const db=dbReq.result,tx=db.transaction("files","readwrite");tx.objectStore("files").delete(currentSourceFileId);tx.oncomplete=()=>{sourceOverrideCache.delete(currentSourceFileId);db.close();renderSourceFileList();renderSourcePreview();toast("已恢复原始源文件")}};
+}
+
+
+let assetManagerSelectedId=null;
+function allManagedAssets(){
+ return SOURCE_LIBRARY.assets.map(a=>sourceAsset(a.id)).filter(Boolean).sort((a,b)=>assetPackageName(a).localeCompare(assetPackageName(b),"zh")||a.name.localeCompare(b.name,"zh"));
+}
+function openAssetManager(){
+ applySourceCatalogState();
+ assetManagerSelectedId=null;
+ renderAssetManager();
+ showModal("assetManagerModal");
+}
+function renderAssetManager(){
+ const all=allManagedAssets(),q=(document.getElementById("assetManagerSearch")?.value||"").toLowerCase(),pkg=document.getElementById("assetManagerPackage");
+ const groups=[...new Set(all.map(assetPackageName))];
+ const selected=pkg?.value||"";
+ if(pkg){pkg.innerHTML='<option value="">全部业务分类</option>'+groups.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");if(groups.includes(selected))pkg.value=selected;}
+ const list=all.filter(a=>(!pkg?.value||assetPackageName(a)===pkg.value)&&(!q||[a.name,a.ext,assetPackageName(a),a.packageName].join(" ").toLowerCase().includes(q)));
+ document.getElementById("assetManagerList").innerHTML=list.map(a=>`<button class="asset-manager-row ${assetManagerSelectedId===a.id?"active":""}" data-asset-select="${a.id}"><span class="asset-manager-ext">${esc(a.ext||"FILE")}</span><span><b>${esc(a.name)}</b><small>${esc(assetPackageName(a))} · ${a.sizeLabel||""}${DUPLICATE_ASSETS[a.id]?" · 重复备份":""}${ARCHIVED_ASSETS[a.id]?" · 已整合归档":""}${a.overridden?" · 已修改":""}</small></span></button>`).join("")||'<div class="empty">没有匹配的资料</div>';
+ if(assetManagerSelectedId&&sourceAsset(assetManagerSelectedId))renderAssetDetail(assetManagerSelectedId);
+ else document.getElementById("assetManagerDetail").innerHTML='<div class="empty">选择左侧资料，编辑分类、名称或业务关联。</div>';
+}
+function renderAssetDetail(id){
+ const a=sourceAsset(id);if(!a)return;
+ const forms=allForms(),linked=forms.filter(f=>getFormSourceIds(f.id).includes(id));
+ const checks=forms.map(f=>`<div class="asset-form-link"><label><input type="checkbox" data-asset-form="${esc(f.id)}" ${getFormSourceIds(f.id).includes(id)?"checked":""}> ${esc(f.title)}</label><button class="btn small" data-manager-form-edit="${esc(f.key)}">编辑字段</button></div>`).join("");
+ const dup=DUPLICATE_ASSETS[id],arch=ARCHIVED_ASSETS[id];
+ document.getElementById("assetManagerDetail").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="tag info">${esc(a.ext||"FILE")} · ${esc(a.sizeLabel||"")}</div><h3 style="font-size:16px;margin:9px 0 4px">${esc(a.name)}</h3><div class="panel-meta">${esc(id)} · ${a.overridden?"已修改/替换":"原始内嵌文件"}</div></div>${dup?'<span class="asset-audit-flag">重复备份</span>':arch?'<span class="asset-audit-flag">已归并归档</span>':""}</div>
+ ${dup?`<div class="audit-note">${esc(dup.reason)} 主文件ID：${esc(dup.of)}</div>`:arch?`<div class="audit-note">${esc(arch.reason)} 整合文件ID：${esc(arch.of)}</div>`:""}
+ <div class="asset-edit-grid" style="margin-top:15px">
+  <div class="field"><label>资料显示名称</label><input id="assetNameEdit" value="${esc(a.name)}"></div>
+  <div class="field"><label>业务资料分类</label><input id="assetPackageEdit" value="${esc(assetPackageName(a))}" placeholder="例如：招聘与人才选拔"></div>
+  <div class="field"><label>适用范围</label><select id="assetScopeEdit"><option ${a.scope==="部门可用"?"selected":""}>部门可用</option><option ${a.scope==="人事内部"?"selected":""}>人事内部</option></select></div>
+  <div class="field"><label>文件类型</label><input value="${esc(a.ext||"")}" disabled></div>
+  <div class="field full"><label>资料用途说明</label><textarea id="assetDescEdit" rows="3" placeholder="填写该资料实际用途">${esc(a.description||a.note||"")}</textarea></div>
+  <div class="field full"><label>关联业务表单（勾选后，该表单入口可打开此源文件）</label><div class="asset-form-checks">${checks}</div></div>
+ </div>
+ <div class="asset-actions">
+  <button class="btn primary small" id="saveAssetMetaBtn">保存资料设置</button>
+  <label class="btn small" for="managerReplaceAssetInput">上传替换此文件</label><input id="managerReplaceAssetInput" type="file" hidden>
+  <button class="btn small" id="managerDownloadAssetBtn">下载当前文件</button>
+  <button class="btn small" id="managerPreviewAssetBtn">查看原文</button>
+  <button class="btn danger small" id="managerDeleteAssetBtn">从资料库移除</button>
+ </div>
+ <p class="panel-meta" style="line-height:1.7;margin-top:10px">替换文件不会覆盖HTML内嵌原件；可恢复原始版本。文件分类与业务关联保存后，生命周期模块及资料库同步更新。</p>`;
+ document.getElementById("saveAssetMetaBtn").onclick=async()=>{
+  const name=document.getElementById("assetNameEdit").value.trim(),packageName=document.getElementById("assetPackageEdit").value.trim();
+  if(!name||!packageName){alert("资料名称和业务分类不能为空");return}
+  const obj={name,packageName,scope:document.getElementById("assetScopeEdit").value,description:document.getElementById("assetDescEdit").value.trim(),overridden:true};
+  await saveSourceOverride(id,obj);
+  const selectedForms=[...document.querySelectorAll("[data-asset-form]:checked")].map(x=>x.dataset.assetForm);
+  const otherForms=[...document.querySelectorAll("[data-asset-form]:not(:checked)")].map(x=>x.dataset.assetForm);
+  state.formSourceUpdates=state.formSourceUpdates||{};
+  selectedForms.forEach(fid=>{const ids=getFormSourceIds(fid);state.formSourceUpdates[fid]=[...new Set([...ids,id])];});
+  otherForms.forEach(fid=>{const ids=getFormSourceIds(fid).filter(x=>x!==id);if((FORM_SOURCE_MAP[fid]||[]).includes(id)||state.formSourceUpdates[fid])state.formSourceUpdates[fid]=ids;});
+  saveState();renderAll();renderAssetManager();toast("资料分类及业务关联已保存");
+ };
+ document.getElementById("managerReplaceAssetInput").onchange=async e=>{const f=e.target.files?.[0];if(f){currentSourceFileId=id;await replaceCurrentSource(f);renderAssetManager()}e.target.value=""};
+ document.getElementById("managerDownloadAssetBtn").onclick=()=>{currentSourceFileId=id;downloadCurrentSource()};
+ document.getElementById("managerPreviewAssetBtn").onclick=()=>{currentSourceFileIds=[id];currentSourcePackageId=null;currentSourceFileId=null;openSourceFiles([id],a.name)};
+ document.getElementById("managerDeleteAssetBtn").onclick=async()=>{
+  if(!confirm(`确定从资料目录移除“${a.name}”？内嵌原始文件仍在当前旧版HTML中，但新版目录会隐藏它。`))return;
+  state.deletedSourceAssets=state.deletedSourceAssets||[];if(!state.deletedSourceAssets.includes(id))state.deletedSourceAssets.push(id);
+  state.formSourceUpdates=state.formSourceUpdates||{};
+  allForms().forEach(f=>{const ids=getFormSourceIds(f.id).filter(x=>x!==id);if((FORM_SOURCE_MAP[f.id]||[]).includes(id)||state.formSourceUpdates[f.id])state.formSourceUpdates[f.id]=ids});
+  await deleteSourceOverride(id);applySourceCatalogState();saveState();assetManagerSelectedId=null;renderAll();renderAssetManager();toast("资料已从当前目录移除");
+ };
+}
+async function deleteSourceOverride(id){
+ const db=await openSourceDB();await new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();sourceOverrideCache.delete(id);
+}
+async function addSourceAsset(file){
+ if(!file)return;
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file)});
+ const ext=(file.name.split(".").pop()||"").toLowerCase(),mime=file.type||"application/octet-stream";
+ const previewType=["html","htm"].includes(ext)?"html":["txt","md","csv"].includes(ext)?"text":["png","jpg","jpeg","webp"].includes(ext)?"image":["pdf"].includes(ext)?"pdf":"download";
+ const id="custom_"+uid().toLowerCase(),packageName=prompt("请填写该资料所属业务分类：\n例如：招聘与人才选拔、在职管理、离职管理","新增业务资料");
+ if(!packageName)return;
+ const asset={id,packageId:"custom",packageName,name:file.name,ext:ext.toUpperCase(),mime,size:file.size,sizeLabel:(file.size/1024).toFixed(1)+" KB",scope:"部门可用",sanitized:false,previewType,description:"",custom:true};
+ state.customSourceAssets=state.customSourceAssets||[];state.customSourceAssets.push(asset);
+ const obj={...asset,rawDataUrl:data,rawBase64:String(data).split(",")[1]||"",previewHtml:previewType==="html"?await file.text():"",previewText:previewType==="text"?await file.text():"",overridden:true,isNew:true};
+ await saveSourceOverride(id,obj);applySourceCatalogState();saveState();renderAll();assetManagerSelectedId=id;renderAssetManager();toast("新资料已加入资料库");
+}
+
+function openPolicyModal(key){
+ const r=key?getPolicyByKey(key):null;
+ document.getElementById("policyModalTitle").textContent=r?"编辑制度 / 资料条目":"新增制度 / 资料条目";
+ document.getElementById("policyKey").value=key||"";
+ document.getElementById("policyName").value=r?.name||"";
+ document.getElementById("policyCat").value=r?.cat||"";
+ document.getElementById("policyKind").value=r?.kind||"制度";
+ document.getElementById("policyStatus").value=r?.status||"资料已收录";
+ document.getElementById("policyVersion").value=r?.version||"";
+ document.getElementById("policyOwner").value=r?.owner||"";
+ document.getElementById("policyScope").value=r?.scope||"";
+ document.getElementById("policyFile").value=r?.file||"";
+ document.getElementById("policyDesc").value=r?.desc||"";
+ document.getElementById("deletePolicyBtn").style.display=key&&String(key).startsWith("custom:")?"inline-flex":"none";
+ showModal("policyModal");
+}
+document.getElementById("policyForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const key=document.getElementById("policyKey").value;
+ const obj={name:document.getElementById("policyName").value.trim(),cat:document.getElementById("policyCat").value.trim(),kind:document.getElementById("policyKind").value.trim(),status:document.getElementById("policyStatus").value,version:document.getElementById("policyVersion").value.trim(),owner:document.getElementById("policyOwner").value.trim(),scope:document.getElementById("policyScope").value.trim(),file:document.getElementById("policyFile").value.trim(),desc:document.getElementById("policyDesc").value.trim()};
+ if(key.startsWith("base:")){const i=Number(key.split(":")[1]);state.policyUpdates=state.policyUpdates||{};state.policyUpdates[i]=obj;}
+ else if(key.startsWith("custom:")){const id=key.replace("custom:","");const i=(state.customPolicies||[]).findIndex(x=>x.id===id);if(i>=0)state.customPolicies[i]={...state.customPolicies[i],...obj};}
+ else {state.customPolicies=state.customPolicies||[];state.customPolicies.push({id:uid(),...obj});}
+ saveState();hideModal("policyModal");renderAll();toast("制度资料条目已保存");
+});
+document.getElementById("deletePolicyBtn").addEventListener("click",()=>{
+ const key=document.getElementById("policyKey").value;if(!key.startsWith("custom:"))return;
+ if(confirm("确定删除这个自建制度条目吗？资料库原文件不会被删除。")){const id=key.replace("custom:","");state.customPolicies=state.customPolicies.filter(x=>x.id!==id);saveState();hideModal("policyModal");renderAll();toast("自建条目已删除")}
+});
+function renderAll(){initFilters();renderDashboard();renderTasks();renderPeople();renderForms();renderPolicies();renderLifecycleBoard();applyTextEdits()}
+function applyTextEdits(){if(!state.textEdits)return;document.querySelectorAll("[data-editable][data-key]").forEach(el=>{const v=state.textEdits[el.dataset.key];if(v!==undefined)el.textContent=v})}
+function toggleEdit(){
+ editMode=!editMode;document.body.classList.toggle("edit-mode",editMode);
+ document.querySelectorAll("[data-editable]").forEach(el=>el.contentEditable=editMode?"true":"false");
+ document.getElementById("editTextBtn").textContent=editMode?"✓ 保存内容":"✎ 编辑内容";
+ if(!editMode){state.textEdits=state.textEdits||{};document.querySelectorAll("[data-editable][data-key]").forEach(el=>state.textEdits[el.dataset.key]=el.textContent);saveState();toast("页面文字已保存到当前浏览器")}
+}
+function backupJSON(){
+ const blob=new Blob([JSON.stringify({...state,backupAt:new Date().toISOString()},null,2)],{type:"application/json;charset=utf-8"});
+ downloadBlob(blob,"_人事业务表单工具中心_数据备份_"+todayISO()+".json");
+}
+function downloadBlob(blob,name){triggerSourceDownload(blob,name)}
+async function downloadHTML(){
+ const copy=document.documentElement.cloneNode(true);
+ copy.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+ copy.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));
+ copy.body?.classList.remove("edit-mode");
+ const snapshot=document.createElement("script");
+ snapshot.textContent="window.__HR_SNAPSHOT__ = "+JSON.stringify(state).replace(/</g,"\\u003c")+";";
+ copy.querySelector("head").appendChild(snapshot);
+ const sourceSnapshot=document.createElement("script");
+ sourceSnapshot.textContent="window.__HR_SOURCE_OVERRIDES__ = "+JSON.stringify([...sourceOverrideCache.values()]).replace(/</g,"\\u003c")+";";
+ copy.querySelector("head").appendChild(sourceSnapshot);
+ const blob=new Blob(["<!DOCTYPE html>\n"+copy.outerHTML],{type:"text/html;charset=utf-8"});
+ downloadBlob(blob,"_人事业务表单工具中心_当前快照_"+todayISO()+".html");
+}
+function importJSON(file){
+ const reader=new FileReader();reader.onload=()=>{
+  try{const obj=JSON.parse(reader.result);if(!obj||!Array.isArray(obj.records))throw new Error("格式不正确");
+   if(confirm("导入备份将覆盖当前浏览器中的表单记录、模板修改和页面文字设置，是否继续？")){state={...clone(SEED),...obj,tasks:[],employees:[],customForms:obj.customForms||[],formUpdates:obj.formUpdates||{},records:obj.records||[],customPolicies:obj.customPolicies||[],policyUpdates:obj.policyUpdates||{},textEdits:obj.textEdits||{}};saveState();renderAll();toast("表单中心备份已导入")}
+  }catch(e){alert("导入失败：请选择本表单中心导出的 JSON 备份文件。")}
+ };reader.readAsText(file,"utf-8");
+}
+function exportCSV(rows,filename){
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});downloadBlob(blob,filename);
+}
+function exportTasks(){exportCSV([["任务名称","模块","负责人","协同人","截止日期","状态","优先级","进度","当前节点","下一步动作","验收标准","备注"],...state.tasks.map(t=>[t.title,t.module,t.owner,t.partner,t.due,t.status,t.priority,t.progress,t.node,t.nextAction,t.acceptance,t.notes])],"人事任务台账_"+todayISO()+".csv")}
+function exportEmployees(){exportCSV([["姓名","部门","岗位","直属负责人","入职日期","试用期预计结束日","劳动合同到期日","状态","备注"],...state.employees.map(e=>[e.name,e.dept,e.role,e.manager,e.joinDate,e.probationEnd,e.contractEnd,e.status,e.notes])],"员工基础台账_"+todayISO()+".csv")}
+function exportRecords(){const rows=[["表单名称","关联对象","登记时间","字段","内容"]];state.records.forEach(r=>Object.entries(r.fields).forEach(([k,v])=>rows.push([r.formTitle,r.subject,r.createdAt,k,v])));exportCSV(rows,"人事表单记录_"+todayISO()+".csv")}
+function goPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===(page==="forms"?"lifecycle":page)));
+ if(page==="forms"){
+  document.querySelectorAll("#formGrid .form-card").forEach(card=>card.style.display="");
+  const heading=document.querySelector("#page-forms .page-desc");
+  if(heading)heading.textContent="覆盖招聘、入职、试用期、在职、奖惩、员工关系、调岗调薪及离职等日常人事业务场景。";
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function initFilters(){
+ const cats=[...new Set(allForms().map(f=>f.cat))];
+ document.getElementById("formCategoryFilter").innerHTML='<option value="">全部分类</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+}
+document.addEventListener("click",e=>{
+ const managerFormEdit=e.target.closest("[data-manager-form-edit]");if(managerFormEdit){const key=managerFormEdit.dataset.managerFormEdit;hideModal("assetManagerModal");openTemplateModal(key);return}
+ const assetSelect=e.target.closest("[data-asset-select]");if(assetSelect){assetManagerSelectedId=assetSelect.dataset.assetSelect;renderAssetManager();return}
+ const backLife=e.target.closest("[data-back-life]");if(backLife){goPage("lifecycle");return}
+ const lifeOpen=e.target.closest("[data-life-open]");if(lifeOpen){openLifecycleModule(lifeOpen.dataset.lifeOpen);return}
+ const lifePolicy=e.target.closest("[data-life-policy]");if(lifePolicy){openLifecyclePolicy(lifePolicy.dataset.lifePolicy);return}
+ const lifeForm=e.target.closest("[data-life-form-open]");if(lifeForm){openFormSources(lifeForm.dataset.lifeForm);return}
+ const lifePolicyKey=e.target.closest("[data-life-policy-key]");if(lifePolicyKey){const moduleId=lifePolicyKey.dataset.lifePolicyKey;openLifecyclePolicy(moduleId);return}
+ const closeLife=e.target.closest("#closeLifeDetail");if(closeLife){document.getElementById("lifeDetailPanel").hidden=true;lifeActiveModule=null;renderLifeModuleCards();return}
+ const lifeCard=e.target.closest("[data-life-module]");if(lifeCard){openLifecycleModule(lifeCard.dataset.lifeModule);return}
+ const lifeStage=e.target.closest("[data-life-stage]");if(lifeStage){lifeActiveFilter=lifeStage.dataset.lifeStage;document.querySelectorAll("[data-life-filter]").forEach(b=>b.classList.toggle("active",b.dataset.lifeFilter===lifeActiveFilter));renderLifeModuleCards();return}
+ const lifeFilter=e.target.closest("[data-life-filter]");if(lifeFilter){lifeActiveFilter=lifeFilter.dataset.lifeFilter;document.querySelectorAll("[data-life-filter]").forEach(b=>b.classList.toggle("active",b===lifeFilter));renderLifeModuleCards();return}
+
+ const nav=e.target.closest("[data-page]");if(nav){goPage(nav.dataset.page);return}
+ const goto=e.target.closest("[data-goto]");if(goto){goPage(goto.dataset.goto);return}
+ const edit=e.target.closest("[data-edit-task]");if(edit){openTaskModal(edit.dataset.editTask);return}
+ const module=e.target.closest("[data-module-click]");if(module){document.getElementById("taskModuleFilter").value=module.dataset.moduleClick;goPage("tasks");renderTasks();return}
+ const use=e.target.closest("[data-use-form]");if(use){openActualForm(use.dataset.useForm);return}
+ const editForm=e.target.closest("[data-edit-form]");if(editForm){openTemplateModal(editForm.dataset.editForm);return}
+ const form=e.target.closest("[data-form]");if(form){openActualForm(form.dataset.form);return}
+ const emp=e.target.closest("[data-edit-employee]");if(emp){openEmployeeModal(emp.dataset.editEmployee);return}
+ const view=e.target.closest("[data-view-record]");if(view){showRecord(view.dataset.viewRecord);return}
+ const del=e.target.closest("[data-delete-record]");if(del){if(confirm("确定删除这条表单记录吗？")){state.records=state.records.filter(r=>r.id!==del.dataset.deleteRecord);saveState();renderAll();toast("记录已删除")}return}
+ const polEdit=e.target.closest("[data-policy-edit]");if(polEdit){openPolicyModal(polEdit.dataset.policyEdit);return} const pol=e.target.closest("[data-policy-detail]");if(pol){showPolicy(pol.dataset.policyDetail);return}
+ const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast("文件名已复制")).catch(()=>toast("请手动复制文件名："+cp.dataset.copy));return}
+ const close=e.target.closest("[data-close]");if(close){hideModal(close.dataset.close);return}
+ const range=e.target.closest("[data-range]");if(range){rangeDays=range.dataset.range;document.querySelectorAll("#rangePicker button").forEach(b=>b.classList.toggle("active",b===range));renderDashboard();return}
+});
+
+document.addEventListener("click",e=>{
+ const pkg=e.target.closest("[data-open-package]");if(pkg){openPackageViewer(pkg.dataset.openPackage);return}
+ const sf=e.target.closest("[data-source-file-id]");if(sf){selectSourceFile(sf.dataset.sourceFileId);return}
+ const sh=e.target.closest("[data-source-sheet-index]");if(sh){currentSourceSheetIndex=Number(sh.dataset.sourceSheetIndex);renderSourcePreview();return}
+ const formSources=e.target.closest("[data-form-sources]");if(formSources){openFormSources(formSources.dataset.formSources);return}
+ const close=e.target.closest("[data-close-source]");if(close){hideModal("sourceViewerModal");if(activeSourcePreviewUrl){try{URL.revokeObjectURL(activeSourcePreviewUrl)}catch(err){}activeSourcePreviewUrl=null}return}
+});
+
+document.getElementById("topAddTask")?.addEventListener("click",()=>openTaskModal());
+document.getElementById("addFormTemplateBtn").addEventListener("click",()=>openTemplateModal());
+document.getElementById("addTaskPage").addEventListener("click",()=>openTaskModal());
+document.getElementById("addEmployeeBtn").addEventListener("click",()=>openEmployeeModal());
+document.getElementById("taskSearch").addEventListener("input",renderTasks);
+document.getElementById("taskStatusFilter").addEventListener("change",renderTasks);
+document.getElementById("taskModuleFilter").addEventListener("change",renderTasks);
+document.getElementById("employeeSearch").addEventListener("input",renderPeople);
+document.getElementById("formSearch").addEventListener("input",renderForms);
+document.getElementById("formCategoryFilter").addEventListener("change",renderForms);
+document.getElementById("lifeModuleSearch")?.addEventListener("input",renderLifeModuleCards);
+
+document.getElementById("sourceFileSearch").addEventListener("input",renderSourceFileList);
+document.getElementById("sourceScopeFilter").addEventListener("change",()=>{renderSourceFileList();const visible=currentSourceFileIds.map(sourceAsset).filter(a=>a&&(!document.getElementById("sourceScopeFilter").value||a.scope===document.getElementById("sourceScopeFilter").value));if(visible.length&&!visible.some(a=>a.id===currentSourceFileId))selectSourceFile(visible[0].id)});
+document.getElementById("sourceDownloadBtn").addEventListener("click",downloadCurrentSource); document.getElementById("sourceOpenOriginalBtn").addEventListener("click",openCurrentSourceOriginal);
+document.getElementById("sourceEditBtn").addEventListener("click",editCurrentSourceText);
+document.getElementById("sourceRestoreBtn").addEventListener("click",restoreOriginalSource);
+document.getElementById("replaceSourceInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)replaceCurrentSource(f).catch(err=>alert("替换失败："+err.message));e.target.value="";});
+document.getElementById("openAssetManager").addEventListener("click",openAssetManager);
+document.getElementById("openAssetManager2").addEventListener("click",openAssetManager);
+document.getElementById("openAssetManagerTop").addEventListener("click",openAssetManager);
+document.getElementById("assetManagerExport").addEventListener("click",downloadHTML);
+document.getElementById("assetManagerSearch").addEventListener("input",renderAssetManager);
+document.getElementById("assetManagerPackage").addEventListener("change",renderAssetManager);
+document.getElementById("addSourceAssetBtn").addEventListener("click",()=>document.getElementById("addSourceAssetInput").click());
+document.getElementById("addSourceAssetInput").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)addSourceAsset(f).catch(err=>alert("新增资料失败："+err.message));e.target.value="";});
+
+document.getElementById("sourceDownloadBtn2").addEventListener("click",downloadCurrentSource);
+document.getElementById("sourcePrintBtn").addEventListener("click",()=>window.print());
+
+document.getElementById("editTextBtn").addEventListener("click",toggleEdit);
+
+document.getElementById("printRecordDetailBtn").addEventListener("click",()=>window.print());
+if(document.getElementById("settingsEdit"))document.getElementById("settingsEdit").addEventListener("click",()=>{goPage("forms");if(!editMode)toggleEdit()});
+document.getElementById("backupBtn").addEventListener("click",backupJSON);
+document.getElementById("settingsBackup").addEventListener("click",backupJSON);
+document.getElementById("downloadHtmlBtn").addEventListener("click",downloadHTML);
+document.getElementById("settingsHtml").addEventListener("click",downloadHTML);
+document.getElementById("importFile").addEventListener("change",e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=""});
+document.getElementById("exportTasksBtn").addEventListener("click",exportTasks);
+document.getElementById("exportEmployeesBtn").addEventListener("click",exportEmployees);
+document.getElementById("exportRecordsBtn").addEventListener("click",exportRecords);
+document.getElementById("resetDataBtn").addEventListener("click",()=>{if(confirm("确定清空当前浏览器中的表单记录、模板修改和页面文字修改吗？此操作不可撤销。")){state=clone(SEED);saveState();renderAll();toast("已清空本地表单记录与修改")}});
+document.getElementById("todayLabel").textContent=todayISO();
+async function init(){await loadSourceOverrides();fillModuleSelects();initFilters();renderAll();renderLifecycleBoard()}
+init();
+</script>
+<div style="position:fixed;right:12px;bottom:12px;z-index:2147483000;padding:8px 12px;border-radius:8px;background:#14362c;color:white;font:13px system-ui"><a href="./" style="color:white">← 作品目录</a> · 公开演示</div></body>
+</html>

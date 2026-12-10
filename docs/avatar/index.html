@@ -23,7 +23,7 @@ header{height:3rem;padding:0}main{width:100%}#landing{min-height:calc(100svh - 9
 .prompts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.prompt{display:flex;align-items:flex-start;gap:12px;padding:19px 20px;text-align:left;border:1px solid #242427;border-radius:13px;background:#0d0d0f;color:#efeff1;transition:background .18s,border-color .18s}.prompt i{width:6px;height:6px;border-radius:50%;background:#10b981;flex:none;margin-top:8px}.prompt strong,.prompt small{display:block}.prompt strong{font-size:15px;font-weight:550}.prompt small{font-size:13px;color:#9b9ba4;margin-top:4px}.prompt:hover{border-color:#186b51;background:#101512}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #41c79a;outline-offset:3px}
 #chatForm{background:#101012;border:1px solid #303034;box-shadow:0 6px 24px #0005}#chatForm:focus-within{border-color:#38856c}#chatInput{font-size:16px}#mode{color:#96969e}#messages .turn{max-width:90%;padding:16px 20px;border:1px solid #252529;line-height:1.8}#messages .mine{max-width:80%;width:fit-content;margin-left:auto;background:#10b981;color:#051711;border-color:transparent}.mine .caption{color:#103b2b}.turn:not(.mine) .caption::before{content:'秦';display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #326d56;border-radius:100%;margin-right:8px}.turn details p{margin:7px 0;font-size:14px;color:#b8b9be}.waiting{color:#a5aaa6}.ghead{position:sticky;top:-1px;background:#151518;z-index:1;padding:6px 0}.item p{line-height:1.75}.item a{color:#72d4b0}
 @media(max-width:600px){header{height:1rem}#landing{gap:1.5rem;min-height:auto;padding:1.6rem 0 9rem}.prompts{grid-template-columns:1fr;gap:8px}.prompt{padding:12px 15px}.identity h1{margin-top:16px}.identity>div:first-child{width:68px;height:68px}.identity p{font-size:16px}.identity p:nth-of-type(2){font-size:14px}#messages .turn{max-width:96%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</style><style>.interactive-works{margin:12px 0;padding:12px 14px;border:1px solid #37634f;border-radius:10px;background:#13251e}.interactive-works h3{margin:0 0 5px}.interactive-works a,.interactive-entry{color:#96efc4;text-decoration:underline;text-underline-offset:4px}</style></head>
 <body class="min-h-screen bg-[#070708] text-[#E4E4E9] flex flex-col">
 
   <!-- Header placeholder (cleared) -->
@@ -562,10 +562,15 @@ function selectCard(question,cards) {
 }
 const el=id=>document.getElementById(id);
 let active=null,live=false;
-const layout={"portrait": "", "headline": "我是秦伟的数字分身。", "invitation": "想了解我的工作，可以从一个具体问题聊起。", "bio": "从人才寻访、组织搭建到 AI 人事实践，这里收录了我的工作经历与项目交付。", "contact": "", "works": ["人力资源与组织作品集", "AI 应用作品集"], "questions": [["关键岗位怎么招到人？", "制造业招聘 · 团队搭建", "你在麦萌食品做过哪些招聘工作？"], ["人才盘点怎样找到依据？", "项目交付 · 四维评价", "年度人才盘点如何使用交付证据？"], ["从猎头到 AI 人事实践", "职业经历 · 工作职责", "介绍一下你的职业经历"], ["外贸与跨境岗位怎么招？", "宁波猎头实践 · 人才评估", "外贸与跨境人才寻访：你是怎么做的？"]], "projectExtras": {}};
+const layout={"portrait": "", "headline": "我是秦伟的数字分身。", "invitation": "想了解我的工作，可以从一个具体问题聊起。", "bio": "从人才寻访、组织搭建到 AI 人事实践，这里收录了我的工作经历与项目交付。", "contact": "", "works": ["人力资源与组织作品集", "AI 应用作品集"], "questions": [["关键岗位怎么招到人？", "制造业招聘 · 团队搭建", "你在麦萌食品做过哪些招聘工作？"], ["人才盘点怎样找到依据？", "项目交付 · 四维评价", "年度人才盘点如何使用交付证据？"], ["从猎头到 AI 人事实践", "职业经历 · 工作职责", "介绍一下你的职业经历"], ["外贸与跨境岗位怎么招？", "宁波猎头实践 · 人才评估", "外贸与跨境人才寻访：你是怎么做的？"]], "projectExtras": {"招聘与技术人才评估": {"demo": "./works/recruitment.html"}, "AI 辅助外贸招聘评估": {"demo": "./works/recruitment.html"}, "员工全周期任务管理": {"demo": "./works/lifecycle.html"}, "HR OS 人事工作台": {"demo": "./works/lifecycle.html"}, "人事业务资源中心": {"demo": "./works/resources.html"}}};
 const portrait=document.querySelector('.identity>div');if(layout.portrait){const img=document.createElement('img');img.alt='秦伟';img.src=layout.portrait;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';portrait.replaceChildren(img)}
 if(layout.contact){const link=document.createElement('a');link.href=layout.contact;link.textContent='联系秦伟';document.querySelector('.identity').append(link)}
 document.querySelector('.identity h1').textContent=layout.headline;
+const worksLink=make('a','打开交互作品集');
+worksLink.href="./works/index.html";
+worksLink.className='interactive-entry';
+document.querySelector('.identity').append(worksLink);
+
 const resume=document.createElement('a');resume.href='./resume.html';resume.textContent='查看作品集简历';document.querySelector('.identity').append(resume);
 const bio=document.querySelectorAll('.identity p');bio[0].textContent=layout.invitation;bio[1].textContent=layout.bio;
 document.querySelectorAll('.identity a[href="#works"]').forEach((link,i)=>{link.textContent=layout.works[i];link.onclick=e=>{e.preventDefault();openWorks(layout.works[i])}});
@@ -584,6 +589,16 @@ function openWorks(section,filter='全部'){
  summary.append(make('small',c.date||c.group),make('strong',c.title),make('span',c.status));item.append(summary,make('p',c.answer),make('p',c.delivery),make('small','依据 · '+c.source));
  const b=make('button',isCareer?'问这段工作经历':'问项目交付');b.onclick=()=>{g.close();ask(c.title+(isCareer?'：这段经历你负责什么？':'：具体交付了什么？'))};item.append(b);const extra=layout.projectExtras[c.title];if(extra?.demo){const demo=make('a','打开项目演示');demo.href=extra.demo;demo.target='_blank';demo.rel='noopener';item.append(demo)}
  if(c.related){const link=make('button','看相关方法 · '+c.related);link.onclick=()=>{g.close();ask(c.related+'：具体交付了什么？')};item.append(link)}g.append(item)}
+
+ if (!isCareer && section===layout.works[1]) {
+   const panel=make('section','');
+   panel.className='interactive-works';
+   panel.append(make('h3','可直接体验的作品'));
+   const catalog=make('a','查看全部交互作品');
+   catalog.href="./works/index.html";
+   panel.append(catalog);
+   g.insertBefore(panel,nav.nextSibling);
+ }
  if(!g.open)g.showModal();g.scrollTop=0;
 }
 function turn(text,mine){
