@@ -1,5 +1,7 @@
 """Sync public dialogue data and the editable layout into the static pages."""
+import hashlib
 import json
+import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -31,6 +33,19 @@ pages.extend(
     for path in ("docs/avatar/index.html", "docs/avatar/trade/index.html")
     if (repository / path).is_file()
 )
+
+public_resume = repository / "docs/avatar/resume.html"
+resume_version = hashlib.sha256(public_resume.read_bytes()).hexdigest()[:10] if public_resume.is_file() else None
+
+def sync_resume_link(source):
+    if not resume_version:
+        return source
+    return re.sub(
+        r'(id="resumeEntry" href="(?:\./|\.\./)resume\.html)(?:\?v=[^"]+)?(")',
+        lambda match: f"{match[1]}?v={resume_version}{match[2]}",
+        source,
+    )
+
 for page in pages:
     source = page.read_text(encoding="utf-8")
     if page.parent.name != "trade":
@@ -41,10 +56,10 @@ for page in pages:
     source = replace_section(source, "/* dialogue styles */", "/* end dialogue styles */", read("web/chat.css"))
     source = replace_section(source, "// dialogue data", "// end dialogue data", data)
     source = replace_section(source, "// dialogue UI", "// end dialogue UI", read("web/chat.js"))
-    page.write_text(source, encoding="utf-8")
+    page.write_text(sync_resume_link(source), encoding="utf-8")
 
 catalog = repository / "docs/avatar/works/index.html"
 if catalog.is_file():
     source = catalog.read_text(encoding="utf-8")
     source = replace_section(source, "/* paper styles */", "/* end paper styles */", read("layout/paper.css"))
-    catalog.write_text(source, encoding="utf-8")
+    catalog.write_text(sync_resume_link(source), encoding="utf-8")

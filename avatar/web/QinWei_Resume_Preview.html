@@ -58,21 +58,35 @@ time, .note { font-size: 12px; color: var(--muted); }
   .columns { grid-template-columns: 1fr; }
   header { padding: 24px 0 17px; }
 }
-@page { size: A4; margin: 11mm 13mm; }
+@page {
+  size: A4;
+  margin: 11mm 13mm;
+  background-color: #f6f4ef;
+  background-image: linear-gradient(#1a1a1808 1px, transparent 1px), linear-gradient(90deg,#1a1a1808 1px,transparent 1px);
+  background-size: 8mm 8mm;
+}
 @media print {
-  body, .metrics > div, .work { background: white; }
-  body { font-size: 11pt; line-height: 1.5; }
+  body {
+    background: transparent;
+    font: 10pt/1.55 "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   main { width: auto; max-width: none; padding: 0; }
   nav { display: none; }
-  header { padding: 0 0 10px; }
-  h1 { font-size: 34px; }
-  h2 { font-size: 16px; }
-  .role { font-size: 17px; }
+  header { border-top: 1.5pt solid var(--ink); padding: 10px 0 13px; }
+  h1 { font-size: 32pt; }
+  h2 { font-size: 12pt; }
+  h3 { font-size: 10.5pt; }
+  .role { font-size: 13pt; margin: 4px 0 7px; }
+  .location, .contact-details { margin-top: 5px; font-size: 9pt; }
   .metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .metrics dd { font-size: 18pt; }
+  .metrics dt, time, .note { font-size: 8pt; }
   .columns { grid-template-columns: 1fr 1fr; }
   .metrics > div, .work, .job { padding-top: 6px; padding-bottom: 6px; }
-  .job p:not(.position), .work p { font-size: 12px; }
-  section { margin-top: 14px; }
+  .position, .job p:not(.position), .work p, .credentials { font-size: 9pt; }
+  section { margin-top: 13px; }
   h2 { break-after: avoid; }
   header, .metrics, .job, .work { break-inside: avoid; }
 }

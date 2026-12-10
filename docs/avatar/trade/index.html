@@ -60,7 +60,7 @@ header{height:3rem;padding:0}main{width:100%}#landing{min-height:calc(100svh - 9
 </head>
 <body class="dialogue-shell min-h-screen bg-[#070708] text-[#E4E4E9] flex flex-col">
 
-  <header class="legacy-nav"><a href="../">秦伟 · 数字分身</a><a id="resumeEntry" href="../resume.html">个人简历 ↗</a></header>
+  <header class="legacy-nav"><a href="../">秦伟 · 数字分身</a><a id="resumeEntry" href="../resume.html?v=20556e2cbb">个人简历 ↗</a></header>
 
   <!-- Main -->
   <main id="main" class="flex-1 overflow-y-auto flex justify-center w-full px-4 sm:px-6 lg:px-8">
@@ -942,7 +942,14 @@ function make(tag,text,cls){const node=document.createElement(tag);node.textCont
 function workEvidence(evidence){
  const block=make('div','','work-evidence');
  const link=make('a','打开'+evidence.label);
- link.href=new URL(evidence.file,worksLink.href).href;
+ const destination = new URL(evidence.file, worksLink.href);
+ const resume = new URL(el('resumeEntry').href);
+ if(destination.pathname === resume.pathname){
+   resume.hash = destination.hash;
+   link.href = resume.href;
+ }else{
+   link.href = destination.href;
+ }
  link.target='_blank';
  link.rel='noopener';
  block.append(make('strong',evidence.kind),link,make('p',evidence.tryIt));
