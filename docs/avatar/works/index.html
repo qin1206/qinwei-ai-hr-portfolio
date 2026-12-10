@@ -1,3 +1,133 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>秦伟｜交互作品集</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1110;color:#f0f5f2;font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:38px 20px 72px}header{padding:18px 0 20px;border-bottom:1px solid #31423b}h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:18px 0 10px}h2{font-size:21px;margin:28px 0 12px}h3{font-size:17px;margin:0}small{color:#a2beaf;font-size:13px}p{margin:8px 0 15px;color:#bacfc5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:12px}article{display:flex;align-items:flex-start;flex-direction:column;border:1px solid #2e443b;background:#11201a;border-radius:12px;padding:18px}article a{margin-top:auto;background:#153e30;padding:6px 12px;border-radius:6px}a{color:#8aebbd;text-underline-offset:3px}a:focus-visible{outline:2px solid white;outline-offset:3px}
-</style></head><body><main><header><a href="../">← 返回数字分身</a><h1>秦伟的交互作品集</h1><p>选择工具直接体验，请使用示例或脱敏数据。周报可下载编辑后的 HTML。</p></header><section><h2>招聘与人才评估</h2><div class="grid"><article><h3>人事招聘与面试评估工具库 <small>V2</small></h3><p>岗位题库、结构化面试、候选人评估与备份。</p><a href="./recruitment.html">打开作品</a></article></div></section><section><h2>人事流程与制度工具</h2><div class="grid"><article><h3>员工全生命周期工作台 <small>V4.7</small></h3><p>按入职前、入职与试用、在职、离职等阶段浏览制度与业务表单。</p><a href="./lifecycle.html">打开作品</a></article><article><h3>人事业务资源中心 <small>V5.1</small></h3><p>按业务分类查找制度、预览表单、记录填写和管理备份。</p><a href="./resources.html">打开作品</a></article></div></section><section><h2>项目管理与 HRBP</h2><div class="grid"><article><h3>项目管理周报模板 <small></small></h3><p>在同一张周报里呈现项目目标、任务进度、风险和下周计划。</p><a href="./weekly.html">打开作品</a></article><article><h3>HRBP 经营看板 <small>V1.0.2</small></h3><p>查看项目、人员、行动项与周报，并体验文件导入预览。</p><a href="./hrbp.html">打开作品</a></article></div></section></main></body></html>
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>交互作品集 · 秦伟的数字分身</title><meta name="description" content="秦伟的交互作品集：招聘评估、员工全周期、人事资源中心、项目周报与 HRBP 看板。">
+<style>
+:root{
+  --paper:#faf9f6;--paper-2:#f3f1eb;--ink:#16161a;--ink-soft:#3b3934;
+  --muted:#8a8780;--line:#dedbd2;--seal:#c8102e;--gold:#a09a8e;
+  --serif:"Songti SC","Noto Serif SC",STSong,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+button,a{color:inherit;text-decoration:none}
+.fade-in{animation:fadeIn .4s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+::selection{background:rgba(200,16,46,.18)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+.masthead{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:28px 44px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px double var(--ink)}
+.masthead .brand{font-family:var(--serif);font-size:14px;letter-spacing:.42em;color:var(--ink)}
+.masthead .brand b{font-weight:600}
+.masthead .brand i{font-style:normal;color:var(--seal);padding:0 10px;font-family:var(--sans);font-size:13px}
+.masthead .meta{display:flex;gap:28px;font-size:10px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.masthead .meta span:last-child{color:var(--seal)}
+
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:clamp(48px,7vh,80px) 44px 90px}
+.intro{display:flex;align-items:flex-start;gap:26px;margin-bottom:56px}
+.seal{width:58px;height:58px;flex:0 0 58px;border:1px solid var(--seal);border-radius:50%;color:var(--seal);display:grid;place-items:center;font-family:var(--serif);font-size:25px;line-height:1}
+.intro .kicker{font-family:Georgia,serif;font-size:12px;letter-spacing:.22em;color:var(--seal);font-style:italic;margin-bottom:12px}
+.intro h1{font-family:var(--serif);font-size:clamp(32px,4.6vw,50px);font-weight:600;line-height:1.2;letter-spacing:.015em;margin:0 0 12px}
+.intro p{font-family:var(--serif);font-size:16px;color:var(--ink-soft);margin:0;max-width:560px;line-height:1.75}
+.back{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;margin:34px 44px 0;font-size:13px;color:var(--muted);transition:.25s}
+.back:hover{color:var(--seal)}
+.back .ar{font-size:17px;transition:transform .25s}
+.back:hover .ar{transform:translateX(-3px)}
+
+section{margin-bottom:44px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-head .idx{font-family:Georgia,serif;font-style:italic;font-size:14px;color:var(--seal)}
+.sec-head h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:0;letter-spacing:.03em}
+.sec-head::after{content:"";height:1px;background:var(--line);flex:1}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+article{position:relative;display:flex;flex-direction:column;padding:22px 24px;background:rgba(255,255,255,.42);border:1px solid var(--line);border-radius:8px;transition:.28s;overflow:hidden}
+article::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--seal);opacity:0;transition:.28s}
+article:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 34px rgba(27,26,23,.07)}
+article:hover::before{opacity:1}
+article .tag{font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+article h3{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.5;margin:0 0 10px}
+article p{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 20px}
+article .open{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--seal);border-bottom:1px solid var(--seal);padding-bottom:6px;align-self:flex-start;transition:.2s}
+article:hover .open .ar{transform:translate(3px,-3px)}
+article .open .ar{transition:transform .2s}
+.ver{font-family:Georgia,serif;font-size:11px;color:var(--muted);margin-left:6px}
+
+footer{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:26px 44px 40px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+
+@media(max-width:880px){
+  .masthead{padding:20px 24px}.masthead .meta span:not(:last-child){display:none}
+  main{padding:40px 24px 70px}.intro{gap:18px}.seal{width:54px;height:54px;flex-basis:54px;font-size:27px}
+  .back{margin:26px 24px 0}footer{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="masthead">
+  <div class="brand">秦伟 <i>·</i> 数字分身</div>
+  <div class="meta"><span>HR &amp; AI PRACTICE</span><span>SELECTED WORKS</span><span>NINGBO · CN</span></div>
+</div>
+<a class="back" href="../"><span class="ar">←</span> 返回数字分身</a>
+
+<main class="fade-in">
+  <div class="intro">
+    <div class="seal">秦</div>
+    <div>
+      <div class="kicker">Selected Interactive Works</div>
+      <h1>交互作品集</h1>
+      <p>五件可直接上手体验的 HR 与 AI 工具。点开即可使用，建议使用示例或脱敏数据。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="idx">01</span><h2>招聘与人才评估</h2></div>
+    <div class="grid">
+      <article>
+        <div class="tag">Recruitment · Evaluation</div>
+        <h3>人事招聘与面试评估工具库<span class="ver">V2</span></h3>
+        <p>岗位题库、结构化面试、候选人评估与数据备份，一套完整的招聘决策辅助工具。</p>
+        <a class="open" href="recruitment.html">打开作品 <span class="ar">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">02</span><h2>人事流程与制度工具</h2></div>
+    <div class="grid">
+      <article>
+        <div class="tag">Employee Lifecycle</div>
+        <h3>员工全生命周期工作台<span class="ver">V4.7</span></h3>
+        <p>按入职前、入职与试用、在职、离职等阶段浏览制度与业务表单，全流程一目了然。</p>
+        <a class="open" href="lifecycle.html">打开作品 <span class="ar">↗</span></a>
+      </article>
+      <article>
+        <div class="tag">Resource Center</div>
+        <h3>人事业务资源中心<span class="ver">V5.1</span></h3>
+        <p>按业务分类查找制度、预览表单，记录填写情况并管理备份。</p>
+        <a class="open" href="resources.html">打开作品 <span class="ar">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">03</span><h2>项目管理与 HRBP</h2></div>
+    <div class="grid">
+      <article>
+        <div class="tag">Project Management</div>
+        <h3>项目管理周报模板</h3>
+        <p>在同一张周报里呈现项目目标、任务进度、风险与下周计划，可直接下载编辑。</p>
+        <a class="open" href="weekly.html">打开作品 <span class="ar">↗</span></a>
+      </article>
+      <article>
+        <div class="tag">HRBP Dashboard</div>
+        <h3>HRBP 经营看板<span class="ver">V1.0.2</span></h3>
+        <p>查看项目、人员、行动项与周报，并体验文件导入预览的一体化看板。</p>
+        <a class="open" href="hrbp.html">打开作品 <span class="ar">↗</span></a>
+      </article>
+    </div>
+  </section>
+
+  <footer>秦伟 · 数字分身 · 交互作品集　|　建议使用示例或脱敏数据体验</footer>
+</main>
+</body></html>
