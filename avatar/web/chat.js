@@ -30,7 +30,7 @@ async function resetChat() {
   el('landing').classList.remove('hidden');
   el('chat').classList.add('hidden');
   el('chatInput').value = '';
-  el('chatInput').focus();
+  el('main').scrollTop = 0;
   if (!canUseModel || modelUnavailable) return;
   const controller = new AbortController();
   active = controller;
@@ -45,7 +45,6 @@ async function resetChat() {
     } finally {
       active = null;
       busy(false);
-      el('chatInput').focus();
     }
   } else if (active === controller) {
     active = null;
@@ -53,6 +52,38 @@ async function resetChat() {
 }
 
 let modelUnavailable = false;
+function turn(text, mine) {
+  const box = make('section', '', mine ? 'turn mine' : 'turn');
+  const body = make('div', text);
+  box.append(make('div', mine ? '访客' : '秦伟 · AI 数字分身', 'caption'), body);
+  el('messages').append(box);
+  return body;
+}
+
+function busy(value) {
+  el('stopBtn').classList.toggle('hidden', !value);
+  el('sendBtn').classList.toggle('hidden', value);
+  el('chatInput').disabled = value;
+  el('resetBtn').disabled = value;
+}
+
+function showLatestReply(reply) {
+  requestAnimationFrame(() => {
+    const main = el('main');
+    if (!main.contains(reply)) return;
+    const answer = reply.parentElement.getBoundingClientRect();
+    const question = reply.parentElement.previousElementSibling.getBoundingClientRect();
+    const viewport = main.getBoundingClientRect();
+    const inset = 16;
+    // Read a long answer from its opening. Keep both messages visible
+    // whenever the full exchange fits in the chat viewport.
+    const advance = answer.bottom - question.top > main.clientHeight - 2 * inset
+      ? answer.top - viewport.top - inset
+      : Math.max(answer.bottom - viewport.bottom + inset, Math.min(0, question.top - viewport.top - inset));
+    main.scrollTop += advance;
+  });
+}
+
 function renderReply(out, result) {
   out.replaceChildren();
   const replies = result.replies || [];
@@ -131,6 +162,8 @@ async function streamModel(question, out, controller) {
 async function ask(question) {
   question = question.trim().slice(0, 2000);
   if (!question || active) return;
+  const input = el('chatInput');
+  const restoreFocus = document.activeElement === input;
   const local = dialogue.answer(question, previous);
   el('landing').classList.add('hidden');
   el('chat').classList.remove('hidden');
@@ -146,6 +179,7 @@ async function ask(question) {
     if (useModel) {
       busy(true);
       out.textContent = '正在查询公开资料…';
+      showLatestReply(out);
       await streamModel(question, out, controller);
     } else {
       renderReply(out, local);
@@ -159,7 +193,7 @@ async function ask(question) {
   } finally {
     active = null;
     busy(false);
-    out.scrollIntoView({ block: 'nearest' });
-    el('chatInput').focus({ preventScroll: true });
+    if (restoreFocus) input.focus({ preventScroll: true });
+    showLatestReply(out);
   }
 }

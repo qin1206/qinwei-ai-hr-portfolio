@@ -3,60 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>秦伟｜人力资源管理与 AI 应用</title>
+<title>秦伟的个人简历 · 人力资源管理</title>
+<meta name="description" content="秦伟的公开简历、职业经历和 AI 人事实践作品。">
 <style>
-:root{--ink:#142820;--sub:#3e554c;--line:#cbd9d2;--accent:#05694f;--paper:#f7fbf8}*{box-sizing:border-box}body{margin:0;background:#e8f0eb;color:var(--ink);font:15px/1.65 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}main{max-width:900px;margin:28px auto;background:var(--paper);box-shadow:0 22px 65px #1b38231a}header{background:#10271f;color:white;padding:36px 46px 32px;border-bottom:5px solid #55c99e}.top{display:flex;justify-content:space-between;gap:20px;align-items:start}h1,h2,h3,p{margin:0}h1{font-size:49px;line-height:1.15;letter-spacing:.09em}h2{font-size:20px;line-height:1.3}h3{font-size:15px;line-height:1.45}.subtitle{font-size:21px;margin:8px 0 10px;color:#b7fae1;font-weight:650}.intro{color:#e3f4eb;max-width:670px}.avatar{color:#c8ffea;border:1px solid #587c6d;padding:6px 12px;border-radius:6px;flex:none;text-decoration:none;font-size:13px}.avatar:hover,.avatar:focus-visible{background:#1e4737}.meta{margin-top:14px;color:#b5d0c1;font-size:13px}.content{padding:25px 46px 30px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding-bottom:17px;gap:15px}.metrics strong{display:block;color:var(--accent);font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}.metrics span{color:var(--sub);font-size:13px}.section{margin-top:23px}.section h2{padding-bottom:8px;border-bottom:1px solid var(--line)}.job{padding:12px 0;border-bottom:1px solid var(--line)}.job:last-child{border-bottom:0;padding-bottom:0}.jobline{display:flex;gap:12px;justify-content:space-between;align-items:baseline}.jobline time{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}.role{color:var(--accent);font-size:13px;font-weight:650;margin:2px 0}.job p:not(.role),.work p{color:var(--sub);font-size:14px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}.work{margin-top:11px}.work h3{margin-bottom:3px}.education{margin-top:17px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}.education b{color:var(--ink);margin-right:9px}
-@media(max-width:620px){main{margin:0}.content,header{padding-left:20px;padding-right:20px}.jobline{flex-wrap:wrap;gap:2px 12px}.columns{grid-template-columns:1fr;gap:0}.metrics strong{font-size:23px}h1{font-size:39px}.subtitle{font-size:18px}.top{align-items:center}}
-@page{size:A4;margin:0}
-@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{margin:0;box-shadow:none;max-width:none}header{padding:28px 36px 23px}.content{padding:19px 36px 23px}.section{margin-top:17px}.job{padding:9px 0}}
+:root { color-scheme: light; --ink:#1a1a18; --paper:#f6f4ef; --line:#d9d5cc; --accent:#a43227; --muted:#635f56; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image: linear-gradient(#1a1a1808 1px, transparent 1px), linear-gradient(90deg,#1a1a1808 1px,transparent 1px);
+  background-size: 34px 34px;
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+main { width: min(100% - 2 * clamp(16px, 4.8vw, 48px), 904px); margin-inline: auto; padding-bottom: 42px; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 2px solid var(--ink); padding: 20px 0 14px; }
+nav a, .print { text-decoration: none; font-size: 13px; font-weight: 700; }
+.print { background: var(--ink); color: #fff; border: 0; padding: 6px 11px; cursor: pointer; }
+.print:hover { background: var(--accent); }
+header { padding: 32px 0 22px; }
+h1,h2,h3,p { margin: 0; }
+h1 { font-size: clamp(40px, 8vw, 66px); line-height: 1.08; letter-spacing: -.03em; }
+.role { margin: 8px 0; font-size: clamp(17px, 3vw, 22px); color: var(--accent); font-weight: 750; }
+.profile { color: var(--muted); max-width: 690px; }
+.location { margin-top: 8px; font-size: 13px; font-weight: 650; }
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); margin: 0; }
+.metrics > div { display: flex; flex-direction: column-reverse; justify-content: center; padding: 10px 13px; background: #fffdfa; }
+.metrics dt { color: var(--muted); font-size: 12px; }
+.metrics dd { margin: 0; font-size: clamp(21px, 4vw, 29px); line-height: 1.3; font-weight: 800; font-variant-numeric: tabular-nums; }
+section { margin-top: 22px; }
+h2 { font-size: 20px; line-height: 1.4; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+h3 { font-size: 15px; line-height: 1.45; }
+.job { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.job:last-child { border-bottom: 0; padding-bottom: 0; }
+.jobline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+time, .note { font-size: 12px; color: var(--muted); }
+.position { color: var(--accent); font-size: 13px; font-weight: 700; margin: 2px 0 4px; }
+.job p:not(.position), .work p { font-size: 14px; color: var(--muted); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 10px; }
+.work { padding: 10px 12px; background: #fffdfa; }
+.work h3 a { text-decoration-thickness: 1px; }
+.work p { margin-top: 3px; }
+.credentials { margin-top: 8px; }
+.note { margin-top: 7px; }
+@media(max-width: 660px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .columns { grid-template-columns: 1fr; }
+  header { padding: 24px 0 17px; }
+}
+@page { size: A4; margin: 11mm 13mm; }
+@media print {
+  body, .metrics > div, .work { background: white; }
+  body { font-size: 11pt; line-height: 1.5; }
+  main { width: auto; max-width: none; padding: 0; }
+  nav { display: none; }
+  header { padding: 0 0 10px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 16px; }
+  .role { font-size: 17px; }
+  .metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .columns { grid-template-columns: 1fr 1fr; }
+  .metrics > div, .work, .job { padding-top: 6px; padding-bottom: 6px; }
+  .job p:not(.position), .work p { font-size: 12px; }
+  section { margin-top: 14px; }
+  h2 { break-after: avoid; }
+  header, .metrics, .job, .work { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
 <main>
-<header>
- <div class="top"><h1>秦伟</h1><a class="avatar" href="./">体验数字分身</a></div>
- <p class="subtitle">人力资源管理 · 组织建设 · AI 应用</p>
- <p class="intro">近十年人力资源与人才服务经验。做猎头时主要服务外贸和跨境电商企业，之后负责组织搭建和制造业人力资源管理。擅长把业务目标转成岗位要求，用招聘、绩效和团队管理支持交付。</p>
- <p class="meta">浙江宁波 · 关注人力资源管理岗位与 AI 工具合作</p>
-</header>
-<div class="content">
- <div class="metrics">
-  <div><strong>35 天</strong><span>麦萌食品新业务部门满编</span></div>
-  <div><strong>12 类</strong><span>麦萌食品关键岗位招聘</span></div>
-  <div><strong>7 → 42 人</strong><span>和合资产宁波营销团队扩编</span></div>
- </div>
- <section class="section">
- <h2>职业经历</h2>
- <article class="job">
-  <div class="jobline"><h3>宁波麦萌食品科技有限公司</h3><time>2025.01—2026.08</time></div>
-  <p class="role">人力资源经理 / 主管 · 200 人以上制造企业</p>
-  <p>统筹招聘、薪酬绩效、培训、员工关系及制度流程，支持 3 个新部门组建。优化销售和技术岗位浮动奖金与考核机制，员工薪酬满意度由 70 分提升至 85 分。</p>
- </article>
- <article class="job">
-  <div class="jobline"><h3>和合资产管理（上海）有限公司</h3><time>2021.01—2024.10</time></div>
-  <p class="role">人力资源经理 / 主管 · 组织和团队建设</p>
-  <p>负责组织架构、部门职能、编制和关键岗位配置，搭建 1+3 人事团队。支持宁波营销团队由 7 人扩至 42 人，同期团队业绩增长 210%。</p>
- </article>
- <article class="job">
-  <div class="jobline"><h3>宁波东方人力资源服务有限公司</h3><time>2017.02—2021.01</time></div>
-  <p class="role">猎头顾问 · 外贸与跨境电商人才服务</p>
-  <p>负责需求澄清、岗位画像、人才寻访、评估推荐、面试协调和录用谈判。年回款 65 万元，事业部业务积分连续三年稳定前三。</p>
- </article>
- </section>
- <div class="columns">
- <section class="section">
-  <h2>AI 人事作品</h2>
-  <article class="work"><h3>招聘与面试评估工具</h3><p>整理岗位题库、面试记录和候选人项目核验要点，支持结构化推荐。</p></article>
-  <article class="work"><h3>人才盘点与人事工具原型</h3><p>用交付证据支持四维评价、人才地图和行动计划，并按业务场景整理制度与表单。</p></article>
- </section>
- <section class="section">
-  <h2>外贸与跨境合作方案</h2>
-  <article class="work"><h3>外贸岗位评估</h3><p>以询盘判断、报价推进和客户跟进为线索，设计可追问、可核验的面试问题。</p></article>
-  <article class="work"><h3>订单协同与运营周报</h3><p>用脱敏样本演示从订单到出货的节点跟进，以及跨境运营数据如何汇成每周待办。</p></article>
- </section>
- </div>
- <p class="education"><b>教育与资格</b>宁波大学 · 行政管理本科（专升本） · 人力资源管理师（二级）</p>
-</div>
+  <nav aria-label="简历操作">
+    <a href="./">← 返回数字分身</a>
+    <button class="print" type="button" onclick="window.print()">打印 / 保存 PDF</button>
+  </nav>
+  <header>
+    <h1>秦伟</h1>
+    <p class="role">人力资源管理 · 组织建设 · AI 人事实践</p>
+    <p class="profile">近 10 年人力资源与人才服务经验。做猎头时主要服务外贸与跨境电商企业，之后负责组织搭建和制造业人力资源全模块管理。持续把 AI 用到面试评估、人才盘点和日常人事工作流中。</p>
+    <p class="location">浙江宁波 · 关注人力资源管理岗位与 AI 工具合作</p>
+  </header>
+  <dl class="metrics" aria-label="代表性成果">
+    <div><dt>宁波营销团队规模</dt><dd>7 → 42 人</dd></div>
+    <div><dt>同期团队业绩增长</dt><dd>210%</dd></div>
+    <div><dt>新业务部门满编</dt><dd>35 天</dd></div>
+    <div><dt>节约补偿金成本</dt><dd>21 万元</dd></div>
+  </dl>
+  <section aria-labelledby="experience">
+    <h2 id="experience">职业经历</h2>
+    <article class="job">
+      <div class="jobline"><h3>宁波麦萌食品科技有限公司</h3><time>2025.01—2026.08</time></div>
+      <p class="position">人力资源经理 / 主管 · 200 人以上制造企业</p>
+      <p>统筹招聘、薪酬绩效、培训、员工关系、制度流程及人力成本。完成 12 类关键岗位招聘，支持 3 个新部门组建，新业务部门 35 天满编，关键岗位招聘交付率 100%。</p>
+      <p>内部推荐占比 30%，推荐到岗员工 3 个月留存率 100%，内部晋升率 60%。处理劳动争议及人员优化 30 余起，节约补偿金成本 21 万元，员工薪酬满意度由 70 分提升至 85 分。</p>
+    </article>
+    <article class="job">
+      <div class="jobline"><h3>和合资产管理（上海）有限公司</h3><time>2021.01—2024.10</time></div>
+      <p class="position">人力资源经理 / 主管 · 组织和团队建设</p>
+      <p>按业务需求规划组织架构、部门职能、岗位设置与编制，带领 1+3 人事团队开展年度招聘。支持宁波营销团队由 7 人扩至 42 人，同期业务团队业绩增长 210%。</p>
+    </article>
+    <article class="job">
+      <div class="jobline"><h3>宁波东方人力资源服务有限公司</h3><time>2017.02—2021.01</time></div>
+      <p class="position">猎头顾问 · 外贸与跨境电商人才服务</p>
+      <p>负责需求沟通、岗位画像、人才寻访、候选人评估与推荐、面试协调及录用谈判。年回款 65 万元，事业部业务积分连续三年位列前三。</p>
+    </article>
+  </section>
+  <section aria-labelledby="projects">
+    <h2 id="projects">AI 人事实践</h2>
+    <div class="columns">
+      <article class="work"><h3><a href="./works/recruitment.html">招聘与面试评估</a></h3><p>整理岗位题库、结构化追问、候选人项目核验要点及终试推荐材料。</p></article>
+      <article class="work"><h3><a href="./works/resources.html">人事制度与表单</a></h3><p>按招聘、试用、绩效和员工关系等场景整理制度与表单，提供分类检索、预览和编辑。</p></article>
+      <article class="work"><h3><a href="./works/lifecycle.html">员工全生命周期工作台</a></h3><p>梳理入职、试用、在职和离职环节的责任人、表单与交付要求。</p></article>
+      <article class="work"><h3><a href="./works/weekly.html">项目管理周报</a></h3><p>整理进度、风险、责任人和下一步行动，展现从记录到跟进的工作流。</p></article>
+    </div>
+  </section>
+  <section aria-labelledby="education">
+    <h2 id="education">教育与资格</h2>
+    <p class="credentials">宁波大学 · 行政管理本科（专升本） · 2014—2017</p>
+    <p class="note">人力资源管理师（二级） · 基金从业资格证 · 期货从业资格证</p>
+  </section>
 </main>
 </body>
 </html>

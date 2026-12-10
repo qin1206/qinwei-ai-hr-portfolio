@@ -9,3 +9,23 @@
   font-size: 12px; line-height: 1.55; text-align: left;
 }
 .reply-choice:hover, .reply-choice:focus-visible { color: var(--seal, #68d5b0); }
+
+/* Keep the composer outside the scrolling region on every chat entry. */
+body.dialogue-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.dialogue-shell #main {
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  overscroll-behavior-y: contain;
+}
+.dialogue-shell #composer { position: static; }
