@@ -29,6 +29,11 @@ h1 { font-size: clamp(40px, 8vw, 66px); line-height: 1.08; letter-spacing: -.03e
 .role { margin: 8px 0; font-size: clamp(17px, 3vw, 22px); color: var(--accent); font-weight: 750; }
 .profile { color: var(--muted); max-width: 690px; }
 .location { margin-top: 8px; font-size: 13px; font-weight: 650; }
+.contact-details {
+  display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px;
+  font-size: 13px; color: var(--muted); font-style: normal;
+}
+.contact-details a { color: var(--accent); font-weight: 650; overflow-wrap: anywhere; }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); margin: 0; }
 .metrics > div { display: flex; flex-direction: column-reverse; justify-content: center; padding: 10px 13px; background: #fffdfa; }
 .metrics dt { color: var(--muted); font-size: 12px; }
@@ -84,6 +89,10 @@ time, .note { font-size: 12px; color: var(--muted); }
     <p class="role">人力资源管理 · 组织建设 · AI 人事实践</p>
     <p class="profile">近 10 年人力资源与人才服务经验。做猎头时主要服务外贸与跨境电商企业，之后负责组织搭建和制造业人力资源全模块管理。持续把 AI 用到面试评估、人才盘点和日常人事工作流中。</p>
     <p class="location">浙江宁波 · 关注人力资源管理岗位与 AI 工具合作</p>
+    <address id="contact" class="contact-details" aria-label="联系方式">
+      <span>手机 <a href="tel:+8615251693101">15251693101</a></span>
+      <span>QQ 邮箱 <a href="mailto:694571728@qq.com">694571728@qq.com</a></span>
+    </address>
   </header>
   <dl class="metrics" aria-label="代表性成果">
     <div><dt>宁波营销团队规模</dt><dd>7 → 42 人</dd></div>
@@ -96,7 +105,7 @@ time, .note { font-size: 12px; color: var(--muted); }
     <article class="job">
       <div class="jobline"><h3>易哈佛</h3><time datetime="2026-09">2026.09 入职 · 已离职</time></div>
       <p class="position">公司人事组织管理 · 兼研发中心业务伙伴</p>
-      <p>在约 30 人的互联网企业负责人事组织管理，推进招聘、岗位职责、试用期、绩效奖惩和新人培训。主持研发技术及产品运营周会，跟进任务进展、会议纪要与问题改进，并整理岗位题库、面试评价和候选人推荐材料。</p>
+      <p>在自研品牌的 C 端互联网企业负责人事组织管理，推进招聘、岗位职责、试用期、绩效奖惩和新人培训。主持研发技术及产品运营周会，跟进任务进展、会议纪要与问题改进，并整理岗位题库、面试评价和候选人推荐材料。</p>
     </article>
     <article class="job">
       <div class="jobline"><h3>宁波麦萌食品科技有限公司</h3><time>2025.01—2026.08</time></div>
