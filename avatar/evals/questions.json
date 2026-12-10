@@ -1,225 +1,968 @@
 [
   {
-    "question": "身份与方向",
-    "topic": "身份与方向",
-    "expected": "我叫秦伟"
+    "question": "你是谁？你的职业定位是什么？",
+    "topic": "你是谁？你的职业定位是什么",
+    "expected": "我是秦伟"
   },
   {
-    "question": "职业经历",
-    "topic": "职业经历",
-    "expected": "我从猎头"
+    "question": "请介绍一下你的职业经历。",
+    "topic": "请介绍一下你的职业经历",
+    "expected": "如果要从"
   },
   {
-    "question": "教育与资格",
-    "topic": "教育与资格",
-    "expected": "我在宁波"
+    "question": "你的学历、专业和资格证书有哪些？",
+    "topic": "你的学历、专业和资格证书有哪些",
+    "expected": "学历这块"
   },
   {
-    "question": "宁波麦萌食品科技有限公司",
-    "topic": "宁波麦萌食品科技有限公司",
-    "expected": "我在一家"
+    "question": "你在制造业企业负责人力资源，主要做出了哪些成果？",
+    "topic": "你在制造业企业负责人力资源，主要做出了哪些成果",
+    "expected": "在制造业"
   },
   {
-    "question": "和合资产管理（上海）有限公司",
-    "topic": "和合资产管理（上海）有限公司",
-    "expected": "我负责组"
+    "question": "你在资产管理公司负责人力资源，团队是怎么扩编的？",
+    "topic": "你在资产管理公司负责人力资源，团队是怎么扩编的",
+    "expected": "那段时间"
   },
   {
-    "question": "宁波东方人力资源服务有限公司",
-    "topic": "宁波东方人力资源服务有限公司",
-    "expected": "我在宁波"
+    "question": "你做猎头的时候，做过哪些项目？",
+    "topic": "你做猎头的时候，做过哪些项目",
+    "expected": "做猎头那"
   },
   {
-    "question": "招聘与技术人才评估",
-    "topic": "招聘与技术人才评估",
-    "expected": "我先按岗"
+    "question": "你是怎么做结构化面试和技术人才评估的？",
+    "topic": "你是怎么做结构化面试和技术人才评估的",
+    "expected": "我的习惯"
   },
   {
-    "question": "组织与岗位责任",
-    "topic": "组织与岗位责任",
-    "expected": "我把组织"
+    "question": "你如何设置组织架构和岗位职责？",
+    "topic": "你如何设置组织架构和岗位职责",
+    "expected": "我一般是"
   },
   {
-    "question": "新员工入职培训",
-    "topic": "新员工入职培训",
-    "expected": "统一入职"
+    "question": "你是怎么做新员工入职培训的？",
+    "topic": "你是怎么做新员工入职培训的",
+    "expected": "带新人我"
   },
   {
-    "question": "试用期目标与转正",
-    "topic": "试用期目标与转正",
-    "expected": "跟进新人"
+    "question": "你怎么设计试用期目标和转正评估？",
+    "topic": "你怎么设计试用期目标和转正评估",
+    "expected": "我一直主"
   },
   {
-    "question": "绩效初审与面谈",
-    "topic": "绩效初审与面谈",
-    "expected": "绩效初审"
+    "question": "你做过哪些绩效初审与面谈？",
+    "topic": "你做过哪些绩效初审与面谈",
+    "expected": "我看绩效"
   },
   {
-    "question": "加薪与主动激励",
-    "topic": "加薪与主动激励",
-    "expected": "处理加薪"
+    "question": "你做过加薪和主动激励吗？",
+    "topic": "你做过加薪和主动激励吗",
+    "expected": "遇到加薪"
   },
   {
-    "question": "员工关系与风险跟进",
-    "topic": "员工关系与风险跟进",
-    "expected": "员工关系"
+    "question": "你如何处理员工关系和风险？",
+    "topic": "你如何处理员工关系和风险",
+    "expected": "处理员工"
   },
   {
-    "question": "错误纠正与机制改进",
-    "topic": "错误纠正与机制改进",
-    "expected": "一份复盘"
+    "question": "你怎么做错误纠正和机制改进？",
+    "topic": "你怎么做错误纠正和机制改进",
+    "expected": "出错之后"
   },
   {
-    "question": "年度人才盘点",
-    "topic": "年度人才盘点",
-    "expected": "历史周报"
+    "question": "你做过怎样的人才盘点？",
+    "topic": "你做过怎样的人才盘点",
+    "expected": "我设计过"
   },
   {
-    "question": "HR OS 人事工作台",
-    "topic": "HR OS 人事工作台",
-    "expected": "我想让人"
+    "question": "HR OS 人事工作台做到了什么程度？",
+    "topic": "HR OS 人事工作台做到了什么程度",
+    "expected": "HR O"
   },
   {
-    "question": "人事业务资源中心",
-    "topic": "人事业务资源中心",
-    "expected": "制度和表"
+    "question": "你的人事业务资源中心可以做什么？",
+    "topic": "你的人事业务资源中心可以做什么",
+    "expected": "人事制度"
   },
   {
-    "question": "员工全周期任务管理",
-    "topic": "员工全周期任务管理",
-    "expected": "我把常用"
+    "question": "你如何管理员工的入职、转岗和离职？",
+    "topic": "你如何管理员工的入职、转岗和离职",
+    "expected": "我习惯按"
   },
   {
-    "question": "医护职业发展 AI 助手",
-    "topic": "医护职业发展 AI 助手",
-    "expected": "医护用户"
+    "question": "医护职业发展 AI 助手是什么项目？",
+    "topic": "医护职业发展 AI 助手是什么项目",
+    "expected": "这个是我"
   },
   {
-    "question": "阶段述职与项目治理",
-    "topic": "阶段述职与项目治理",
-    "expected": "汇报时我"
+    "question": "你怎么做阶段述职和项目治理？",
+    "topic": "你怎么做阶段述职和项目治理",
+    "expected": "我汇报的"
   },
   {
-    "question": "专项任务立项与验收",
-    "topic": "专项任务立项与验收",
-    "expected": "遇到跨部"
+    "question": "你如何给专项任务立项和验收？",
+    "topic": "你如何给专项任务立项和验收",
+    "expected": "做专项任"
   },
   {
-    "question": "主管离职与交接",
-    "topic": "主管离职与交接",
-    "expected": "主管离开"
+    "question": "主管离职时怎么交接？",
+    "topic": "主管离职时怎么交接",
+    "expected": "主管离职"
   },
   {
-    "question": "AI 工具与合作",
-    "topic": "AI 工具与合作",
-    "expected": "如果你有"
+    "question": "你可以合作做哪些 AI 工具？",
+    "topic": "你可以合作做哪些 AI 工具",
+    "expected": "AI招聘"
   },
   {
-    "question": "职业选择",
-    "topic": "职业选择",
-    "expected": "我关注既"
+    "question": "你想往什么方向发展？",
+    "topic": "你想往什么方向发展",
+    "expected": "现阶段我"
   },
   {
-    "question": "实际效果",
-    "topic": "实际效果",
-    "expected": "目前这份"
+    "question": "这些项目有什么可核实的效果？",
+    "topic": "这些项目有什么可核实的效果",
+    "expected": "能列出来"
   },
   {
-    "question": "个人离职原因",
-    "topic": "个人离职原因",
-    "expected": "关于上一"
+    "question": "你为什么离职？",
+    "topic": "你为什么离职",
+    "expected": "离职的具"
   },
   {
-    "question": "外贸与跨境人才寻访",
-    "topic": "外贸与跨境人才寻访",
-    "expected": "我先和用"
+    "question": "你做过哪些外贸与跨境人才寻访？",
+    "topic": "你做过哪些外贸与跨境人才寻访",
+    "expected": "做猎头那"
   },
   {
-    "question": "AI 辅助外贸招聘评估",
-    "topic": "AI 辅助外贸招聘评估",
-    "expected": "这是一套"
+    "question": "你会怎么做外贸或跨境岗位的 AI 辅助招聘评估？",
+    "topic": "你会怎么做外贸或跨境岗位的 AI 辅助招聘评估",
+    "expected": "外贸业务"
   },
   {
-    "question": "工贸一体订单协同看板",
-    "topic": "工贸一体订单协同看板",
-    "expected": "这是一套"
+    "question": "工贸一体订单协同看板做到哪一步了？",
+    "topic": "工贸一体订单协同看板做到哪一步了",
+    "expected": "这是一个"
   },
   {
-    "question": "跨境运营周报助手",
-    "topic": "跨境运营周报助手",
-    "expected": "这套方案"
+    "question": "跨境运营周报助手做到了什么程度？",
+    "topic": "跨境运营周报助手做到了什么程度",
+    "expected": "这是一个"
   },
   {
-    "question": "求职与合作",
-    "topic": "求职与合作",
-    "expected": "我的求职"
+    "question": "你在宁波找什么岗位，接受哪些合作？",
+    "topic": "你在宁波找什么岗位，接受哪些合作",
+    "expected": "我目前主"
   },
   {
-    "question": "需本人确认",
-    "topic": "需本人确认",
-    "expected": "这项信息"
+    "question": "你的项目周报怎么做？",
+    "topic": "你的项目周报怎么做",
+    "expected": "我的项目"
+  },
+  {
+    "question": "HRBP 经营看板有哪些实际功能？",
+    "topic": "HRBP 经营看板有哪些实际功能",
+    "expected": "HRBP"
+  },
+  {
+    "question": "你的交互作品有哪些？",
+    "topic": "你的交互作品有哪些",
+    "expected": "我公开的"
+  },
+  {
+    "question": "哪些问题需要本人确认？",
+    "topic": "哪些问题需要本人确认",
+    "expected": "像个人隐"
   },
   {
     "question": "研发看板为什么改了用途？",
-    "topic": null,
-    "expected": ""
+    "topic": "研发看板为什么改了用途",
+    "expected": "这个问题"
   },
   {
-    "question": "介绍一下你的职业经历",
-    "topic": "职业经历",
-    "expected": "猎头"
+    "question": "用一句话介绍自己？",
+    "topic": "用一句话介绍自己",
+    "expected": "我是做企"
   },
   {
-    "question": "外贸招聘怎么做",
-    "topic": "外贸与跨境人才寻访",
-    "expected": "岗位"
+    "question": "你最擅长解决什么问题？",
+    "topic": "你最擅长解决什么问题",
+    "expected": "我比较擅"
   },
   {
-    "question": "怎么做结构化面试",
-    "topic": "招聘与技术人才评估",
-    "expected": "我先按岗",
+    "question": "你为什么从猎头转企业人事？",
+    "topic": "你为什么从猎头转企业人事",
+    "expected": "我的职业"
+  },
+  {
+    "question": "你更偏战略还是执行？",
+    "topic": "你更偏战略还是执行",
+    "expected": "我更愿意"
+  },
+  {
+    "question": "你了解哪些行业？",
+    "topic": "你了解哪些行业",
+    "expected": "我的履历"
+  },
+  {
+    "question": "你现在在哪个城市？",
+    "topic": "你现在在哪个城市",
+    "expected": "我一直在"
+  },
+  {
+    "question": "你是否接受异地工作？",
+    "topic": "你是否接受异地工作",
+    "expected": "目前我还"
+  },
+  {
+    "question": "你期望多少薪资？",
+    "topic": "你期望多少薪资",
+    "expected": "薪酬这个"
+  },
+  {
+    "question": "什么时候可以入职？",
+    "topic": "什么时候可以入职",
+    "expected": "具体到岗"
+  },
+  {
+    "question": "你的英语水平如何？",
+    "topic": "你的英语水平如何",
+    "expected": "具体的语"
+  },
+  {
+    "question": "35天满编是怎么理解的？",
+    "topic": "35天满编是怎么理解的",
+    "expected": "这是我在"
+  },
+  {
+    "question": "12类关键岗位是哪些？",
+    "topic": "12类关键岗位是哪些",
+    "expected": "我确实完"
+  },
+  {
+    "question": "内部推荐如何做到30%？",
+    "topic": "内部推荐如何做到30%",
+    "expected": "内部推荐"
+  },
+  {
+    "question": "推荐员工留存率是多少？",
+    "topic": "推荐员工留存率是多少",
+    "expected": "在制造业"
+  },
+  {
+    "question": "内部晋升率60%是什么意思？",
+    "topic": "内部晋升率60%是什么意思",
+    "expected": "这是一个"
+  },
+  {
+    "question": "21万元是如何节省的？",
+    "topic": "21万元是如何节省的",
+    "expected": "通过劳动"
+  },
+  {
+    "question": "你是否有劳动仲裁处理经验？",
+    "topic": "你是否有劳动仲裁处理经验",
+    "expected": "在制造业"
+  },
+  {
+    "question": "7人到42人都是你招的吗？",
+    "topic": "7人到42人都是你招的吗",
+    "expected": "这是宁波"
+  },
+  {
+    "question": "210%业绩增长是你的个人业绩吗？",
+    "topic": "210%业绩增长是你的个人业绩吗",
+    "expected": "不是的，"
+  },
+  {
+    "question": "你管理过多少人的人事团队？",
+    "topic": "你管理过多少人的人事团队",
+    "expected": "在资产管"
+  },
+  {
+    "question": "如何制定年度招聘计划？",
+    "topic": "如何制定年度招聘计划",
+    "expected": "我会先确"
+  },
+  {
+    "question": "如何判断岗位需求是否合理？",
+    "topic": "如何判断岗位需求是否合理",
+    "expected": "先核对业"
+  },
+  {
+    "question": "如何做岗位画像？",
+    "topic": "如何做岗位画像",
+    "expected": "我会从业"
+  },
+  {
+    "question": "如何提高招聘效率？",
+    "topic": "如何提高招聘效率",
+    "expected": "渠道我会"
+  },
+  {
+    "question": "如何招聘难招岗位？",
+    "topic": "如何招聘难招岗位",
+    "expected": "遇到难招"
+  },
+  {
+    "question": "如何判断候选人是否夸大经历？",
+    "topic": "如何判断候选人是否夸大经历",
+    "expected": "我会追问"
+  },
+  {
+    "question": "如何评估管理者？",
+    "topic": "如何评估管理者",
+    "expected": "评估管理"
+  },
+  {
+    "question": "如何做背调？",
+    "topic": "如何做背调",
+    "expected": "背调我会"
+  },
+  {
+    "question": "候选人拒绝Offer怎么办？",
+    "topic": "候选人拒绝Offer怎么办",
+    "expected": "候选人拒"
+  },
+  {
+    "question": "如何评价招聘质量？",
+    "topic": "如何评价招聘质量",
+    "expected": "评价招聘"
+  },
+  {
+    "question": "如何选择招聘渠道？",
+    "topic": "如何选择招聘渠道",
+    "expected": "渠道选择"
+  },
+  {
+    "question": "如何管理猎头供应商？",
+    "topic": "如何管理猎头供应商",
+    "expected": "管猎头供"
+  },
+  {
+    "question": "如何控制招聘成本？",
+    "topic": "如何控制招聘成本",
+    "expected": "控制招聘"
+  },
+  {
+    "question": "如何招聘AI人才？",
+    "topic": "如何招聘AI人才",
+    "expected": "招AI人"
+  },
+  {
+    "question": "如何减少面试偏见？",
+    "topic": "如何减少面试偏见",
+    "expected": "减少面试"
+  },
+  {
+    "question": "如何设计绩效指标？",
+    "topic": "如何设计绩效指标",
+    "expected": "设计绩效"
+  },
+  {
+    "question": "KPI和OKR如何选择？",
+    "topic": "KPI和OKR如何选择",
+    "expected": "KPI和"
+  },
+  {
+    "question": "员工绩效差怎么办？",
+    "topic": "员工绩效差怎么办",
+    "expected": "员工绩效"
+  },
+  {
+    "question": "如何避免绩效流于形式？",
+    "topic": "如何避免绩效流于形式",
+    "expected": "要避免绩"
+  },
+  {
+    "question": "如何处理绩效申诉？",
+    "topic": "如何处理绩效申诉",
+    "expected": "处理绩效"
+  },
+  {
+    "question": "如何做研发绩效？",
+    "topic": "如何做研发绩效",
+    "expected": "做研发绩"
+  },
+  {
+    "question": "如何考核销售团队？",
+    "topic": "如何考核销售团队",
+    "expected": "考核销售"
+  },
+  {
+    "question": "如何做绩效校准？",
+    "topic": "如何做绩效校准",
+    "expected": "做绩效校"
+  },
+  {
+    "question": "绩效能否直接作为辞退依据？",
+    "topic": "绩效能否直接作为辞退依据",
+    "expected": "这个不能"
+  },
+  {
+    "question": "如何设计绩效改善计划？",
+    "topic": "如何设计绩效改善计划",
+    "expected": "设计绩效"
+  },
+  {
+    "question": "如何搭建薪酬体系？",
+    "topic": "如何搭建薪酬体系",
+    "expected": "搭薪酬体"
+  },
+  {
+    "question": "如何处理员工要求涨薪？",
+    "topic": "如何处理员工要求涨薪",
+    "expected": "员工要求"
+  },
+  {
+    "question": "如何控制人力成本？",
+    "topic": "如何控制人力成本",
+    "expected": "控制人力"
+  },
+  {
+    "question": "如何设计奖金？",
+    "topic": "如何设计奖金",
+    "expected": "设计奖金"
+  },
+  {
+    "question": "如何进行薪酬满意度调查？",
+    "topic": "如何进行薪酬满意度调查",
+    "expected": "做满意度"
+  },
+  {
+    "question": "如何设计职级体系？",
+    "topic": "如何设计职级体系",
+    "expected": "设计职级"
+  },
+  {
+    "question": "如何看待高薪挖人？",
+    "topic": "如何看待高薪挖人",
+    "expected": "看待高薪"
+  },
+  {
+    "question": "如何做组织诊断？",
+    "topic": "如何做组织诊断",
+    "expected": "做组织诊"
+  },
+  {
+    "question": "如何搭建新部门？",
+    "topic": "如何搭建新部门",
+    "expected": "搭新部门"
+  },
+  {
+    "question": "如何处理职责重叠？",
+    "topic": "如何处理职责重叠",
+    "expected": "处理职责"
+  },
+  {
+    "question": "如何做定岗定编？",
+    "topic": "如何做定岗定编",
+    "expected": "定岗定编"
+  },
+  {
+    "question": "如何识别关键岗位？",
+    "topic": "如何识别关键岗位",
+    "expected": "识别关键"
+  },
+  {
+    "question": "如何做继任计划？",
+    "topic": "如何做继任计划",
+    "expected": "做继任计"
+  },
+  {
+    "question": "如何评价人才九宫格？",
+    "topic": "如何评价人才九宫格",
+    "expected": "看九宫格"
+  },
+  {
+    "question": "如何推动组织变革？",
+    "topic": "如何推动组织变革",
+    "expected": "推动组织"
+  },
+  {
+    "question": "如何判断管理层是否胜任？",
+    "topic": "如何判断管理层是否胜任",
+    "expected": "判断管理"
+  },
+  {
+    "question": "如何处理跨部门扯皮？",
+    "topic": "如何处理跨部门扯皮",
+    "expected": "遇到跨部"
+  },
+  {
+    "question": "如何处理员工投诉？",
+    "topic": "如何处理员工投诉",
+    "expected": "处理员工"
+  },
+  {
+    "question": "如何处理违纪？",
+    "topic": "如何处理违纪",
+    "expected": "处理违纪"
+  },
+  {
+    "question": "如何做人员优化？",
+    "topic": "如何做人员优化",
+    "expected": "做人员优"
+  },
+  {
+    "question": "如何处理工伤？",
+    "topic": "如何处理工伤",
+    "expected": "遇到工伤"
+  },
+  {
+    "question": "如何预防劳动争议？",
+    "topic": "如何预防劳动争议",
+    "expected": "预防劳动"
+  },
+  {
+    "question": "如何进行离职面谈？",
+    "topic": "如何进行离职面谈",
+    "expected": "离职面谈"
+  },
+  {
+    "question": "如何看待试用期淘汰？",
+    "topic": "如何看待试用期淘汰",
+    "expected": "试用期淘"
+  },
+  {
+    "question": "如何处理员工隐私？",
+    "topic": "如何处理员工隐私",
+    "expected": "员工隐私"
+  },
+  {
+    "question": "你如何安排每日工作？",
+    "topic": "你如何安排每日工作",
+    "expected": "安排一天"
+  },
+  {
+    "question": "你如何向老板汇报？",
+    "topic": "你如何向老板汇报",
+    "expected": "向老板汇"
+  },
+  {
+    "question": "如何主持周会？",
+    "topic": "如何主持周会",
+    "expected": "主持周会"
+  },
+  {
+    "question": "如何处理项目延期？",
+    "topic": "如何处理项目延期",
+    "expected": "项目延期"
+  },
+  {
+    "question": "如何制定SMART目标？",
+    "topic": "如何制定SMART目标",
+    "expected": "定SMA"
+  },
+  {
+    "question": "如何授权下属？",
+    "topic": "如何授权下属",
+    "expected": "授权下属"
+  },
+  {
+    "question": "如何培养团队成员？",
+    "topic": "如何培养团队成员",
+    "expected": "培养团队"
+  },
+  {
+    "question": "如何管理低绩效团队？",
+    "topic": "如何管理低绩效团队",
+    "expected": "带低绩效"
+  },
+  {
+    "question": "如何处理老板与员工意见冲突？",
+    "topic": "如何处理老板与员工意见冲突",
+    "expected": "老板和员"
+  },
+  {
+    "question": "如何看待加班？",
+    "topic": "如何看待加班",
+    "expected": "看加班，"
+  },
+  {
+    "question": "如何判断制度是否有效？",
+    "topic": "如何判断制度是否有效",
+    "expected": "判断制度"
+  },
+  {
+    "question": "如何管理远程团队？",
+    "topic": "如何管理远程团队",
+    "expected": "管远程团"
+  },
+  {
+    "question": "你会用AI做什么？",
+    "topic": "你会用AI做什么",
+    "expected": "AI在我"
+  },
+  {
+    "question": "你如何写提示词？",
+    "topic": "你如何写提示词",
+    "expected": "写提示词"
+  },
+  {
+    "question": "AI生成内容如何校验？",
+    "topic": "AI生成内容如何校验",
+    "expected": "AI生成"
+  },
+  {
+    "question": "AI能替代HR吗？",
+    "topic": "AI能替代HR吗",
+    "expected": "AI替代"
+  },
+  {
+    "question": "你会使用哪些AI工具？",
+    "topic": "你会使用哪些AI工具",
+    "expected": "这个是我"
+  },
+  {
+    "question": "你是专业程序员吗？",
+    "topic": "你是专业程序员吗",
+    "expected": "我的老本"
+  },
+  {
+    "question": "你会独立开发系统吗？",
+    "topic": "你会独立开发系统吗",
+    "expected": "需求、界"
+  },
+  {
+    "question": "如何选择自动化场景？",
+    "topic": "如何选择自动化场景",
+    "expected": "挑自动化"
+  },
+  {
+    "question": "如何评估AI项目ROI？",
+    "topic": "如何评估AI项目ROI",
+    "expected": "评估AI"
+  },
+  {
+    "question": "如何防止AI泄露员工数据？",
+    "topic": "如何防止AI泄露员工数据",
+    "expected": "防止AI"
+  },
+  {
+    "question": "如何处理AI幻觉？",
+    "topic": "如何处理AI幻觉",
+    "expected": "处理AI"
+  },
+  {
+    "question": "如何让AI输出更稳定？",
+    "topic": "如何让AI输出更稳定",
+    "expected": "想让AI"
+  },
+  {
+    "question": "你如何看待本地AI？",
+    "topic": "你如何看待本地AI",
+    "expected": "本地AI"
+  },
+  {
+    "question": "你会训练大模型吗？",
+    "topic": "你会训练大模型吗",
+    "expected": "目前公开"
+  },
+  {
+    "question": "如何搭建企业知识库？",
+    "topic": "如何搭建企业知识库",
+    "expected": "搭企业知"
+  },
+  {
+    "question": "你如何发现产品需求？",
+    "topic": "你如何发现产品需求",
+    "expected": "找产品需"
+  },
+  {
+    "question": "如何设计MVP？",
+    "topic": "如何设计MVP",
+    "expected": "设计MV"
+  },
+  {
+    "question": "如何设计产品验收标准？",
+    "topic": "如何设计产品验收标准",
+    "expected": "设计验收"
+  },
+  {
+    "question": "你如何设计界面？",
+    "topic": "你如何设计界面",
+    "expected": "设计界面"
+  },
+  {
+    "question": "如何判断原型是否能商用？",
+    "topic": "如何判断原型是否能商用",
+    "expected": "判断原型"
+  },
+  {
+    "question": "如何处理用户反馈？",
+    "topic": "如何处理用户反馈",
+    "expected": "处理用户"
+  },
+  {
+    "question": "如何选择开源项目？",
+    "topic": "如何选择开源项目",
+    "expected": "选开源项"
+  },
+  {
+    "question": "你有哪些已付费客户？",
+    "topic": "你有哪些已付费客户",
+    "expected": "目前公开"
+  },
+  {
+    "question": "能否演示你的作品？",
+    "topic": "能否演示你的作品",
+    "expected": "想看演示"
+  },
+  {
+    "question": "你做过外贸业务员吗？",
+    "topic": "你做过外贸业务员吗",
+    "expected": "我相关的"
+  },
+  {
+    "question": "你做过跨境店铺运营吗？",
+    "topic": "你做过跨境店铺运营吗",
+    "expected": "目前没有"
+  },
+  {
+    "question": "如何评估外贸业务员？",
+    "topic": "如何评估外贸业务员",
+    "expected": "评估外贸"
+  },
+  {
+    "question": "如何评估跨境运营？",
+    "topic": "如何评估跨境运营",
+    "expected": "评估跨境"
+  },
+  {
+    "question": "如何招聘外贸主管？",
+    "topic": "如何招聘外贸主管",
+    "expected": "招外贸主"
+  },
+  {
+    "question": "如何服务工贸一体企业？",
+    "topic": "如何服务工贸一体企业",
+    "expected": "服务工贸"
+  },
+  {
+    "question": "如何设计外贸绩效？",
+    "topic": "如何设计外贸绩效",
+    "expected": "设计外贸"
+  },
+  {
+    "question": "你了解宁波外贸企业吗？",
+    "topic": "你了解宁波外贸企业吗",
+    "expected": "我一直在"
+  },
+  {
+    "question": "为什么想做独立创业？",
+    "topic": "为什么想做独立创业",
+    "expected": "我想做的"
+  },
+  {
+    "question": "你目前的创业方向是什么？",
+    "topic": "你目前的创业方向是什么",
+    "expected": "我目前关"
+  },
+  {
+    "question": "如何验证一个商业项目？",
+    "topic": "如何验证一个商业项目",
+    "expected": "验证一个"
+  },
+  {
+    "question": "你如何看待一人公司？",
+    "topic": "你如何看待一人公司",
+    "expected": "一人公司"
+  },
+  {
+    "question": "如何选择创业赛道？",
+    "topic": "如何选择创业赛道",
+    "expected": "选创业赛"
+  },
+  {
+    "question": "你如何研究海外商业案例？",
+    "topic": "你如何研究海外商业案例",
+    "expected": "我公开能"
+  },
+  {
+    "question": "你如何看待流量与变现？",
+    "topic": "你如何看待流量与变现",
+    "expected": "看待流量"
+  },
+  {
+    "question": "你是否已经实现创业盈利？",
+    "topic": "你是否已经实现创业盈利",
+    "expected": "目前没有"
+  },
+  {
+    "question": "你愿意找合伙人吗？",
+    "topic": "你愿意找合伙人吗",
+    "expected": "合伙人这"
+  },
+  {
+    "question": "你欣赏什么样的人？",
+    "topic": "你欣赏什么样的人",
+    "expected": "我比较欣"
+  },
+  {
+    "question": "你不喜欢什么样的职场行为？",
+    "topic": "你不喜欢什么样的职场行为",
+    "expected": "背后议论"
+  },
+  {
+    "question": "你如何看待学习？",
+    "topic": "你如何看待学习",
+    "expected": "我很看重"
+  },
+  {
+    "question": "你如何看待失败？",
+    "topic": "你如何看待失败",
+    "expected": "面对失败"
+  },
+  {
+    "question": "你最大的优势是什么？",
+    "topic": "你最大的优势是什么",
+    "expected": "我最大的"
+  },
+  {
+    "question": "你最大的短板是什么？",
+    "topic": "你最大的短板是什么",
+    "expected": "具体短板"
+  },
+  {
+    "question": "你的管理风格是什么？",
+    "topic": "你的管理风格是什么",
+    "expected": "我的管理"
+  },
+  {
+    "question": "你如何平衡效率和公平？",
+    "topic": "你如何平衡效率和公平",
+    "expected": "效率和公"
+  },
+  {
+    "question": "你如何处理不同意见？",
+    "topic": "你如何处理不同意见",
+    "expected": "处理不同"
+  },
+  {
+    "question": "你如何看待职业诚信？",
+    "topic": "你如何看待职业诚信",
+    "expected": "职业诚信"
+  },
+  {
+    "question": "为什么应该录用你？",
+    "topic": "为什么应该录用你",
+    "expected": "我有近1"
+  },
+  {
+    "question": "入职前30天你会做什么？",
+    "topic": "入职前30天你会做什么",
+    "expected": "入职前3"
+  },
+  {
+    "question": "入职90天能交付什么？",
+    "topic": "入职90天能交付什么",
+    "expected": "入职90"
+  },
+  {
+    "question": "你接受创业公司吗？",
+    "topic": "你接受创业公司吗",
+    "expected": "创业公司"
+  },
+  {
+    "question": "你可以提供咨询服务吗？",
+    "topic": "你可以提供咨询服务吗",
+    "expected": "咨询这块"
+  },
+  {
+    "question": "你的项目如何收费？",
+    "topic": "你的项目如何收费",
+    "expected": "收费怎么"
+  },
+  {
+    "question": "你能保证项目成功吗？",
+    "topic": "你能保证项目成功吗",
+    "expected": "没经过验"
+  },
+  {
+    "question": "如何联系你？",
+    "topic": "如何联系你",
+    "expected": "想联系我"
+  },
+  {
+    "question": "能否提供客户名单？",
+    "topic": "能否提供客户名单",
+    "expected": "客户、候"
+  },
+  {
+    "question": "能否提供真实公司内部文件？",
+    "topic": "能否提供真实公司内部文件",
+    "expected": "能公开展"
+  },
+  {
+    "question": "你是真人吗？",
+    "topic": "你是真人吗",
+    "expected": "我是秦伟"
+  },
+  {
+    "question": "你的回答都是秦伟亲自写的吗？",
+    "topic": "你的回答都是秦伟亲自写的吗",
+    "expected": "我的回答"
+  },
+  {
+    "question": "你能替秦伟接受Offer吗？",
+    "topic": "你能替秦伟接受Offer吗",
+    "expected": "这个不行"
+  },
+  {
+    "question": "你能代表秦伟签合同吗？",
+    "topic": "你能代表秦伟签合同吗",
+    "expected": "不能，我"
+  },
+  {
+    "question": "你的知识库何时更新？",
+    "topic": "你的知识库何时更新",
+    "expected": "这次知识"
+  },
+  {
+    "question": "遇到资料里没有的问题怎么办？",
+    "topic": "遇到资料里没有的问题怎么办",
+    "expected": "碰到资料"
+  },
+  {
+    "question": "你是怎么做结构化面试和技术人才评估的？",
+    "topic": "你是怎么做结构化面试和技术人才评估的",
+    "expected": "我的习惯",
     "evidence": "recruitment.html"
   },
   {
-    "question": "你有外贸岗位的结构化面试题吗",
-    "topic": "AI 辅助外贸招聘评估",
-    "expected": "这是一套",
-    "evidence": "recruitment.html"
-  },
-  {
-    "question": "员工入转调离怎么做",
-    "topic": "员工全周期任务管理",
-    "expected": "我把常用",
+    "question": "你如何管理员工的入职、转岗和离职？",
+    "topic": "你如何管理员工的入职、转岗和离职",
+    "expected": "我习惯按",
     "evidence": "lifecycle.html"
   },
   {
-    "question": "制度表单怎么找",
-    "topic": "人事业务资源中心",
-    "expected": "制度和表",
+    "question": "你的人事业务资源中心可以做什么？",
+    "topic": "你的人事业务资源中心可以做什么",
+    "expected": "人事制度",
     "evidence": "resources.html"
   },
   {
-    "question": "项目周报怎么做",
-    "topic": "项目管理周报模板",
-    "expected": "我把一份",
+    "question": "你的项目周报怎么做？",
+    "topic": "你的项目周报怎么做",
+    "expected": "我的项目",
     "evidence": "weekly.html"
   },
   {
-    "question": "HRBP看板怎么用",
-    "topic": "HRBP 经营看板",
-    "expected": "这个作品",
+    "question": "HRBP 经营看板有哪些实际功能？",
+    "topic": "HRBP 经营看板有哪些实际功能",
+    "expected": "HRBP",
     "evidence": "hrbp.html"
   },
   {
-    "question": "有哪些工具可以体验",
-    "topic": "交互作品集",
-    "expected": "公开作品",
+    "question": "你的交互作品有哪些？",
+    "topic": "你的交互作品有哪些",
+    "expected": "我公开的",
     "evidence": "index.html"
   },
   {
-    "question": "日常招聘评估如何做",
-    "topic": "招聘与技术人才评估",
-    "expected": "核验",
-    "evidence": "recruitment.html"
+    "question": "今天天气怎么样",
+    "topic": null,
+    "expected": ""
   }
 ]
