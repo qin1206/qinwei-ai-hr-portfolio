@@ -34,6 +34,7 @@ pages.extend(
 for page in pages:
     source = page.read_text(encoding="utf-8")
     if page.parent.name != "trade":
+        source = replace_section(source, "/* paper styles */", "/* end paper styles */", read("layout/paper.css"))
         start = source.index("const layout=") + len("const layout=")
         end = source.index(";\nconst portrait", start)
         source = source[:start] + encoded(layout) + source[end:]
@@ -41,3 +42,9 @@ for page in pages:
     source = replace_section(source, "// dialogue data", "// end dialogue data", data)
     source = replace_section(source, "// dialogue UI", "// end dialogue UI", read("web/chat.js"))
     page.write_text(source, encoding="utf-8")
+
+catalog = repository / "docs/avatar/works/index.html"
+if catalog.is_file():
+    source = catalog.read_text(encoding="utf-8")
+    source = replace_section(source, "/* paper styles */", "/* end paper styles */", read("layout/paper.css"))
+    catalog.write_text(source, encoding="utf-8")

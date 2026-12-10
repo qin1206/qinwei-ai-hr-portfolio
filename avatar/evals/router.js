@@ -191,8 +191,11 @@ function createDialogue(cards, aliases) {
     }
     const direct = resolve(question, previous);
     if (exact.has(q) || direct.offRecord || (direct.card && ['035', '178', '179', '026'].includes(direct.card.no))) {
-      return direct.card ? { replies: [reply(direct.card, question)] }
-        : { text: '这段经历没有纳入我的公开作品集。可以聊聊我公开的职业经历、招聘方法或 AI 作品。', choices: ['002', '034'].map(id => byId.get(id)) };
+      if (direct.card) {
+        const choices = direct.card.followUps?.map(id => byId.get(id)).filter(Boolean);
+        return { replies: [reply(direct.card, question)], choices };
+      }
+      return { text: '这段经历没有纳入我的公开作品集。可以聊聊我公开的职业经历、招聘方法或 AI 作品。', choices: ['002', '034'].map(id => byId.get(id)) };
     }
     const parts = question.split(/[？?!！；;\n]+|(?:，|,)?(?:另外|顺便问(?:一下)?|还有一个问题)[：:，,]?/)
       .map(part => part.trim()).filter(Boolean);

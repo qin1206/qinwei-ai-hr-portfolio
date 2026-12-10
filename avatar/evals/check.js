@@ -6,6 +6,13 @@ const createDialogue = require('./router');
 const cards = load('../knowledge/cards.json');
 const { select, answer } = createDialogue(cards, load('../knowledge/aliases.json'));
 const tests = load('questions.json');
+const { questions: recommended } = load('../layout/frame.json');
+const answerAnchors = {
+  '002': ['猎头', '组织', '面试'],
+  '015': ['项目负责人', '交付', '行动计划'],
+  '119': ['题库', '关键证据', '录用决定'],
+  '160': ['主导意识', '学习能力', '对团队有帮助']
+};
 
 Array.prototype.at = undefined;
 for (const test of tests) {
@@ -15,7 +22,27 @@ for (const test of tests) {
   if (test.evidence) assert.equal(card.evidence.file, test.evidence, test.question);
 }
 
+assert.equal(recommended.length, 4);
+assert.equal(new Set(recommended.map(([, dimension]) => dimension)).size, 4);
+assert.equal(new Set(recommended.map(([, , no]) => no)).size, 4);
+for (const [question, , no] of recommended) {
+  const result = answer(question);
+  assert.equal(result.replies?.length, 1, question);
+  const [{ card, text }] = result.replies;
+  assert.equal(card.no, no, question);
+  assert.ok(card.keys.includes(question) && !result.modelEligible, question);
+  for (const phrase of answerAnchors[no]) assert.ok(text.includes(phrase), question);
+  assert.equal(result.choices?.length, 2, question);
+  for (const follow of result.choices) {
+    assert.equal(answer(follow.title, card).replies?.[0]?.card.no, follow.no, follow.title);
+  }
+}
+
 const paraphrases = [
+  ['你是怎么从猎头做到 AI 人事的？', '002'],
+  ['做人才盘点要用什么证据？', '015'],
+  ['AI 在人事中哪里需要人把关？', '119'],
+  ['你喜欢和什么样的人共事？', '160'],
   ['我想了解一下你以前从事过哪些工作', '002'],
   ['可以说说你的工作背景吗', '002'],
   ['介绍一下你的工作履历', '002'],
@@ -76,4 +103,4 @@ assert.match(answer('你好').text, /秦伟/);
 assert.match(answer('谢谢你', career.card).text, /接着/);
 assert.equal(answer('那他呢？').replies, undefined);
 
-console.log(`${tests.length} 条原有问答、${paraphrases.length} 条新问法及连续对话、安全边界测试通过`);
+console.log(`${tests.length} 条原有问答、${paraphrases.length} 条新问法、${recommended.length} 道首页推荐及追问、安全边界测试通过`);
