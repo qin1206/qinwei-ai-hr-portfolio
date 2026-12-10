@@ -32,7 +32,7 @@
   {
     "question": "招聘与技术人才评估",
     "topic": "招聘与技术人才评估",
-    "expected": "我先把“"
+    "expected": "我先按岗"
   },
   {
     "question": "组织与岗位责任",
@@ -87,7 +87,7 @@
   {
     "question": "员工全周期任务管理",
     "topic": "员工全周期任务管理",
-    "expected": "制度有了"
+    "expected": "我把常用"
   },
   {
     "question": "医护职业发展 AI 助手",
@@ -173,5 +173,53 @@
     "question": "外贸招聘怎么做",
     "topic": "外贸与跨境人才寻访",
     "expected": "岗位"
+  },
+  {
+    "question": "怎么做结构化面试",
+    "topic": "招聘与技术人才评估",
+    "expected": "我先按岗",
+    "evidence": "recruitment.html"
+  },
+  {
+    "question": "你有外贸岗位的结构化面试题吗",
+    "topic": "AI 辅助外贸招聘评估",
+    "expected": "这是一套",
+    "evidence": "recruitment.html"
+  },
+  {
+    "question": "员工入转调离怎么做",
+    "topic": "员工全周期任务管理",
+    "expected": "我把常用",
+    "evidence": "lifecycle.html"
+  },
+  {
+    "question": "制度表单怎么找",
+    "topic": "人事业务资源中心",
+    "expected": "制度和表",
+    "evidence": "resources.html"
+  },
+  {
+    "question": "项目周报怎么做",
+    "topic": "项目管理周报模板",
+    "expected": "我把一份",
+    "evidence": "weekly.html"
+  },
+  {
+    "question": "HRBP看板怎么用",
+    "topic": "HRBP 经营看板",
+    "expected": "这个作品",
+    "evidence": "hrbp.html"
+  },
+  {
+    "question": "有哪些工具可以体验",
+    "topic": "交互作品集",
+    "expected": "公开作品",
+    "evidence": "index.html"
+  },
+  {
+    "question": "日常招聘评估如何做",
+    "topic": "招聘与技术人才评估",
+    "expected": "核验",
+    "evidence": "recruitment.html"
   }
 ]
