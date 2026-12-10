@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>团队工作台 · 项目与绩效</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#172e2a;font:16px/1.55 Inter,"PingFang SC",sans-serif}header{background:#153d36;color:white;padding:18px max(5vw,20px);font-weight:650}main{max-width:1100px;margin:auto;padding:36px 20px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:0}h2{font-size:20px;margin:0 0 14px}p,small{color:#536761}button,a{cursor:pointer}button,input,select,textarea{font:inherit;padding:8px 12px;border:1px solid #b5c4bd;border-radius:6px;background:white;color:inherit}button.primary{background:#17634f;color:white;border-color:#17634f}section,dialog{background:white;border:1px solid #d5dfd8;border-radius:14px;padding:22px;margin:18px 0}.bar,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row{border-top:1px solid #dbe1db;padding:14px 0}.row strong,.row small{display:block}.pill{background:#e5eee5;padding:4px 12px;border-radius:30px;font-size:14px}.risk{background:#fce6cf}label{display:grid;gap:4px;margin:10px 0}dialog{width:min(500px,92vw);margin:auto;max-height:90vh}dialog::backdrop{background:#19362f66}textarea{width:100%;min-height:75px}#draft{min-height:180px}a{color:#12644e}footer{margin:22px 0}button:focus-visible,a:focus-visible{outline:3px solid #d38921}
+</style>
+<header>团队工作台</header><main><h1>项目与绩效</h1><p>记录项目进展，用可核实的成果准备绩效面谈。数据保存在当前浏览器。</p>
+<section><div class="bar"><h2>项目跟进</h2><button class="primary" id="add">＋ 新建项目</button></div><p id="counts"></p><div id="rows"></div></section>
+<section><h2>绩效评审草稿</h2><div class="bar"><label>负责人<select id="people"></select></label><button id="generate">按项目记录生成草稿</button></div><label>评审内容<textarea id="draft" placeholder="选择负责人后生成，可在下载前修改。"></textarea></label><div class="bar"><button id="save">下载评审草稿</button><button id="prompt">下载 AI 评审提示与材料</button></div><small>草稿按模板汇总。将提示文件交给获准使用的 AI 助手，可进一步润色并检查证据缺口。</small></section>
+<footer><h2>配套源码</h2><a href="FastHRM-core.zip">FastHRM 核心源码</a> · <a href="hr-skills.zip">Windmill HR Skills</a> · <a href="agentics.zip">Daily Repo Status 工作流</a></footer><p role="status" id="msg"></p></main>
+<dialog id="editor"><form id="form"><h2>项目记录</h2><label>项目名称<input name="project" required maxlength="100"></label><label>负责人<input name="owner" required maxlength="60"></label><label>截止日期<input type="date" name="due" required></label><label>当前状态<select name="state"><option>进行中</option><option>有风险</option><option>已完成</option></select></label><label>已完成成果与依据<textarea name="evidence" placeholder="写下交付物、实际影响或验收记录"></textarea></label><label>下一步行动<textarea name="next"></textarea></label><div class="bar"><button type="button" id="cancel">取消</button><button class="primary">保存项目</button></div></form></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), key='hr-workbench-projects-v1';
+let projects=[], editing=null;
+try{projects=JSON.parse(localStorage.getItem(key)||'[]')}catch{el('msg').textContent='浏览器无法读取保存的记录。'}
+const textNode=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n};
+function render(){
+ const previous=el('people').value;
+ el('rows').replaceChildren();el('people').replaceChildren();
+ const owners=[...new Set(projects.map(p=>p.owner))];owners.forEach(o=>el('people').add(new Option(o,o)));
+ if(owners.includes(previous))el('people').value=previous;
+ el('counts').textContent=projects.length?projects.length+' 个项目 · '+projects.filter(p=>p.state==='有风险').length+' 个有风险 · '+projects.filter(p=>p.state==='已完成').length+' 个已完成':'还没有项目。新建第一条记录即可开始跟进。';
+ projects.forEach((p,i)=>{const row=textNode('div','');row.className='row';const name=textNode('div','');name.append(textNode('strong',p.project),textNode('small',p.owner+' · 截止 '+p.due));const state=textNode('span',p.state);state.className='pill'+(p.state==='有风险'?' risk':'');const action=textNode('button','更新进展');action.onclick=()=>edit(i);row.append(name,state,action);el('rows').append(row)});
+}
+function edit(i){editing=i;el('form').reset();if(i!==null)Object.entries(projects[i]).forEach(([k,v])=>el('form').elements[k].value=v);el('editor').showModal()}
+el('add').onclick=()=>edit(null);el('cancel').onclick=()=>el('editor').close();
+el('form').onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.target));for(const k of Object.keys(p))p[k]=p[k].trim();if(!p.project||!p.owner){alert('请填写项目名称和负责人');return}const updated=projects.slice();updated[editing===null?updated.length:editing]=p;try{localStorage.setItem(key,JSON.stringify(updated))}catch{alert('保存失败，请检查浏览器存储空间。');return}projects=updated;el('editor').close();el('draft').value='';render()};
+function review(){const owner=el('people').value;if(!owner)return '';return owner+' · 项目绩效面谈草稿\n\n'+projects.filter(p=>p.owner===owner).map(p=>[p.project+'（'+p.state+'，截止 '+p.due+'）','成果与依据：'+(p.evidence||'待补充'),'下一步：'+(p.next||'待确认')].join('\n')).join('\n\n')}
+el('people').onchange=()=>el('draft').value='';
+el('generate').onclick=()=>{el('draft').value=review()||'';if(!el('draft').value)el('msg').textContent='请先添加项目和负责人。'};
+function download(name,body){const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+el('save').onclick=()=>{if(el('draft').value.trim())download('绩效评审草稿.txt',el('draft').value);else el('msg').textContent='请先生成或填写评审草稿。'};
+el('prompt').onclick=()=>{const material=el('draft').value||review();if(material)download('AI评审材料.txt','请依据以下记录准备绩效面谈。分别列出可核实成果、缺少依据的陈述、待核实问题和下一步目标。区分团队交付与个人贡献，避免推测或自动评分。\n\n'+material);else el('msg').textContent='请先添加项目记录。'};
+render();
+</script></html>
