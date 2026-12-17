@@ -23,7 +23,9 @@ nav { display: flex; justify-content: space-between; align-items: center; gap: 1
 nav a, .print { text-decoration: none; font-size: 13px; font-weight: 700; }
 .print { background: var(--ink); color: #fff; border: 0; padding: 6px 11px; cursor: pointer; }
 .print:hover { background: var(--accent); }
-header { padding: 32px 0 22px; }
+header { padding: 32px 0 22px; display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 24px; }
+.wechat { grid-column: 2; grid-row: 1 / 6; align-self: center; margin: 0; text-align: center; color: var(--muted); font-size: 12px; }
+.wechat img { display: block; width: 152px; height: auto; border: 1px solid var(--line); margin-bottom: 4px; }
 h1,h2,h3,p { margin: 0; }
 h1 { font-size: clamp(40px, 8vw, 66px); line-height: 1.08; letter-spacing: -.03em; }
 .role { margin: 8px 0; font-size: clamp(17px, 3vw, 22px); color: var(--accent); font-weight: 750; }
@@ -53,10 +55,18 @@ time, .note { font-size: 12px; color: var(--muted); }
 .work p { margin-top: 3px; }
 .credentials { margin-top: 8px; }
 .note { margin-top: 7px; }
-@media(max-width: 660px) {
+@media screen and (max-width: 660px) {
   .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .columns { grid-template-columns: 1fr; }
-  header { padding: 24px 0 17px; }
+  header { padding: 24px 0 17px; column-gap: 8px; }
+  header > :is(h1, .role, .profile, .location) { grid-column: 1 / -1; }
+  .wechat { grid-row: 5; margin-top: 12px; }
+  .wechat img { width: 116px; }
+  .contact-details { flex-direction: column; align-self: center; }
+}
+@media screen and (max-width: 370px) {
+  header { display: block; }
+  .wechat { width: fit-content; }
 }
 @page {
   size: A4;
@@ -75,6 +85,8 @@ time, .note { font-size: 12px; color: var(--muted); }
   main { width: auto; max-width: none; padding: 0; }
   nav { display: none; }
   header { border-top: 1.5pt solid var(--ink); padding: 10px 0 13px; }
+  .wechat img { width: 30mm; }
+  .wechat { font-size: 8pt; }
   h1 { font-size: 32pt; }
   h2 { font-size: 12pt; }
   h3 { font-size: 10.5pt; }
@@ -104,9 +116,13 @@ time, .note { font-size: 12px; color: var(--muted); }
     <p class="profile">近 10 年人力资源与人才服务经验。做猎头时主要服务外贸与跨境电商企业，之后负责组织搭建和制造业人力资源全模块管理。持续把 AI 用到面试评估、人才盘点和日常人事工作流中。</p>
     <p class="location">浙江宁波 · 关注人力资源管理岗位与 AI 工具合作</p>
     <address id="contact" class="contact-details" aria-label="联系方式">
-      <span>手机 <a href="tel:+8615251693101">15251693101</a></span>
+      <span>手机 <a href="tel:+8615257893781">15257893781</a></span>
       <span>QQ 邮箱 <a href="mailto:694571728@qq.com">694571728@qq.com</a></span>
     </address>
+    <figure class="wechat">
+      <img src="data:image/png;base64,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" width="736" height="736" alt="秦伟的微信二维码">
+      <figcaption>扫码加我微信</figcaption>
+    </figure>
   </header>
   <dl class="metrics" aria-label="代表性成果">
     <div><dt>宁波营销团队规模</dt><dd>7 → 42 人</dd></div>
@@ -116,11 +132,6 @@ time, .note { font-size: 12px; color: var(--muted); }
   </dl>
   <section aria-labelledby="experience">
     <h2 id="experience">职业经历</h2>
-    <article class="job">
-      <div class="jobline"><h3>易哈佛</h3><time datetime="2026-09">2026.09 入职 · 已离职</time></div>
-      <p class="position">公司人事组织管理 · 兼研发中心业务伙伴</p>
-      <p>在自研品牌的 C 端互联网企业负责人事组织管理，推进招聘、岗位职责、试用期、绩效奖惩和新人培训。主持研发技术及产品运营周会，跟进任务进展、会议纪要与问题改进，并整理岗位题库、面试评价和候选人推荐材料。</p>
-    </article>
     <article class="job">
       <div class="jobline"><h3>宁波麦萌食品科技有限公司</h3><time>2025.01—2026.08</time></div>
       <p class="position">人力资源经理 / 主管 · 200 人以上制造企业</p>
